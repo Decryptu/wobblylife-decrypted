@@ -1,0 +1,14 @@
+[
+  {
+    "name": "wobbly_island",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/maps/wobbly_island.png"
+  },
+  {
+    "name": "space",
+    "location_size": 10,
+    "location_border_thickness": 2,
+    "img": "images/maps/space.png"
+  }
+]

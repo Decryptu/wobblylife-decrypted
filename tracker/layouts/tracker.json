@@ -1,23 +1,42 @@
 {
   "tracker_default": {
     "type": "container",
-    "background": "#181c24",
+    "background": "#141821",
     "content": {
       "type": "dock",
       "dropshadow": true,
       "content": [
         {
           "type": "dock",
-          "dock": "top",
+          "dock": "left",
           "v_alignment": "stretch",
           "content": [
             {
               "type": "group",
-              "header": "Wobbly Life Progression Items",
+              "header": "Progression Items",
               "dock": "top",
               "content": {
                 "type": "layout",
                 "key": "item_grid"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tabbed",
+          "tabs": [
+            {
+              "title": "Wobbly Island",
+              "content": {
+                "type": "map",
+                "maps": ["wobbly_island"]
+              }
+            },
+            {
+              "title": "Space",
+              "content": {
+                "type": "map",
+                "maps": ["space"]
               }
             }
           ]

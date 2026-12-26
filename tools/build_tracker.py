@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Package the PopTracker auto-tracking pack with generated icons, locations, and AP mappings."""
+"""Package the PopTracker Map & Items auto-tracking pack with generated icons, maps, and AP mappings."""
 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import io
 import json
 import sys
+import types
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -15,6 +17,9 @@ from PIL import Image, ImageDraw
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRACKER_DIR = REPO_ROOT / "tracker"
 DEFAULT_OUTPUT = REPO_ROOT / "dist" / "wobbly_life_tracker.zip"
+
+MAP_SIZE = 768
+MAP_PADDING = 48
 
 # Original geometric badge icons (code -> (bg_rgb, label))
 ICON_SPECS: dict[str, tuple[tuple[int, int, int], str]] = {
@@ -59,12 +64,31 @@ def render_badge_png(bg: tuple[int, int, int], label: str) -> bytes:
     return buf.getvalue()
 
 
-def generate_location_data() -> tuple[str, str]:
-    """Generate locations/locations.json and scripts/autotracking/location_mapping.lua from world_catalog.json."""
-    import importlib.util
-    import types
+def render_world_map_png(title: str, bg: tuple[int, int, int], grid_col: tuple[int, int, int]) -> bytes:
+    """Render an original clean stylized coordinate map background for PopTracker."""
+    img = Image.new("RGBA", (MAP_SIZE, MAP_SIZE), bg + (255,))
+    draw = ImageDraw.Draw(img)
 
-    # Load catalog.py and locations.py standalone without triggering wobbly_life/__init__.py
+    step = (MAP_SIZE - 2 * MAP_PADDING) // 8
+    for i in range(9):
+        coord = MAP_PADDING + i * step
+        draw.line((coord, MAP_PADDING, coord, MAP_SIZE - MAP_PADDING), fill=grid_col + (180,), width=1)
+        draw.line((MAP_PADDING, coord, MAP_SIZE - MAP_PADDING, coord), fill=grid_col + (180,), width=1)
+
+    draw.rectangle(
+        (MAP_PADDING, MAP_PADDING, MAP_SIZE - MAP_PADDING, MAP_SIZE - MAP_PADDING),
+        outline=(180, 200, 230, 220),
+        width=2,
+    )
+    draw.text((MAP_PADDING, 16), f"{title} — Coordinate Overview (N ↑)", fill=(230, 238, 250, 255))
+    draw.text((MAP_SIZE - 34, 16), "N", fill=(160, 210, 255, 255))
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _load_location_specs():
     pkg_name = "_wobbly_tracker_pkg"
     pkg = types.ModuleType(pkg_name)
     pkg.__path__ = [str(REPO_ROOT / "apworld" / "wobbly_life")]
@@ -90,12 +114,39 @@ def generate_location_data() -> tuple[str, str]:
     loc_mod = importlib.util.module_from_spec(loc_spec)
     sys.modules[f"{pkg_name}.locations"] = loc_mod
     loc_spec.loader.exec_module(loc_mod)
+    return loc_mod.ALL_LOCATION_SPECS
 
-    ALL_LOCATION_SPECS = loc_mod.ALL_LOCATION_SPECS
+
+def _project_to_map(pos: tuple[float, float, float], bounds: tuple[float, float, float, float]) -> tuple[int, int]:
+    min_x, max_x, min_z, max_z = bounds
+    span_x = max(1.0, max_x - min_x)
+    span_z = max(1.0, max_z - min_z)
+    nx = (pos[0] - min_x) / span_x
+    nz = (pos[2] - min_z) / span_z
+    usable = MAP_SIZE - 2 * MAP_PADDING
+    px = int(MAP_PADDING + nx * usable)
+    py = int(MAP_PADDING + (1.0 - nz) * usable)
+    return max(MAP_PADDING, min(MAP_SIZE - MAP_PADDING, px)), max(MAP_PADDING, min(MAP_SIZE - MAP_PADDING, py))
+
+
+def generate_location_data() -> tuple[str, str]:
+    """Generate locations/locations.json (with map_locations) and location_mapping.lua."""
+    specs = _load_location_specs()
+
+    # Compute per-world (x, z) bounding boxes for map pin projection
+    bounds_by_world: dict[str, tuple[float, float, float, float]] = {}
+    for world in ("wobbly_island", "space"):
+        pts = [s.pos for s in specs if s.world == world and s.pos is not None]
+        if pts:
+            xs = [p[0] for p in pts]
+            zs = [p[2] for p in pts]
+            bounds_by_world[world] = (min(xs), max(xs), min(zs), max(zs))
+        else:
+            bounds_by_world[world] = (-1500.0, 1500.0, -1500.0, 1500.0)
 
     by_region: dict[str, list] = {}
     lua_lines = ["LOCATION_MAPPING = {"]
-    for spec in ALL_LOCATION_SPECS:
+    for spec in specs:
         by_region.setdefault(spec.region, []).append(spec)
         safe_region = spec.region.replace('"', '\\"')
         safe_name = spec.name.replace('"', '\\"')
@@ -103,10 +154,21 @@ def generate_location_data() -> tuple[str, str]:
     lua_lines.append("}")
 
     location_tree = []
-    for region_name, specs in sorted(by_region.items()):
+    for region_name, region_specs in sorted(by_region.items()):
+        children = []
+        for spec in region_specs:
+            child: dict = {
+                "name": spec.name,
+                "sections": [{"name": spec.name}],
+            }
+            if spec.pos is not None:
+                px, py = _project_to_map(spec.pos, bounds_by_world[spec.world])
+                child["map_locations"] = [{"map": spec.world, "x": px, "y": py}]
+            children.append(child)
+
         entry: dict = {
             "name": region_name,
-            "sections": [{"name": spec.name} for spec in specs],
+            "children": children,
         }
         rules = REGION_RULES.get(region_name, [])
         if rules:
@@ -126,6 +188,14 @@ def build_tracker(output: Path) -> Path:
             archive.write(path, rel)
         archive.writestr("locations/locations.json", locations_json)
         archive.writestr("scripts/autotracking/location_mapping.lua", location_mapping_lua)
+        archive.writestr(
+            "images/maps/wobbly_island.png",
+            render_world_map_png("Wobbly Island", (22, 34, 48), (44, 68, 92)),
+        )
+        archive.writestr(
+            "images/maps/space.png",
+            render_world_map_png("Space Sector", (14, 16, 32), (48, 52, 96)),
+        )
         for icon_name, (bg, label) in sorted(ICON_SPECS.items()):
             archive.writestr(f"images/items/{icon_name}.png", render_badge_png(bg, label))
     return output

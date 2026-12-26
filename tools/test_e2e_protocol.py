@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""End-to-end Archipelago 0.6.8+ MultiServer WebSocket protocol test for wobbly_life.apworld.
+"""End-to-end Archipelago 0.6.8+ 2-player MultiServer WebSocket protocol test.
 
-Generates a real .archipelago seed, boots a local MultiServer on an ephemeral
-localhost port, connects as a WebSocket client simulating the BepInEx mod,
-verifies slot_data (including 3D compass coordinates), sends LocationChecks,
-receives items/updates, and sends CLIENT_GOAL.
+Generates a real 2-player .archipelago multiworld seed, boots a local MultiServer
+on an ephemeral localhost port, connects two WebSocket clients (IslandPlayer and
+SpacePlayer), and verifies:
+1. RoomInfo & Connected + slot_data with 3D compass coordinates
+2. Cross-player item delivery when completing LocationChecks
+3. DeathLink Bounce packet relay between players
+4. !hint command handling
+5. CLIENT_GOAL acknowledgement
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import types
 import zipfile
 from pathlib import Path
@@ -26,7 +31,39 @@ DEFAULT_AP_DIR = Path(os.environ.get("ARCHIPELAGO_DIR", r"C:\ProgramData\Archipe
 DEFAULT_APWORLD = REPO_ROOT / "dist" / "wobbly_life.apworld"
 
 
-async def run_websocket_roundtrip(ap_zip_path: Path) -> None:
+async def connect_slot(ws, slot_name: str, uuid: str) -> dict:
+    raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
+    packets = json.loads(raw)
+    room_info = next(p for p in packets if p.get("cmd") == "RoomInfo")
+    assert "Wobbly Life" in room_info.get("games", []), room_info
+
+    await ws.send(
+        json.dumps(
+            [
+                {
+                    "cmd": "Connect",
+                    "password": "",
+                    "game": "Wobbly Life",
+                    "name": slot_name,
+                    "uuid": uuid,
+                    "version": {"major": 0, "minor": 6, "build": 8, "class": "Version"},
+                    "items_handling": 7,
+                    "tags": ["AP", "DeathLink"],
+                    "slot_data": True,
+                }
+            ]
+        )
+    )
+
+    for _ in range(6):
+        raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
+        for pkt in json.loads(raw):
+            if pkt.get("cmd") == "Connected":
+                return pkt
+    raise AssertionError(f"Slot {slot_name} did not receive Connected packet")
+
+
+async def run_2p_websocket_roundtrip(ap_zip_path: Path) -> None:
     import MultiServer
     import websockets
 
@@ -35,8 +72,8 @@ async def run_websocket_roundtrip(ap_zip_path: Path) -> None:
         port=0,
         server_password="",
         password="",
-        location_check_points=1,
-        hint_cost=10,
+        location_check_points=100,
+        hint_cost=0,
         item_cheat=False,
         compatibility=2,
         log_network=False,
@@ -52,84 +89,94 @@ async def run_websocket_roundtrip(ap_zip_path: Path) -> None:
     port = server.sockets[0].getsockname()[1]
 
     try:
-        async with websockets.connect(f"ws://127.0.0.1:{port}") as ws:
-            # 1. RoomInfo
-            raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
-            packets = json.loads(raw)
-            room_info = next(p for p in packets if p.get("cmd") == "RoomInfo")
-            assert "Wobbly Life" in room_info.get("games", []), room_info
+        async with websockets.connect(f"ws://127.0.0.1:{port}") as ws1, websockets.connect(
+            f"ws://127.0.0.1:{port}"
+        ) as ws2:
+            c1 = await connect_slot(ws1, "IslandPlayer", "e2e-p1")
+            c2 = await connect_slot(ws2, "SpacePlayer", "e2e-p2")
 
-            # 2. Connect (simulating BepInEx mod login)
-            await ws.send(
+            sd1 = c1["slot_data"]
+            sd2 = c2["slot_data"]
+            assert sd1["schema_version"] == 1 and sd1["include_space"] is False
+            assert sd2["schema_version"] == 1 and sd2["include_space"] is True
+
+            pos_count_p2 = sum(1 for v in sd2["location_guid_map"].values() if "pos" in v and len(v["pos"]) == 3)
+            assert pos_count_p2 >= 70, f"Expected >=70 3D compass locations in SpacePlayer, got {pos_count_p2}"
+
+            # 1. IslandPlayer completes 15 checks -> SpacePlayer receives at least 1 cross-player item
+            p1_ids = [int(k) for k in list(sd1["location_guid_map"].keys())[:15]]
+            await ws1.send(json.dumps([{"cmd": "LocationChecks", "locations": p1_ids}]))
+
+            p2_received = []
+            for _ in range(25):
+                try:
+                    raw = await asyncio.wait_for(ws2.recv(), timeout=1.5)
+                except asyncio.TimeoutError:
+                    break
+                for pkt in json.loads(raw):
+                    if pkt.get("cmd") == "ReceivedItems":
+                        p2_received.extend(pkt.get("items", []))
+                if p2_received:
+                    break
+            assert len(p2_received) >= 1, "SpacePlayer did not receive any cross-player items from IslandPlayer"
+
+            # 2. DeathLink Bounce relay: IslandPlayer -> SpacePlayer
+            await ws1.send(
                 json.dumps(
                     [
                         {
-                            "cmd": "Connect",
-                            "password": "",
-                            "game": "Wobbly Life",
-                            "name": "WobblyE2E",
-                            "uuid": "e2e-test-client-001",
-                            "version": {"major": 0, "minor": 6, "build": 8, "class": "Version"},
-                            "items_handling": 7,
-                            "tags": ["AP"],
-                            "slot_data": True,
+                            "cmd": "Bounce",
+                            "tags": ["DeathLink"],
+                            "data": {
+                                "time": time.time(),
+                                "source": "IslandPlayer",
+                                "cause": "IslandPlayer wobbled too hard.",
+                            },
                         }
                     ]
                 )
             )
 
-            connected = None
-            received_items = []
-            for _ in range(5):
-                raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
-                for pkt in json.loads(raw):
-                    if pkt.get("cmd") == "Connected":
-                        connected = pkt
-                    elif pkt.get("cmd") == "ReceivedItems":
-                        received_items.extend(pkt.get("items", []))
-                if connected is not None:
-                    break
-
-            assert connected is not None, "Did not receive Connected packet"
-            slot_data = connected["slot_data"]
-            assert slot_data["schema_version"] == 1
-            assert slot_data["include_space"] is True
-            loc_map = slot_data["location_guid_map"]
-            assert len(loc_map) > 100, len(loc_map)
-
-            # Verify 3D coordinates are present for job/house compass entries
-            with_pos = [v for v in loc_map.values() if "pos" in v and len(v["pos"]) == 3]
-            assert len(with_pos) >= 30, f"Expected >=30 locations with 3D pos, got {len(with_pos)}"
-
-            # 3. Send 5 real LocationChecks
-            sample_ids = [int(k) for k in list(loc_map.keys())[:5]]
-            await ws.send(json.dumps([{"cmd": "LocationChecks", "locations": sample_ids}]))
-
-            got_check_ack = False
-            for _ in range(10):
+            got_deathlink = False
+            for _ in range(15):
                 try:
-                    raw = await asyncio.wait_for(ws.recv(), timeout=2.0)
+                    raw = await asyncio.wait_for(ws2.recv(), timeout=1.5)
                 except asyncio.TimeoutError:
                     break
                 for pkt in json.loads(raw):
-                    if pkt.get("cmd") == "RoomUpdate" and set(sample_ids).issubset(
-                        set(pkt.get("checked_locations", []))
-                    ):
-                        got_check_ack = True
-                    elif pkt.get("cmd") == "ReceivedItems":
-                        received_items.extend(pkt.get("items", []))
-                if got_check_ack and received_items:
+                    if pkt.get("cmd") == "Bounced" and "DeathLink" in pkt.get("tags", []):
+                        got_deathlink = pkt.get("data", {}).get("source") == "IslandPlayer"
+                if got_deathlink:
                     break
+            assert got_deathlink, "SpacePlayer did not receive relayed DeathLink Bounce"
 
-            assert len(received_items) >= 1, "Expected at least 1 ReceivedItems after completing checks"
-
-            # 4. Send CLIENT_GOAL (StatusUpdate status=30)
-            await ws.send(json.dumps([{"cmd": "StatusUpdate", "status": 30}]))
-
-            goal_acked = False
-            for _ in range(8):
+            # 3. Native LocationScouts with create_as_hint=2 from SpacePlayer
+            p2_sample_loc = int(next(iter(sd2["location_guid_map"].keys())))
+            await ws2.send(
+                json.dumps([{"cmd": "LocationScouts", "locations": [p2_sample_loc], "create_as_hint": 2}])
+            )
+            got_hint = False
+            got_scout = False
+            for _ in range(80):
                 try:
-                    raw = await asyncio.wait_for(ws.recv(), timeout=2.0)
+                    raw = await asyncio.wait_for(ws2.recv(), timeout=1.5)
+                except asyncio.TimeoutError:
+                    break
+                for pkt in json.loads(raw):
+                    if pkt.get("cmd") == "LocationInfo":
+                        got_scout = True
+                    elif pkt.get("cmd") == "PrintJSON" and pkt.get("type") == "Hint":
+                        got_hint = True
+                if got_hint and got_scout:
+                    break
+            assert got_scout and got_hint, f"Expected LocationInfo + Hint PrintJSON (scout={got_scout}, hint={got_hint})"
+
+            # 4. Goal completion (CLIENT_GOAL = 30)
+            await ws2.send(json.dumps([{"cmd": "StatusUpdate", "status": 30}]))
+            goal_acked = False
+            for _ in range(40):
+                try:
+                    raw = await asyncio.wait_for(ws2.recv(), timeout=1.5)
                 except asyncio.TimeoutError:
                     break
                 for pkt in json.loads(raw):
@@ -137,11 +184,11 @@ async def run_websocket_roundtrip(ap_zip_path: Path) -> None:
                         goal_acked = True
                 if goal_acked:
                     break
-
             assert goal_acked, "Expected server Goal PrintJSON acknowledgement"
+
             print(
-                f"PASS E2E MultiServer protocol (port={port}, locs={len(loc_map)}, "
-                f"pos_locs={len(with_pos)}, received_items={len(received_items)}, goal_acked=True)"
+                f"PASS 2P E2E MultiServer protocol (port={port}, p2_pos_locs={pos_count_p2}, "
+                f"cross_items={len(p2_received)}, deathlink=True, hint=True, goal=True)"
             )
     finally:
         server.close()
@@ -185,16 +232,24 @@ def main() -> int:
                 odir = Path(td) / "out"
                 pdir.mkdir()
                 odir.mkdir()
-                (pdir / "WobblyE2E.yaml").write_text(
-                    "name: WobblyE2E\n"
+                (pdir / "IslandPlayer.yaml").write_text(
+                    "name: IslandPlayer\n"
+                    "game: Wobbly Life\n"
+                    "Wobbly Life:\n"
+                    "  goal: present_hunt\n"
+                    "  include_space: false\n"
+                    "  presents_mode: all\n"
+                    "  death_link: true\n",
+                    encoding="utf-8",
+                )
+                (pdir / "SpacePlayer.yaml").write_text(
+                    "name: SpacePlayer\n"
                     "game: Wobbly Life\n"
                     "Wobbly Life:\n"
                     "  goal: void_boss\n"
                     "  include_space: true\n"
-                    "  presents_mode: milestones\n"
-                    "  museum_mode: collections_only\n"
-                    "  jobs_mode: unique_jobs\n"
-                    "  houses_mode: affordable\n",
+                    "  presents_mode: all\n"
+                    "  death_link: true\n",
                     encoding="utf-8",
                 )
                 gen_args = types.SimpleNamespace(
@@ -202,7 +257,7 @@ def main() -> int:
                     sameoptions=False,
                     player_files_path=str(pdir),
                     seed=1211020,
-                    multi=1,
+                    multi=2,
                     spoiler=0,
                     outputpath=str(odir),
                     allow_quantity=False,
@@ -227,7 +282,7 @@ def main() -> int:
                 member = next(n for n in zf.namelist() if n.endswith(".archipelago"))
                 ap_file.write_bytes(zf.read(member))
 
-            asyncio.run(run_websocket_roundtrip(ap_file))
+            asyncio.run(run_2p_websocket_roundtrip(ap_file))
 
     return 0
 

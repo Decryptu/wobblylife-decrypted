@@ -71,18 +71,28 @@ class CrossLayerContractTests(unittest.TestCase):
                 for req in (
                     "manifest.json",
                     "items/items.json",
+                    "maps/maps.json",
                     "locations/locations.json",
                     "scripts/init.lua",
                     "scripts/logic.lua",
                     "scripts/autotracking/archipelago.lua",
                     "scripts/autotracking/item_mapping.lua",
                     "scripts/autotracking/location_mapping.lua",
+                    "images/maps/wobbly_island.png",
+                    "images/maps/space.png",
                     "images/items/space_license.png",
                     "images/items/jetpack.png",
                 ):
                     self.assertIn(req, names, f"Missing {req} in built tracker zip")
                 locs = json.loads(zf.read("locations/locations.json").decode("utf-8"))
                 self.assertGreaterEqual(len(locs), 6)
+                mapped_pins = sum(
+                    1
+                    for region in locs
+                    for child in region.get("children", [])
+                    if child.get("map_locations")
+                )
+                self.assertGreaterEqual(mapped_pins, 200)
 
 
 if __name__ == "__main__":

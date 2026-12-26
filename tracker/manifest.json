@@ -1,7 +1,7 @@
 {
   "name": "Wobbly Life Decrypted",
   "game_name": "Wobbly Life",
-  "package_version": "0.2.0",
+  "package_version": "0.3.0",
   "package_uid": "wobbly_life_decrypted_ap",
   "platform": "PC",
   "author": "Decrypt",
@@ -9,7 +9,7 @@
   "target_poptracker_version": "0.29.0",
   "variants": {
     "standard": {
-      "display_name": "Items Tracker (AP Auto-Tracking)",
+      "display_name": "Map & Items Tracker (AP Auto-Tracking)",
       "flags": ["ap"]
     }
   }

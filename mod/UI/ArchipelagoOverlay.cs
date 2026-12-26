@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using WobblyLifeDecrypted.Core;
@@ -6,14 +7,17 @@ using WobblyLifeDecrypted.Core;
 namespace WobblyLifeDecrypted.UI
 {
     /// <summary>
-    /// Toggleable IMGUI Archipelago panel (F7) with Connection/Chat, Check Tracker, QoL Warps, and Toast Feed.
+    /// Toggleable IMGUI Archipelago panel (F7) with Goal Progress Bar, Connection/Chat,
+    /// distance-sorted Check Tracker with one-click !hint, QoL Warps, Compass HUD, and Toast Feed.
     /// </summary>
     public sealed class ArchipelagoOverlay : MonoBehaviour
     {
+        private static readonly string[] Cardinals = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+
         private bool _showWindow = true;
         private bool _showCompass = true;
         private int _activeTab;
-        private Rect _windowRect = new Rect(20, 20, 450, 470);
+        private Rect _windowRect = new Rect(20, 20, 480, 500);
         private Vector2 _chatScroll = Vector2.zero;
         private Vector2 _trackerScroll = Vector2.zero;
         private string _trackerFilter = "";
@@ -66,9 +70,10 @@ namespace WobblyLifeDecrypted.UI
             var session = Plugin.Instance.Session;
 
             GUILayout.Label($"Status: {session.StatusMessage}");
-            if (ApSaveContext.IsActive)
+            if (ApSaveContext.IsActive && session.IsConnected)
             {
-                GUILayout.Label($"Save: {ApSaveContext.SlotKey} | Checks: {session.CheckedCount}/{session.TotalLocations} | Goal: {session.SlotConfig.Goal}");
+                GUILayout.Label($"Save: {ApSaveContext.SlotKey} | Checks: {session.CheckedCount}/{session.TotalLocations}");
+                DrawGoalProgressBar(session);
             }
 
             _activeTab = GUILayout.Toolbar(_activeTab, TabLabels);
@@ -88,6 +93,67 @@ namespace WobblyLifeDecrypted.UI
             }
 
             GUI.DragWindow(new Rect(0, 0, 10000, 24));
+        }
+
+        private static void DrawGoalProgressBar(ApSessionManager session)
+        {
+            var cfg = session.SlotConfig;
+            float progress = 0f;
+            string label;
+
+            switch (cfg.Goal)
+            {
+                case "present_hunt":
+                {
+                    int cur = session.GetCollectedPresentCount();
+                    int req = Math.Max(1, cfg.PresentGoalCount);
+                    progress = Mathf.Clamp01((float)cur / req);
+                    label = $"Goal (Present Hunt): {cur} / {req} ({Mathf.RoundToInt(progress * 100f)}%)";
+                    break;
+                }
+                case "museum_curator":
+                {
+                    int cur = ApSaveContext.State.CompletedMuseumCollections.Count;
+                    int req = Math.Max(1, cfg.MuseumGoalCollections);
+                    progress = Mathf.Clamp01((float)cur / req);
+                    label = $"Goal (Museum Curator): {cur} / {req} collections";
+                    break;
+                }
+                case "job_master":
+                {
+                    int cur = ApSaveContext.State.CompletedJobGuids.Count;
+                    int req = Math.Max(1, cfg.JobGoalCount);
+                    progress = Mathf.Clamp01((float)cur / req);
+                    label = $"Goal (Job Master): {cur} / {req} jobs";
+                    break;
+                }
+                case "mansion_owner":
+                    progress = ApSaveContext.State.OwnsMansion ? 1f : 0f;
+                    label = $"Goal (Mansion Owner): {(ApSaveContext.State.OwnsMansion ? "Owned!" : "Not yet owned")}";
+                    break;
+                case "void_boss":
+                    progress = ApSaveContext.State.DefeatedVoidBoss ? 1f : 0f;
+                    label = $"Goal (Void Boss): {(ApSaveContext.State.DefeatedVoidBoss ? "Defeated!" : "Alive in Space")}";
+                    break;
+                default:
+                    progress = session.TotalLocations > 0 ? Mathf.Clamp01((float)session.CheckedCount / session.TotalLocations) : 0f;
+                    label = $"Goal ({cfg.Goal}): {session.CheckedCount}/{session.TotalLocations} checks";
+                    break;
+            }
+
+            var barRect = GUILayoutUtility.GetRect(18, 20, GUILayout.ExpandWidth(true));
+            var prevBg = GUI.backgroundColor;
+            GUI.backgroundColor = new Color(0.12f, 0.15f, 0.22f, 0.95f);
+            GUI.Box(barRect, GUIContent.none);
+
+            if (progress > 0f)
+            {
+                var fillRect = new Rect(barRect.x + 1, barRect.y + 1, (barRect.width - 2) * progress, barRect.height - 2);
+                GUI.backgroundColor = progress >= 1f ? new Color(0.25f, 0.85f, 0.4f, 0.95f) : new Color(0.28f, 0.56f, 0.95f, 0.95f);
+                GUI.Box(fillRect, GUIContent.none);
+            }
+            GUI.backgroundColor = prevBg;
+            GUI.Label(new Rect(barRect.x + 8, barRect.y + 1, barRect.width - 16, barRect.height), label);
         }
 
         private void DrawConnectAndChatTab(ApSessionManager session)
@@ -167,22 +233,58 @@ namespace WobblyLifeDecrypted.UI
             _trackerFilter = GUILayout.TextField(_trackerFilter);
             GUILayout.EndHorizontal();
 
-            var uncheckedLocs = session.SlotConfig.LocationsById.Values
+            bool inGame = ItemGrantService.IsGameplayReady(out _, out var character);
+            Vector3 playerPos = inGame ? character.transform.position : Vector3.zero;
+            string activeWorld = inGame && GameInstance.Instance.GetActiveLoadScene() == LoadScene.Space
+                ? "space"
+                : "wobbly_island";
+
+            var candidates = session.SlotConfig.LocationsById.Values
                 .Where(l => !ApSaveContext.State.CheckedLocationIds.Contains(l.LocationId))
                 .Where(l => string.IsNullOrWhiteSpace(_trackerFilter)
                     || l.Name.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0
-                    || l.Kind.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0)
-                .OrderBy(l => l.World)
-                .ThenBy(l => l.Kind)
-                .ThenBy(l => l.Name)
-                .Take(100)
-                .ToList();
+                    || l.Kind.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0);
 
-            GUILayout.Label($"Remaining (showing {uncheckedLocs.Count} of {session.TotalLocations - session.CheckedCount}):");
+            List<LocationEntry> ordered = inGame
+                ? candidates
+                    .OrderBy(l => l.World == activeWorld ? 0 : 1)
+                    .ThenBy(l => l.HasPosition ? (l.Position - playerPos).sqrMagnitude : float.MaxValue)
+                    .ThenBy(l => l.Name)
+                    .Take(80)
+                    .ToList()
+                : candidates
+                    .OrderBy(l => l.World)
+                    .ThenBy(l => l.Kind)
+                    .ThenBy(l => l.Name)
+                    .Take(80)
+                    .ToList();
+
+            GUILayout.Label($"Remaining (showing {ordered.Count} of {session.TotalLocations - session.CheckedCount}, sorted by distance):");
             _trackerScroll = GUILayout.BeginScrollView(_trackerScroll, GUILayout.Height(300));
-            foreach (var loc in uncheckedLocs)
+            foreach (var loc in ordered)
             {
-                GUILayout.Label($"[{loc.World}] {loc.Name}");
+                GUILayout.BeginHorizontal();
+                string prefix;
+                if (inGame && loc.HasPosition && loc.World == activeWorld)
+                {
+                    Vector3 delta = loc.Position - playerPos;
+                    float dist = delta.magnitude;
+                    float angle = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
+                    if (angle < 0f) angle += 360f;
+                    string dir = Cardinals[Mathf.RoundToInt(angle / 45f) % 8];
+                    prefix = $"[{Mathf.RoundToInt(dist)}m {dir}]";
+                }
+                else
+                {
+                    prefix = $"[{loc.World}]";
+                }
+
+                GUILayout.Label($"{prefix} {loc.Name}");
+                if (GUILayout.Button("Hint", GUILayout.Width(44)))
+                {
+                    session.SendChat($"!hint_location {loc.Name}");
+                }
+                GUILayout.EndHorizontal();
             }
             GUILayout.EndScrollView();
         }
@@ -257,7 +359,7 @@ namespace WobblyLifeDecrypted.UI
                 return;
             }
 
-            float width = 520f;
+            float width = 540f;
             float x = (Screen.width - width) * 0.5f;
             var rect = new Rect(x, 12f, width, 28f);
 

@@ -19,27 +19,52 @@
     {
       "index": 1,
       "guid": "2eb3e298-8747-4258-a61f-0dbd2ef825b3",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -65.2,
+        47.6,
+        -244.6
+      ]
     },
     {
       "index": 2,
       "guid": "053c56e7-a20b-4107-9369-a1b3cb49821b",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        239.2,
+        48.2,
+        -240.1
+      ]
     },
     {
       "index": 3,
       "guid": "75704763-2235-4381-af6d-2e8f40a24618",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        316.8,
+        48.1,
+        -235.9
+      ]
     },
     {
       "index": 4,
       "guid": "2ec2c333-0e3f-4108-aef3-1d9c7e3fa683",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        248.9,
+        40.6,
+        -211.5
+      ]
     },
     {
       "index": 5,
       "guid": "f3ce6ef0-1aca-499d-9d18-cc6f66f51931",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -288.9,
+        31.5,
+        -35.6
+      ]
     },
     {
       "index": 6,
@@ -124,77 +149,152 @@
     {
       "index": 22,
       "guid": "c7c38131-a5f2-4fd9-bcf0-0dc2c78afb71",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        81.8,
+        -228.4,
+        217.5
+      ]
     },
     {
       "index": 23,
       "guid": "13f5e5b9-00ad-493a-8b59-0bdfe73cb8f2",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -388.5,
+        48.3,
+        -307.2
+      ]
     },
     {
       "index": 24,
       "guid": "862147a6-7bd1-4890-a1d7-28f2f6438762",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -364.3,
+        43.4,
+        -71.1
+      ]
     },
     {
       "index": 25,
       "guid": "580ddc3f-e2e9-483f-823e-0dbd58a20a16",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -153.0,
+        48.7,
+        16.0
+      ]
     },
     {
       "index": 26,
       "guid": "2712120e-38f5-4ce9-8268-1f8df2b19ab3",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -298.6,
+        99.8,
+        -93.7
+      ]
     },
     {
       "index": 27,
       "guid": "e7defeaa-dc30-46d5-aff5-6a951ccc3039",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -176.0,
+        58.3,
+        -184.0
+      ]
     },
     {
       "index": 28,
       "guid": "10b16b17-584b-4d24-a5e6-ab674f68b36d",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -391.1,
+        124.7,
+        696.0
+      ]
     },
     {
       "index": 29,
       "guid": "df078005-1b48-4325-bf77-81cb6c646e01",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -474.5,
+        21.6,
+        -258.6
+      ]
     },
     {
       "index": 30,
       "guid": "b3577a8e-9a1f-489b-8734-ab9d9fe0a3e4",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -395.9,
+        21.5,
+        -293.9
+      ]
     },
     {
       "index": 31,
       "guid": "e9a38964-83e0-49f7-b66c-0bad2a98c57b",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -281.4,
+        48.8,
+        -161.7
+      ]
     },
     {
       "index": 32,
       "guid": "34da264b-2db4-4270-884a-7bcbccc41882",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -716.5,
+        75.0,
+        754.2
+      ]
     },
     {
       "index": 33,
       "guid": "f7aeb504-da15-48fb-b5f5-425ef8f97b4c",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -946.0,
+        -224.1,
+        91.2
+      ]
     },
     {
       "index": 34,
       "guid": "2d68e588-017e-4754-909b-43a58ff4c2ef",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -1054.4,
+        -244.8,
+        448.2
+      ]
     },
     {
       "index": 35,
       "guid": "869debc9-ae23-4a77-98d8-b3ba0ecef0ee",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        535.9,
+        -46.5,
+        -35.0
+      ]
     },
     {
       "index": 36,
       "guid": "dbeef58f-d7b3-4029-9af8-6bb9b54492de",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        507.0,
+        -125.9,
+        -69.5
+      ]
     },
     {
       "index": 37,
@@ -229,7 +329,12 @@
     {
       "index": 43,
       "guid": "1b5ab826-ff68-46f5-a6c9-78b98deb8b32",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        233.1,
+        29.6,
+        708.9
+      ]
     },
     {
       "index": 44,
@@ -264,127 +369,252 @@
     {
       "index": 50,
       "guid": "e27fa4c6-d04b-4d22-9b6a-9227905e0acd",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -433.9,
+        -231.3,
+        882.2
+      ]
     },
     {
       "index": 51,
       "guid": "1d0c9777-6afa-4b0a-8547-de144df97b6e",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -457.5,
+        -208.4,
+        823.2
+      ]
     },
     {
       "index": 52,
       "guid": "588909d9-e919-43f1-abd2-ca5768070ff0",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -350.9,
+        -223.3,
+        874.0
+      ]
     },
     {
       "index": 53,
       "guid": "9e46cba9-4152-4188-95a1-6b67ad6fa107",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -191.4,
+        -231.2,
+        712.0
+      ]
     },
     {
       "index": 54,
       "guid": "7d3d524b-2467-4b36-8fa3-0fd7d26c0bc5",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -372.4,
+        -192.1,
+        688.4
+      ]
     },
     {
       "index": 55,
       "guid": "fc446f8f-4183-4d39-9c37-641d8b680239",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        1113.9,
+        74.3,
+        985.3
+      ]
     },
     {
       "index": 56,
       "guid": "bd0db935-27c4-4524-9804-a3fbb8e1766a",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        1038.8,
+        27.7,
+        648.8
+      ]
     },
     {
       "index": 57,
       "guid": "631fc24d-73fb-45fe-9d15-0531fb81afef",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        1003.9,
+        119.9,
+        -519.5
+      ]
     },
     {
       "index": 58,
       "guid": "1dd846ed-74b4-49d7-a17c-7c74f00fc05f",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        1067.4,
+        87.4,
+        -1001.2
+      ]
     },
     {
       "index": 59,
       "guid": "745c5a7b-f62c-478d-9aa3-5fa78c10a21a",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        930.8,
+        58.4,
+        1214.1
+      ]
     },
     {
       "index": 60,
       "guid": "a44786b1-1fa9-4fc9-9506-a9a027275316",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        801.3,
+        10.3,
+        1022.8
+      ]
     },
     {
       "index": 61,
       "guid": "61755db5-7c46-460f-bc8d-ba9ea378998c",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        881.8,
+        47.2,
+        647.2
+      ]
     },
     {
       "index": 62,
       "guid": "e316fd15-1867-44dd-993e-94276ef16b07",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        814.1,
+        39.6,
+        -963.8
+      ]
     },
     {
       "index": 63,
       "guid": "d07a6947-c7ff-415f-b6fb-656e5f90b36f",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        733.4,
+        99.7,
+        -414.7
+      ]
     },
     {
       "index": 64,
       "guid": "b9440b92-48d7-4711-9483-e10fc0567cde",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        774.3,
+        70.7,
+        -564.6
+      ]
     },
     {
       "index": 65,
       "guid": "df0fc7db-5086-42fc-a303-7eb8dd600e46",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        697.2,
+        8.8,
+        921.3
+      ]
     },
     {
       "index": 66,
       "guid": "718b2e8c-f890-45b4-9cdc-3c755ca30952",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        516.0,
+        34.4,
+        78.6
+      ]
     },
     {
       "index": 67,
       "guid": "8e129440-fc40-4376-bcdc-b6e53381f0e6",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        564.7,
+        25.4,
+        -1262.5
+      ]
     },
     {
       "index": 68,
       "guid": "6206cf3c-8e64-4fde-8cc6-b12551c88bc5",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        415.6,
+        24.2,
+        155.8
+      ]
     },
     {
       "index": 69,
       "guid": "bffe0e68-a6c5-4638-b29e-771070443db4",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        485.0,
+        15.3,
+        -1107.1
+      ]
     },
     {
       "index": 70,
       "guid": "d365fbca-3c21-436c-8d1a-5b98d664f947",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        387.7,
+        35.0,
+        49.2
+      ]
     },
     {
       "index": 71,
       "guid": "954acfa4-2387-4ad3-ae29-b2be0a149f9b",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        304.9,
+        30.8,
+        45.0
+      ]
     },
     {
       "index": 72,
       "guid": "09907b18-723e-4681-8f0b-9ec3bbe86b28",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        317.3,
+        15.5,
+        -831.7
+      ]
     },
     {
       "index": 73,
       "guid": "0fb53e1d-9b23-4152-a3a0-eded04fe361a",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        332.7,
+        15.4,
+        -952.6
+      ]
     },
     {
       "index": 74,
       "guid": "f7b8b358-3018-4d4b-8fde-c91bbd5bc978",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        227.3,
+        104.5,
+        690.5
+      ]
     },
     {
       "index": 75,
@@ -394,32 +624,62 @@
     {
       "index": 76,
       "guid": "63b71dc6-e520-49f0-b0fc-4bb29a0cd3e9",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        256.0,
+        38.6,
+        8.4
+      ]
     },
     {
       "index": 77,
       "guid": "64a306b6-c672-4583-ab95-70f7e3ed6a44",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        202.1,
+        20.0,
+        -479.1
+      ]
     },
     {
       "index": 78,
       "guid": "46dcbba9-0de6-4781-b11b-f7f61b9ae680",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        17.0,
+        41.1,
+        -358.0
+      ]
     },
     {
       "index": 79,
       "guid": "0117d3d4-3285-4c36-8985-67983d904231",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -70.5,
+        248.8,
+        879.0
+      ]
     },
     {
       "index": 80,
       "guid": "01273bfe-1c4b-4cb0-9eb7-78e885d3a91f",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -82.6,
+        231.5,
+        869.7
+      ]
     },
     {
       "index": 81,
       "guid": "d2e33106-cbb6-4970-83df-08ddde34dcd8",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -73.6,
+        187.4,
+        800.0
+      ]
     },
     {
       "index": 82,
@@ -429,47 +689,92 @@
     {
       "index": 83,
       "guid": "9e82af60-582b-44cb-9cc0-68995e2ef842",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -128.0,
+        223.9,
+        876.8
+      ]
     },
     {
       "index": 84,
       "guid": "67f98892-7c78-4505-8827-146a9cbf5f5b",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -139.8,
+        224.0,
+        889.1
+      ]
     },
     {
       "index": 85,
       "guid": "765f8149-b72c-4e45-a1fd-f334704c3a6f",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -145.0,
+        248.4,
+        642.0
+      ]
     },
     {
       "index": 86,
       "guid": "0fe5d30c-ad42-492a-aa6a-8f03fbd76fb7",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -117.3,
+        49.3,
+        178.6
+      ]
     },
     {
       "index": 87,
       "guid": "15d8fbad-8b8c-4582-b5aa-c7564492b485",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -111.3,
+        41.1,
+        -309.6
+      ]
     },
     {
       "index": 88,
       "guid": "b4372a1e-b93b-4e10-9427-53b2b4000298",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -229.8,
+        55.4,
+        224.5
+      ]
     },
     {
       "index": 89,
       "guid": "4baea890-acae-4c2f-a933-74dfd70f6453",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -228.4,
+        104.2,
+        -97.6
+      ]
     },
     {
       "index": 90,
       "guid": "e91a2ef5-edc8-4e19-9a36-fa8e3815b58a",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -255.8,
+        81.6,
+        -166.3
+      ]
     },
     {
       "index": 91,
       "guid": "3c9a9511-80f8-471a-a22d-4c452aa7b6f6",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -203.3,
+        116.1,
+        -175.3
+      ]
     },
     {
       "index": 92,
@@ -479,397 +784,792 @@
     {
       "index": 93,
       "guid": "93e10be5-9238-496e-ad11-efb7285e8d13",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -214.1,
+        40.6,
+        -332.9
+      ]
     },
     {
       "index": 94,
       "guid": "f9ee9d7f-1172-4899-8c26-69fdc3dbc5d4",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -209.8,
+        46.0,
+        -488.4
+      ]
     },
     {
       "index": 95,
       "guid": "36d161c1-52f6-4d13-9fdb-85e7b39a3171",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -276.7,
+        40.6,
+        -468.4
+      ]
     },
     {
       "index": 96,
       "guid": "84097401-12fa-4782-9d52-3d9d6b716147",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -228.9,
+        34.2,
+        -686.9
+      ]
     },
     {
       "index": 97,
       "guid": "acba450d-5072-436b-b3d2-c95c3ef764ed",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -302.3,
+        277.7,
+        869.2
+      ]
     },
     {
       "index": 98,
       "guid": "9fad0025-be12-4cd4-bbe0-cd442aca02e8",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -392.8,
+        230.3,
+        847.7
+      ]
     },
     {
       "index": 99,
       "guid": "e3edc9bd-b5be-41ea-81f2-83343c2acf78",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -322.1,
+        58.2,
+        157.5
+      ]
     },
     {
       "index": 100,
       "guid": "a9beb9e2-a6f5-46e9-983f-826fe5237f02",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -306.0,
+        104.5,
+        -85.6
+      ]
     },
     {
       "index": 101,
       "guid": "81b71fd1-e104-44fb-bf03-f1e74b3cc802",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -300.8,
+        40.3,
+        -333.6
+      ]
     },
     {
       "index": 102,
       "guid": "9ec6f34f-6579-4cc9-9bcb-4899143afa46",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -389.2,
+        12.4,
+        -506.2
+      ]
     },
     {
       "index": 103,
       "guid": "33e499ff-3871-4f99-b9f5-daa835d8bd81",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -495.6,
+        158.6,
+        807.5
+      ]
     },
     {
       "index": 104,
       "guid": "e48e29d3-afbf-4b85-8f96-e7207362be54",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -474.2,
+        94.2,
+        328.9
+      ]
     },
     {
       "index": 105,
       "guid": "bacaf37d-820d-43b2-befa-2011498385db",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -476.4,
+        42.5,
+        -418.9
+      ]
     },
     {
       "index": 106,
       "guid": "648a6a35-0afd-4806-809f-26a6711245d7",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -440.5,
+        14.9,
+        -637.0
+      ]
     },
     {
       "index": 107,
       "guid": "a0042448-65c8-425f-9d05-3b8e3563576b",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -428.0,
+        45.0,
+        -753.1
+      ]
     },
     {
       "index": 108,
       "guid": "6761b6d0-c5d1-4827-9013-9cb01c744ec6",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -531.3,
+        157.8,
+        730.5
+      ]
     },
     {
       "index": 109,
       "guid": "d63550cf-14bc-41cc-afe1-9435819b0b35",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -506.3,
+        195.1,
+        595.7
+      ]
     },
     {
       "index": 110,
       "guid": "4c9d6ffa-3e1f-4ac2-a6b4-9567f4081bdb",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -559.2,
+        50.0,
+        -122.2
+      ]
     },
     {
       "index": 111,
       "guid": "82c975da-380a-4713-bc3b-4f512c7e6548",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -618.4,
+        32.0,
+        -219.0
+      ]
     },
     {
       "index": 112,
       "guid": "b86e92d8-1a36-4aaf-96bf-a3fa7b46b8f0",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -749.5,
+        128.0,
+        732.0
+      ]
     },
     {
       "index": 113,
       "guid": "e27da007-34c2-4111-8ab2-faaf2712548e",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -776.1,
+        12.6,
+        -592.4
+      ]
     },
     {
       "index": 114,
       "guid": "bec0635b-1a4b-49ed-8196-58121c154e62",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -1032.0,
+        57.5,
+        67.6
+      ]
     },
     {
       "index": 115,
       "guid": "c2fd4249-90d8-4ab3-8d8b-cdad9d567a2c",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -1064.8,
+        57.2,
+        -137.4
+      ]
     },
     {
       "index": 116,
       "guid": "f82ee2be-8642-4461-aac1-ba1cc201cae6",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -1159.8,
+        62.2,
+        393.2
+      ]
     },
     {
       "index": 117,
       "guid": "2dea9c98-3457-4c9f-9e34-e18a28045ce0",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -1161.7,
+        65.8,
+        -21.9
+      ]
     },
     {
       "index": 118,
       "guid": "9a9c0557-1461-41b9-b07a-28a955b41f97",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -1255.9,
+        101.6,
+        184.7
+      ]
     },
     {
       "index": 119,
       "guid": "8393455c-d42a-48b2-b9fb-8d444228bf70",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        -88.0,
+        41.0,
+        -94.1
+      ]
     },
     {
       "index": 120,
       "guid": "11675360-6ffd-4a4d-8820-50cda74f4e2e",
-      "world": "wobbly_island"
+      "world": "wobbly_island",
+      "pos": [
+        214.2,
+        25.3,
+        226.0
+      ]
     },
     {
       "index": 1,
       "guid": "a2896fae-70f6-4806-863d-caaaf966aa14",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        544.8,
+        -13.1,
+        -811.9
+      ]
     },
     {
       "index": 2,
       "guid": "d0c4c185-a6ac-4976-9758-06ace600a7a4",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        812.5,
+        30.0,
+        -665.8
+      ]
     },
     {
       "index": 3,
       "guid": "599e5491-199d-4568-b113-5d70532d1229",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        635.1,
+        28.6,
+        -814.6
+      ]
     },
     {
       "index": 4,
       "guid": "ca5e7bde-2b3c-403c-a559-abbbcd650407",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -40.1,
+        -43.6,
+        162.7
+      ]
     },
     {
       "index": 5,
       "guid": "030f1698-a180-464e-8a18-c0dbe16d3d90",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -17.0,
+        -21.0,
+        168.7
+      ]
     },
     {
       "index": 6,
       "guid": "9edd7162-93a1-4e0c-adde-89716bf0ec0a",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        264.4,
+        171.1,
+        732.4
+      ]
     },
     {
       "index": 7,
       "guid": "35ca3016-d0c8-42a8-94ea-57029a7da5bc",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        217.4,
+        1.8,
+        -182.6
+      ]
     },
     {
       "index": 8,
       "guid": "d4b41cac-154a-4240-b4b8-60b02627c208",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        183.7,
+        1.9,
+        -43.0
+      ]
     },
     {
       "index": 9,
       "guid": "399bd1c7-3437-4be3-9d1a-f28368b3f933",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        250.6,
+        -12.9,
+        -80.5
+      ]
     },
     {
       "index": 10,
       "guid": "bd3a052f-cf9a-48e9-b48d-81167d8d5f85",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        163.4,
+        43.8,
+        -149.6
+      ]
     },
     {
       "index": 11,
       "guid": "b04f9c9d-8778-43ba-88ce-18a52489fb40",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        124.7,
+        32.4,
+        -106.0
+      ]
     },
     {
       "index": 12,
       "guid": "505ac9fd-c7f8-4fab-a5f5-e5feddec72eb",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        644.6,
+        -1840.7,
+        -1202.2
+      ]
     },
     {
       "index": 13,
       "guid": "9c2cad83-c2a4-4764-a78e-a1838933837c",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        552.2,
+        -1792.5,
+        -903.4
+      ]
     },
     {
       "index": 14,
       "guid": "a94be394-6f74-4be4-b1fe-2b4df71f19d2",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        1087.3,
+        -1772.9,
+        -403.4
+      ]
     },
     {
       "index": 15,
       "guid": "55c39d70-e23c-4764-b08e-fcd652c6109e",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -1072.8,
+        -334.5,
+        -148.2
+      ]
     },
     {
       "index": 16,
       "guid": "dcc42afd-1358-46fc-8430-cd59979cbc87",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        876.9,
+        -140.4,
+        -703.9
+      ]
     },
     {
       "index": 17,
       "guid": "0fc6692c-4937-4191-b8d4-b78d3e6192ee",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -759.6,
+        -1566.5,
+        -60.6
+      ]
     },
     {
       "index": 18,
       "guid": "7c706cce-1464-46f5-bf72-5d130ab49f42",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -742.2,
+        -1566.5,
+        -155.9
+      ]
     },
     {
       "index": 19,
       "guid": "77248a84-81d4-45ca-b636-c55dad158a13",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -791.1,
+        320.8,
+        -133.1
+      ]
     },
     {
       "index": 20,
       "guid": "3bb8f643-3dbd-47c8-b481-140b31825dc4",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -806.7,
+        341.3,
+        -168.5
+      ]
     },
     {
       "index": 21,
       "guid": "fda7944f-ad9f-48f5-aa64-b758ed5c86a6",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -24.9,
+        1494.6,
+        -66.1
+      ]
     },
     {
       "index": 22,
       "guid": "7ec9bb3e-8108-46ee-8e60-e8e199bbe9b8",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -130.8,
+        1501.5,
+        -346.0
+      ]
     },
     {
       "index": 23,
       "guid": "ef073001-cf2c-4987-976a-22253ed939ad",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -190.4,
+        1521.4,
+        -442.5
+      ]
     },
     {
       "index": 24,
       "guid": "1c36eb37-2253-4562-bd58-3c48dc3ad2ea",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        10.7,
+        1415.6,
+        -715.5
+      ]
     },
     {
       "index": 25,
       "guid": "46cdefc9-b0cf-420f-a0de-54c544555b38",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        28.6,
+        1415.5,
+        -634.2
+      ]
     },
     {
       "index": 26,
       "guid": "b62b2f69-0c1f-49f7-bf05-dff5057dde49",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        20.5,
+        1418.3,
+        -225.8
+      ]
     },
     {
       "index": 27,
       "guid": "7bbefab8-e206-47b5-bbf4-a604b7166ebe",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -880.0,
+        64.7,
+        -698.2
+      ]
     },
     {
       "index": 28,
       "guid": "31908145-56a5-47ab-95ae-9501f0c857a4",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -230.3,
+        -389.0,
+        1352.6
+      ]
     },
     {
       "index": 29,
       "guid": "be539265-c3e1-41fb-b3b7-029939fb45e8",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -196.9,
+        -373.2,
+        1346.5
+      ]
     },
     {
       "index": 30,
       "guid": "b6d12c98-784e-40ac-83f6-373ba1212eb0",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -262.1,
+        -374.6,
+        1366.4
+      ]
     },
     {
       "index": 31,
       "guid": "2f9a66ef-2310-4dd3-bb44-29fccf040c03",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -43.4,
+        27.7,
+        130.0
+      ]
     },
     {
       "index": 32,
       "guid": "8ae835f1-8640-427c-ae7b-0660a51f6045",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        210.9,
+        -41.2,
+        -121.3
+      ]
     },
     {
       "index": 33,
       "guid": "810ef274-3655-4841-962b-b1ae4145bb78",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -1121.6,
+        -1420.9,
+        428.7
+      ]
     },
     {
       "index": 34,
       "guid": "46e722ae-0df6-4971-a35f-6a308168a8f2",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -1075.4,
+        -1184.5,
+        415.6
+      ]
     },
     {
       "index": 35,
       "guid": "90e2ca79-3418-4f57-a490-a5bf30936f06",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        1155.4,
+        65.4,
+        388.7
+      ]
     },
     {
       "index": 36,
       "guid": "a8866713-9a48-4472-b637-7ec6465209f5",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        759.1,
+        -58.3,
+        965.9
+      ]
     },
     {
       "index": 37,
       "guid": "5eca14b2-4afe-4299-a2b2-352aff00e378",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        706.4,
+        57.1,
+        -853.3
+      ]
     },
     {
       "index": 38,
       "guid": "217dda54-5b8f-404f-b399-7694241c7b8d",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        582.9,
+        23.4,
+        -715.9
+      ]
     },
     {
       "index": 39,
       "guid": "6a4910cf-e819-4a10-960b-92859ba8d2ac",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        493.8,
+        54.7,
+        -930.1
+      ]
     },
     {
       "index": 40,
       "guid": "ca477a9a-c0b1-41c0-945f-9c9577ab232b",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        34.4,
+        1.6,
+        18.3
+      ]
     },
     {
       "index": 41,
       "guid": "ed66f06e-3567-4ef7-9861-567af13c6532",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -104.7,
+        -17.3,
+        -67.0
+      ]
     },
     {
       "index": 42,
       "guid": "1b473a43-b594-47dc-806d-4763e95af621",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -117.2,
+        31.4,
+        -30.1
+      ]
     },
     {
       "index": 43,
       "guid": "90779830-f3b3-402b-8155-46590ef5c9a2",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -150.9,
+        64.2,
+        -77.8
+      ]
     },
     {
       "index": 44,
       "guid": "e04886ef-fdf2-4217-a062-0d33778ba80c",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -143.2,
+        -13.2,
+        -133.0
+      ]
     },
     {
       "index": 45,
       "guid": "24d7850a-7c15-4ec5-b738-0bd64a2a7a35",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -250.7,
+        18.6,
+        -748.0
+      ]
     },
     {
       "index": 46,
       "guid": "e4672298-85d1-4359-92fe-9cfdeaae1ebe",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -680.1,
+        -9.8,
+        983.2
+      ]
     },
     {
       "index": 47,
       "guid": "2bf59401-e373-4ba9-a668-24c064790e00",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -758.2,
+        -158.0,
+        702.8
+      ]
     },
     {
       "index": 48,
       "guid": "6f926d9a-cb47-4eb5-aced-00a7fc3ef653",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -824.0,
+        -185.3,
+        588.1
+      ]
     },
     {
       "index": 49,
       "guid": "df8a0df5-4a1f-4639-9d57-2dd73db141da",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -891.2,
+        542.5,
+        436.7
+      ]
     },
     {
       "index": 50,
       "guid": "f6626d14-620c-431a-a2ca-a5075c24bbe6",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        -900.0,
+        -171.7,
+        813.4
+      ]
     },
     {
       "index": 51,
       "guid": "a9bdc7ca-a6bf-49db-8ed0-ba77fca129d2",
-      "world": "space"
+      "world": "space",
+      "pos": [
+        123.1,
+        51.3,
+        -62.4
+      ]
     }
   ],
   "museum_collections": [

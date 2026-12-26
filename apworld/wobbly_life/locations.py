@@ -147,6 +147,8 @@ def _build_all_locations() -> list[LocationSpec]:
 
     for i, p in enumerate(wi_presents):
         idx = int(p["index"])
+        raw_pos = p.get("pos")
+        pos_tuple = (float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2])) if raw_pos and len(raw_pos) == 3 else None
         # Spread later presents across Aerial & Underground so progression matters in all-presents mode.
         if idx > 95:
             region = "Wobbly Island - Aerial & Heights"
@@ -162,6 +164,7 @@ def _build_all_locations() -> list[LocationSpec]:
                 kind="present",
                 world="wobbly_island",
                 guid=p["guid"],
+                pos=pos_tuple,
             )
         )
 
@@ -181,6 +184,8 @@ def _build_all_locations() -> list[LocationSpec]:
 
     for i, p in enumerate(sp_presents):
         idx = int(p["index"])
+        raw_pos = p.get("pos")
+        pos_tuple = (float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2])) if raw_pos and len(raw_pos) == 3 else None
         region = "Space - Deep Space & Void" if idx > 35 else "Space - Station & Jobs"
         specs.append(
             LocationSpec(
@@ -190,6 +195,7 @@ def _build_all_locations() -> list[LocationSpec]:
                 kind="present",
                 world="space",
                 guid=p["guid"],
+                pos=pos_tuple,
             )
         )
 

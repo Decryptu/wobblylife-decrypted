@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import json
 import os
 import pathlib
@@ -357,6 +358,86 @@ def extract_scene_bundle(bundle_path: pathlib.Path, world: str) -> dict[str, Any
     }
 
 
+def extract_present_positions(
+    bundles_dir: pathlib.Path,
+    internal_to_bundle: dict[str, str],
+    target_guids: set[str],
+) -> dict[str, list[float]]:
+    """Scan Wobbly Island & Space scene bundles in parallel for Present 3D positions."""
+    scene_bundles: set[str] = set()
+    for asset_path, bname in internal_to_bundle.items():
+        if (
+            asset_path.endswith(".unity")
+            and ("WobblyIsland" in asset_path or "/Space/" in asset_path)
+            and "Audio" not in asset_path
+            and "Navigation" not in asset_path
+        ):
+            scene_bundles.add(bname)
+
+    def scan_bundle(bname: str) -> dict[str, list[float]]:
+        bpath = bundles_dir / bname
+        if not bpath.is_file():
+            return {}
+        try:
+            env = UnityPy.load(str(bpath))
+        except Exception:
+            return {}
+
+        hits: list[tuple[str, int, str]] = []
+        for obj in env.objects:
+            if obj.type.name != "MonoBehaviour":
+                continue
+            try:
+                tree = obj.read_typetree()
+            except Exception:
+                continue
+            g = (tree.get("guidString") or "").strip().lower()
+            if g in target_guids:
+                go_id = tree.get("m_GameObject", {}).get("m_PathID", 0)
+                if go_id:
+                    hits.append((obj.assets_file.name, go_id, g))
+
+        if not hits:
+            return {}
+
+        tr_by_id: dict[tuple[str, int], tuple[tuple[float, float, float], int]] = {}
+        tr_by_go: dict[tuple[str, int], int] = {}
+        for obj in env.objects:
+            if obj.type.name == "Transform":
+                tr = obj.read_typetree()
+                sf = obj.assets_file.name
+                go_id = tr["m_GameObject"]["m_PathID"]
+                lp = tr["m_LocalPosition"]
+                tr_by_id[(sf, obj.path_id)] = (
+                    (float(lp["x"]), float(lp["y"]), float(lp["z"])),
+                    tr["m_Father"]["m_PathID"],
+                )
+                tr_by_go[(sf, go_id)] = obj.path_id
+
+        found: dict[str, list[float]] = {}
+        for sf, go_id, g in hits:
+            tid = tr_by_go.get((sf, go_id))
+            if not tid:
+                continue
+            x = y = z = 0.0
+            depth = 0
+            while tid and (sf, tid) in tr_by_id and depth < 32:
+                (lx, ly, lz), father = tr_by_id[(sf, tid)]
+                x += lx
+                y += ly
+                z += lz
+                tid = father
+                depth += 1
+            found[g] = [round(x, 1), round(y, 1), round(z, 1)]
+        return found
+
+    positions: dict[str, list[float]] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for res in pool.map(scan_bundle, sorted(scene_bundles)):
+            positions.update(res)
+    return positions
+
+
 def extract_catalog(game_dir: pathlib.Path) -> dict[str, Any]:
     aa_dir = game_dir / "SharedAssets" / "aa"
     catalog_path = aa_dir / "catalog.json"
@@ -385,6 +466,13 @@ def extract_catalog(game_dir: pathlib.Path) -> dict[str, Any]:
     space = extract_scene_bundle(bundles_dir / space_bundle_name, "space")
 
     presents = wobbly["presents"] + space["presents"]
+    present_positions = extract_present_positions(
+        bundles_dir, internal_to_bundle, {p["guid"] for p in presents}
+    )
+    for p in presents:
+        pos = present_positions.get(p["guid"])
+        if pos is not None:
+            p["pos"] = pos
     museum_collections = wobbly["museum_collections"] + space["museum_collections"]
     fish_areas = wobbly["fish_areas"] + space["fish_areas"]
     jobs = wobbly["jobs"] + space["jobs"]
