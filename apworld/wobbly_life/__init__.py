@@ -97,6 +97,8 @@ class WobblyLifeWorld(World):
             "include_fishing": self.options.include_fishing,
             "include_secrets": self.options.include_secrets,
             "include_shops": self.options.include_shops,
+            "gate_vehicles": self.options.gate_vehicles,
+            "energy_link": self.options.energy_link,
             "death_link": self.options.death_link,
         }
         for key, opt in bool_options.items():
@@ -200,6 +202,8 @@ class WobblyLifeWorld(World):
             "museum_goal_collections": min(int(self.options.museum_goal_collections.value), max_collections),
             "job_goal_count": min(int(self.options.job_goal_count.value), max_jobs),
             "starting_cash": int(self.options.starting_cash.value),
+            "gate_vehicles": bool(self.options.gate_vehicles.value),
+            "energy_link": bool(self.options.energy_link.value),
             "death_link": bool(self.options.death_link.value),
             "death_link_mode": self.options.death_link_mode.current_key,
             "location_guid_map": {

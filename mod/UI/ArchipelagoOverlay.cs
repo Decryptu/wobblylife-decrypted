@@ -333,9 +333,32 @@ namespace WobblyLifeDecrypted.UI
             _showWaypoint3D = GUILayout.Toggle(_showWaypoint3D, " Show 3D In-World Waypoint Marker");
             GUILayout.Space(8);
 
+            var apSession = Plugin.Instance?.Session;
+            if (apSession != null && apSession.IsConnected && apSession.SlotConfig.EnergyLink)
+            {
+                GUILayout.Label($"EnergyLink Pool: ${apSession.EnergyLinkDollars} ({apSession.EnergyLinkBalance / 1_000_000_000.0:F2} GJ)");
+                GUI.enabled = controller != null;
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Deposit $50"))
+                {
+                    apSession.DepositEnergyLinkCash(50, controller);
+                }
+                if (GUILayout.Button("Withdraw $50"))
+                {
+                    apSession.WithdrawEnergyLinkCash(50, controller);
+                }
+                GUILayout.EndHorizontal();
+                GUI.enabled = true;
+                GUILayout.Space(8);
+            }
+
             if (ApSaveContext.IsActive)
             {
                 GUILayout.Label($"Space License: {(ApSaveContext.State.HasSpaceLicense ? "Unlocked" : "Locked")}");
+                if (apSession?.SlotConfig.GateVehicles == true)
+                {
+                    GUILayout.Label($"Vehicle Licenses ({ApSaveContext.State.UnlockedVehicleLicenses.Count}/6): {string.Join(", ", ApSaveContext.State.UnlockedVehicleLicenses.OrderBy(x => x))}");
+                }
                 GUILayout.Label($"Unlocked Abilities ({ApSaveContext.State.UnlockedAbilities.Count}):");
                 GUILayout.Label(string.Join(", ", ApSaveContext.State.UnlockedAbilities.OrderBy(x => x)));
             }

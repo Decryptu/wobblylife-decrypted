@@ -2,6 +2,14 @@
 
 All notable changes to **Wobbly Life Decrypted** are documented here.
 
+## v0.6.0
+
+- **Complete Traversal Outfit Wardrobe Unlocks:** Extracted and wired the final 2 verified Unity Wardrobe GUIDs (`Shirt_Alien` for Jetpack and `Hat_Data` for Weather Data Hat), completing 12/12 traversal outfit auto-unlocks in `ItemGrantService.cs`.
+- **Vehicle Category Gating (`gate_vehicles`):** Added optional YAML toggle and `TelephoneBox.GetUnlockedVehicles` Harmony patch to gate helicopters, planes, boats, UFOs, spaceships, and asteroid rovers until their Archipelago license is received.
+- **EnergyLink Cash Pool (`energy_link`):** Added optional Archipelago EnergyLink DataStorage integration (`$1 = 100 MJ`) with Deposit/Withdraw buttons in the in-game QoL tab.
+- **Player Hub Sync:** Added `gate_vehicles` and `energy_link` toggles and updated presets in `site/index.html` and `site/app.js`.
+- **C# Core Unit Tests in CI:** Added `tests/ModTests/` (xUnit on `net8.0`) testing `IdSpace`, `SlotKeyUtility`, and `ApSlotConfig`, wired into `.github/workflows/ci.yml`.
+
 ## v0.5.0
 
 - **Universal Tracker (UT) Support:** Added `ut_can_gen_without_yaml = True`, `interpret_slot_data`, and `re_gen_passthrough` option hydration in `apworld/wobbly_life/`, verified by an automated UT passthrough test in `tools/test_apworld.py`.

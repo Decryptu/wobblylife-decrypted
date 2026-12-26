@@ -19,7 +19,7 @@
   const fields = [
     "slotName", "goal", "includeSpace", "presentsMode", "museumMode",
     "jobsMode", "includeMissions", "housesMode", "includeFishing", "includeSecrets", "includeShops",
-    "presentGoalCount", "startingCash", "trapPercentage", "deathLink", "deathLinkMode"
+    "presentGoalCount", "startingCash", "trapPercentage", "gateVehicles", "energyLink", "deathLink", "deathLinkMode"
   ];
 
   function buildYaml() {
@@ -48,6 +48,8 @@
       `  present_goal_count: ${Number(el("presentGoalCount").value) || 40}`,
       `  starting_cash: ${Number(el("startingCash").value) || 0}`,
       `  trap_percentage: ${Number(el("trapPercentage").value) || 0}`,
+      `  gate_vehicles: ${el("gateVehicles").checked}`,
+      `  energy_link: ${el("energyLink").checked}`,
       `  death_link: ${el("deathLink").checked}`,
       `  death_link_mode: ${el("deathLinkMode").value}`,
     ];
@@ -70,20 +72,23 @@
     casual: {
       goal: "present_hunt", includeSpace: false, presentsMode: "milestones",
       museumMode: "collections_only", jobsMode: "unique_jobs", includeMissions: true,
-      housesMode: "affordable", includeFishing: false, presentGoalCount: 40,
-      startingCash: 200, trapPercentage: 0, deathLink: false, deathLinkMode: "respawn"
+      housesMode: "affordable", includeFishing: false, includeSecrets: true, includeShops: true,
+      presentGoalCount: 40, startingCash: 200, trapPercentage: 0,
+      gateVehicles: false, energyLink: false, deathLink: false, deathLinkMode: "respawn"
     },
     space: {
       goal: "void_boss", includeSpace: true, presentsMode: "all",
       museumMode: "artifacts_and_collections", jobsMode: "unique_jobs", includeMissions: true,
-      housesMode: "all", includeFishing: true, presentGoalCount: 80,
-      startingCash: 500, trapPercentage: 10, deathLink: false, deathLinkMode: "respawn"
+      housesMode: "all", includeFishing: true, includeSecrets: true, includeShops: true,
+      presentGoalCount: 80, startingCash: 500, trapPercentage: 10,
+      gateVehicles: true, energyLink: false, deathLink: false, deathLinkMode: "respawn"
     },
     museum: {
       goal: "museum_curator", includeSpace: false, presentsMode: "milestones",
       museumMode: "artifacts_and_collections", jobsMode: "unique_jobs", includeMissions: true,
-      housesMode: "affordable", includeFishing: false, presentGoalCount: 40,
-      startingCash: 300, trapPercentage: 0, deathLink: false, deathLinkMode: "respawn"
+      housesMode: "affordable", includeFishing: false, includeSecrets: true, includeShops: true,
+      presentGoalCount: 40, startingCash: 300, trapPercentage: 0,
+      gateVehicles: false, energyLink: false, deathLink: false, deathLinkMode: "respawn"
     }
   };
 

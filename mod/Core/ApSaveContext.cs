@@ -22,6 +22,7 @@ namespace WobblyLifeDecrypted.Core
         public HashSet<string> CompletedJobGuids { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> CompletedMuseumCollections { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> UnlockedAbilities { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        public HashSet<string> UnlockedVehicleLicenses { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public bool HasSpaceLicense { get; set; }
         public bool DefeatedVoidBoss { get; set; }
         public bool OwnsMansion { get; set; }
@@ -53,35 +54,7 @@ namespace WobblyLifeDecrypted.Core
         }
 
         public static string ComputeSlotKey(string seedName, string slotName)
-        {
-            var sb = new StringBuilder();
-            string cleanSlot = string.IsNullOrWhiteSpace(slotName) ? "player" : slotName.Trim().ToLowerInvariant();
-            foreach (char c in cleanSlot)
-            {
-                if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_')
-                {
-                    sb.Append(c);
-                }
-                else
-                {
-                    sb.Append('_');
-                }
-            }
-            string prefix = sb.ToString().Trim('_');
-            if (string.IsNullOrEmpty(prefix))
-            {
-                prefix = "player";
-            }
-            if (prefix.Length > 32)
-            {
-                prefix = prefix.Substring(0, 32);
-            }
-
-            using var sha = SHA256.Create();
-            byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(seedName ?? "default"));
-            string shortHash = BitConverter.ToString(hash, 0, 4).Replace("-", "").ToLowerInvariant();
-            return $"{prefix}_{shortHash}";
-        }
+            => SlotKeyUtility.ComputeSlotKey(seedName, slotName);
 
         public static void Activate(string seedName, string slotName, string host, int port)
         {

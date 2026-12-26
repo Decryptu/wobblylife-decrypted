@@ -64,6 +64,10 @@ namespace WobblyLifeDecrypted.Core
 
         public bool HasSpaceLicense => ApSaveContext.State.HasSpaceLicense;
 
+        public const long EnergyPerDollar = 100_000_000L; // $1 = 100 MJ
+        public long EnergyLinkBalance { get; private set; }
+        public long EnergyLinkDollars => EnergyLinkBalance / EnergyPerDollar;
+
         public bool TryDequeuePendingGrant(out ReceivedItemEvent ev)
         {
             if (_pendingGrants.Count > 0)
@@ -167,6 +171,13 @@ namespace WobblyLifeDecrypted.Core
                     };
                 }
 
+                // Configure EnergyLink if enabled in slot_data
+                EnergyLinkBalance = 0;
+                if (SlotConfig.EnergyLink)
+                {
+                    InitEnergyLink();
+                }
+
                 // Queue any items already received by the server
                 ReplayServerItems();
 
@@ -210,6 +221,86 @@ namespace WobblyLifeDecrypted.Core
                 return;
             }
             _session.Say(text.Trim());
+        }
+
+        private string GetEnergyLinkKey() => $"EnergyLink{_session.ConnectionInfo.Team}";
+
+        private void InitEnergyLink()
+        {
+            try
+            {
+                var ds = _session.DataStorage[Scope.Global, GetEnergyLinkKey()];
+                ds.Initialize(0L);
+                ds.OnValueChanged += (_, newVal, _) =>
+                {
+                    long parsed = 0;
+                    if (newVal != null && long.TryParse(newVal.ToString(), out long val))
+                    {
+                        parsed = val;
+                    }
+                    _mainThreadQueue.Enqueue(() => EnergyLinkBalance = Math.Max(0L, parsed));
+                };
+                ds.GetAsync<long>().ContinueWith(t =>
+                {
+                    if (!t.IsFaulted && !t.IsCanceled)
+                    {
+                        long val = Math.Max(0L, t.Result);
+                        _mainThreadQueue.Enqueue(() => EnergyLinkBalance = val);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log.LogWarning($"EnergyLink init warning: {ex.Message}");
+            }
+        }
+
+        public bool DepositEnergyLinkCash(int dollars, PlayerController controller)
+        {
+            if (!IsConnected || _session == null || !SlotConfig.EnergyLink || dollars <= 0 || controller == null)
+            {
+                return false;
+            }
+
+            var employment = controller.GetPlayerControllerEmployment();
+            var persistent = controller.GetPlayerPersistentData();
+            if (employment == null || persistent?.MiscData == null || persistent.MiscData.money < dollars)
+            {
+                PushToast($"Not enough cash to deposit ${dollars}.", new Color(1f, 0.55f, 0.45f));
+                return false;
+            }
+
+            employment.UpdateMoney(-dollars);
+            long joules = dollars * EnergyPerDollar;
+            _session.DataStorage[Scope.Global, GetEnergyLinkKey()] += joules;
+            PushToast($"Deposited ${dollars} into EnergyLink pool.", new Color(0.55f, 0.95f, 0.6f));
+            return true;
+        }
+
+        public bool WithdrawEnergyLinkCash(int dollars, PlayerController controller)
+        {
+            if (!IsConnected || _session == null || !SlotConfig.EnergyLink || dollars <= 0 || controller == null)
+            {
+                return false;
+            }
+
+            var employment = controller.GetPlayerControllerEmployment();
+            if (employment == null)
+            {
+                return false;
+            }
+
+            long joules = dollars * EnergyPerDollar;
+            if (EnergyLinkBalance < joules)
+            {
+                PushToast($"EnergyLink pool only has ${EnergyLinkDollars} available.", new Color(1f, 0.55f, 0.45f));
+                return false;
+            }
+
+            _session.DataStorage[Scope.Global, GetEnergyLinkKey()] -= joules;
+            employment.UpdateMoney(dollars);
+            PushToast($"Withdrew ${dollars} from EnergyLink pool.", new Color(0.55f, 0.95f, 0.6f));
+            return true;
         }
 
         public void SendLocationCheckByGuid(string guid, string fallbackLabel = null)

@@ -32,6 +32,8 @@ namespace WobblyLifeDecrypted.Core
         public int MuseumGoalCollections { get; private set; } = 6;
         public int JobGoalCount { get; private set; } = 15;
         public int StartingCash { get; private set; } = 200;
+        public bool GateVehicles { get; private set; }
+        public bool EnergyLink { get; private set; }
         public bool DeathLink { get; private set; }
         public string DeathLinkMode { get; private set; } = "respawn";
 
@@ -60,6 +62,8 @@ namespace WobblyLifeDecrypted.Core
             cfg.MuseumGoalCollections = ReadInt(slotData, "museum_goal_collections", 6);
             cfg.JobGoalCount = ReadInt(slotData, "job_goal_count", 15);
             cfg.StartingCash = ReadInt(slotData, "starting_cash", 200);
+            cfg.GateVehicles = ReadBool(slotData, "gate_vehicles", false);
+            cfg.EnergyLink = ReadBool(slotData, "energy_link", false);
             cfg.DeathLink = ReadBool(slotData, "death_link", false);
             cfg.DeathLinkMode = ReadString(slotData, "death_link_mode", "respawn");
 

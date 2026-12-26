@@ -159,6 +159,20 @@ class DeathLinkMode(Choice):
     default = 0
 
 
+class GateVehicles(Toggle):
+    """Gate specialized Telephone Box vehicle categories (helicopters, planes, boats, UFOs, spaceships, rovers) until their Archipelago license is received."""
+
+    display_name = "Gate Vehicle Categories"
+    default = False
+
+
+class EnergyLink(Toggle):
+    """Enable Archipelago EnergyLink to deposit/withdraw Wobbly Cash into the shared multiworld energy pool ($1 = 100 MJ)."""
+
+    display_name = "EnergyLink (Cash Pool)"
+    default = False
+
+
 @dataclass
 class WobblyLifeOptions(PerGameCommonOptions):
     goal: Goal
@@ -176,6 +190,8 @@ class WobblyLifeOptions(PerGameCommonOptions):
     job_goal_count: JobGoalCount
     starting_cash: StartingCash
     trap_percentage: TrapPercentage
+    gate_vehicles: GateVehicles
+    energy_link: EnergyLink
     death_link: DeathLink
     death_link_mode: DeathLinkMode
 
@@ -209,6 +225,8 @@ OPTION_GROUPS: list[OptionGroup] = [
         [
             StartingCash,
             TrapPercentage,
+            GateVehicles,
+            EnergyLink,
             DeathLink,
             DeathLinkMode,
         ],

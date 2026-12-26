@@ -62,9 +62,10 @@ namespace WobblyLifeDecrypted.Core
             [IdSpace.AsteroidRoverLicense] = new Guid("f8a06400-f73a-4479-892f-ae767cb1eba9"),
         };
 
-        // Verified ClothingAssetReference GUIDs for traversal outfits from data/world_catalog.json
+        // Verified ClothingAssetReference GUIDs for all 12 traversal outfits from data/world_catalog.json
         private static readonly Dictionary<long, Guid[]> TraversalOutfitUnlocks = new Dictionary<long, Guid[]>
         {
+            [IdSpace.Jetpack] = new[] { new Guid("37a8d222-e1cb-4a0e-94e0-63cb234e8023") }, // Shirt_Alien (ClothingJetpack)
             [IdSpace.PropellerHat] = new[] { new Guid("54d8f8a6-ff13-4fe3-bb89-3927f3659baf") },
             [IdSpace.Parachute] = new[] { new Guid("4c4581da-ade8-498d-ab55-07ebd1ffde73") },
             [IdSpace.MoonBoots] = new[] { new Guid("d52a4849-630a-4442-9a29-8b5d7ea59ef4") },
@@ -72,6 +73,7 @@ namespace WobblyLifeDecrypted.Core
             [IdSpace.Headlamp] = new[] { new Guid("b8bf0df3-850f-4f45-abbb-8d8d21225fb3") },
             [IdSpace.WizardMagicCape] = new[] { new Guid("4e11d509-6c6f-414b-8d36-09eff4ef6068") },
             [IdSpace.AncientTrialHat] = new[] { new Guid("e3fb17ff-d839-429d-beae-43dc44cd454d") },
+            [IdSpace.WeatherDataHat] = new[] { new Guid("ab083962-03d3-4c5c-9786-43cf00eef7a0") }, // Hat_Data (ClothingWeatherDataHat)
             [IdSpace.RobotFlightSuit] = new[]
             {
                 new Guid("93ea09ce-bd34-4d2f-a8ae-b96efae41e4e"),
@@ -207,6 +209,7 @@ namespace WobblyLifeDecrypted.Core
             if (VehicleLicenseUnlocks.TryGetValue(ev.ItemId, out var vehicleGuid))
             {
                 ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
+                ApSaveContext.State.UnlockedVehicleLicenses.Add(ev.ItemName);
                 GrantVehicleByGuid(controller, vehicleGuid);
                 return;
             }
@@ -222,11 +225,6 @@ namespace WobblyLifeDecrypted.Core
             {
                 case IdSpace.SpaceLicense:
                     ApSaveContext.State.HasSpaceLicense = true;
-                    break;
-
-                case IdSpace.Jetpack:
-                case IdSpace.WeatherDataHat:
-                    ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
                     break;
 
                 // Consumable currency, random unlocks, & traps only apply for strictly new indices
