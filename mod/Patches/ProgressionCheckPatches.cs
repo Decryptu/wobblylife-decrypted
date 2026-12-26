@@ -63,7 +63,7 @@ namespace WobblyLifeDecrypted.Patches
             }
         }
 
-        [HarmonyPatch(typeof(MissionMuseumCollectionData), "Unlock")]
+        [HarmonyPatch(typeof(MissionMuseumCollectionData), nameof(MissionMuseumCollectionData.Unlock), typeof(MissionMuseumData))]
         private static class MuseumCollectionUnlockPatch
         {
             private static void Postfix(MissionMuseumCollectionData __instance)

@@ -2,6 +2,15 @@
 
 All notable changes to **Wobbly Life Decrypted** are documented here.
 
+## v1.0.0
+
+- **Live In-Game Playtest Verified (`M4.2`):** Verified end-to-end inside *Wobbly Life* on Archipelago `0.6.8` (isolated saves, starting cash, Wardrobe & cash item grants, present & job check firing, Nearest-Check Compass, 3D In-World Waypoint, QoL warps, and EnergyLink deposit/withdraw).
+- **Live-Playtest Runtime Fixes:**
+  - Disambiguated `MissionMuseumCollectionData.Unlock(MissionMuseumData)` Harmony patch target and added per-class resilient Harmony patch loading in `Plugin.cs`.
+  - Moved the runtime & overlay onto a dedicated `DontDestroyOnLoad` + `HideFlags.HideAndDontSave` GameObject so Unity never destroys the plugin on scene loads when `BepInEx.cfg` has default `HideManagerGameObject = false`.
+  - Changed the default overlay toggle hotkey from `F7` to `F8` to avoid colliding with UnityExplorer.
+  - Switched Compass HUD and Check Tracker distance calculations to `PlayerCharacter.GetPlayerPosition()` and ignored `[0, 0, 0]` interior placeholder coordinates so 3D waypoints point accurately to real world checks.
+
 ## v0.6.0
 
 - **Complete Traversal Outfit Wardrobe Unlocks:** Extracted and wired the final 2 verified Unity Wardrobe GUIDs (`Shirt_Alien` for Jetpack and `Hat_Data` for Weather Data Hat), completing 12/12 traversal outfit auto-unlocks in `ItemGrantService.cs`.

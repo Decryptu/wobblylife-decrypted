@@ -41,10 +41,19 @@ namespace WobblyLifeDecrypted.UI
 
         private void Update()
         {
+            Plugin.Instance?.Session?.PumpMainThread();
+            Plugin.Instance?.ItemGrant?.Tick();
+            Plugin.Instance?.Compass?.Tick(Plugin.Instance.Session);
+
             if (Input.GetKeyDown(Plugin.Instance.ToggleUiKey.Value))
             {
                 _showWindow = !_showWindow;
             }
+        }
+
+        private void OnApplicationQuit()
+        {
+            Plugin.Instance?.Shutdown();
         }
 
         private void OnGUI()
@@ -243,7 +252,7 @@ namespace WobblyLifeDecrypted.UI
             GUILayout.EndHorizontal();
 
             bool inGame = ItemGrantService.IsGameplayReady(out _, out var character);
-            Vector3 playerPos = inGame ? character.transform.position : Vector3.zero;
+            Vector3 playerPos = inGame ? character.GetPlayerPosition() : Vector3.zero;
             string activeWorld = inGame && GameInstance.Instance.GetActiveLoadScene() == LoadScene.Space
                 ? "space"
                 : "wobbly_island";

@@ -14,7 +14,7 @@ namespace WobblyLifeDecrypted
     {
         public const string PluginGuid = "com.decrypt.wobblylife.archipelago";
         public const string PluginName = "Wobbly Life Decrypted";
-        public const string PluginVersion = "0.5.0";
+        public const string PluginVersion = "1.0.0";
 
         internal static Plugin Instance { get; private set; }
         internal static ManualLogSource Log => Instance.Logger;
@@ -40,29 +40,44 @@ namespace WobblyLifeDecrypted
             LastPort = Config.Bind("Connection", "Port", 38281, "Last Archipelago server port.");
             LastSlot = Config.Bind("Connection", "Slot", "WobblyPlayer", "Last Archipelago player slot name.");
             LastPassword = Config.Bind("Connection", "Password", "", "Optional Archipelago room password.");
-            ToggleUiKey = Config.Bind("UI", "ToggleKey", KeyCode.F7, "Key to toggle the Archipelago overlay.");
+            ToggleUiKey = Config.Bind("UI", "ToggleKey", KeyCode.F8, "Key to toggle the Archipelago overlay (F8 by default to avoid UnityExplorer F7).");
 
             Session = new ApSessionManager();
             ItemGrant = new ItemGrantService(Session);
             Compass = new CheckCompassService();
-            Overlay = gameObject.AddComponent<ArchipelagoOverlay>();
+
+            // Host runtime & UI on a dedicated HideAndDontSave GameObject so Unity never destroys it
+            // during scene loads even when BepInEx.cfg has HideManagerGameObject = false.
+            var runtimeHost = new GameObject("WobblyLifeDecrypted_Host");
+            UnityEngine.Object.DontDestroyOnLoad(runtimeHost);
+            runtimeHost.hideFlags = HideFlags.HideAndDontSave;
+            Overlay = runtimeHost.AddComponent<ArchipelagoOverlay>();
 
             SaveGameManager.onPreSave = (Action)Delegate.Combine(SaveGameManager.onPreSave, new Action(OnPreSave));
 
             _harmony = new Harmony(PluginGuid);
-            _harmony.PatchAll(typeof(Plugin).Assembly);
+            int patchedTypes = 0;
+            foreach (var type in typeof(Plugin).Assembly.GetTypes())
+            {
+                if (type.GetCustomAttributes(typeof(HarmonyPatch), inherit: false).Length == 0)
+                {
+                    continue;
+                }
+                try
+                {
+                    _harmony.CreateClassProcessor(type).Patch();
+                    patchedTypes++;
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError($"Failed to apply Harmony patch {type.FullName}: {ex}");
+                }
+            }
 
-            Logger.LogInfo($"{PluginName} v{PluginVersion} loaded. Press {ToggleUiKey.Value} to open the Archipelago panel.");
+            Logger.LogInfo($"{PluginName} v{PluginVersion} loaded ({patchedTypes} patch classes). Press {ToggleUiKey.Value} to open the Archipelago panel.");
         }
 
-        private void Update()
-        {
-            Session?.PumpMainThread();
-            ItemGrant?.Tick();
-            Compass?.Tick(Session);
-        }
-
-        private void OnDestroy()
+        internal void Shutdown()
         {
             SaveGameManager.onPreSave = (Action)Delegate.Remove(SaveGameManager.onPreSave, new Action(OnPreSave));
             ItemGrant?.RestoreTraps();

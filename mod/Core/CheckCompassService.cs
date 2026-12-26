@@ -56,7 +56,7 @@ namespace WobblyLifeDecrypted.Core
             string activeWorld = GameInstance.Instance.GetActiveLoadScene() == LoadScene.Space
                 ? "space"
                 : "wobbly_island";
-            Vector3 playerPos = character.transform.position;
+            Vector3 playerPos = character.GetPlayerPosition();
 
             LocationEntry nearest = null;
             Vector3 nearestPos = Vector3.zero;
@@ -142,7 +142,7 @@ namespace WobblyLifeDecrypted.Core
 
         private static bool TryResolvePosition(LocationEntry entry, bool hasGuidMgr, out Vector3 targetPos)
         {
-            if (entry.HasPosition)
+            if (entry.HasPosition && entry.Position.sqrMagnitude > 0.01f)
             {
                 targetPos = entry.Position;
                 return true;
