@@ -1,0 +1,54 @@
+# Roadmap
+
+Ordered milestones, current status, and standing scope decisions for **Wobbly Life Decrypted**. Keep this file updated as milestones complete so any contributor immediately knows the next task.
+
+## Goal
+
+A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: a playable `wobbly_life.apworld`, a BepInEx 5 x64 C# client mod with in-game Archipelago UI/chat/hints and DeathLink/QoL options, optional PopTracker auto-tracking, and a self-hosted GitHub Pages player hub.
+
+## Current Status
+
+- **Completed:**
+  - **M0 — Repository scaffold & decompile tooling:** repo layout mirroring `thelonging-decrypted` / `hkss-decrypted`, `.githooks/` + `tools/check_public_metadata.py`, and `tools/decompile.ps1` wired to `ilspycmd` for `Wobbly Life_Data\Managed\`.
+- **Next up (start here):**
+  - **M1.1 — Decompile & map Wobbly Life assemblies:** run `pwsh tools/decompile.ps1` on `Game.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` into gitignored `local/decompiled/`, and document the save system, progression flags (presents, artifacts, jobs, houses, vehicles, outfits, secrets/quests, Space update content), and Harmony hook targets in `docs/GAME_INTERNALS.md`.
+
+---
+
+## Milestones
+
+### M1 — Game Internals Audit & World Catalog
+- [ ] **M1.1** Decompile `Game.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` locally into `local/decompiled/` and document core managers (save/profile system, money/bank, job completion, presents, museum artifacts, quests/secrets, houses, vehicles, clothing, player spawning/teleporting, and multiplayer/host authority via `HawkNetworking.dll`) in `docs/GAME_INTERNALS.md`.
+- [ ] **M1.2** Determine how saves are stored locally (format, paths, slot isolation) and design isolated Archipelago slot saves so vanilla saves are never touched.
+- [ ] **M1.3** Build a repeatable catalog extractor (`tools/extract_catalog.py`) to dump structured IDs/metadata (presents, museum artifacts, jobs, quests, houses, vehicles, outfits) into `data/world_catalog.json` (no raw game assets or copyrighted strings).
+
+### M2 — Archipelago World Design & `wobbly_life.apworld`
+- [ ] **M2.1** Design the Archipelago randomizer spec (`docs/ARCHIPELAGO.md`):
+  - **Locations:** hidden presents, museum artifacts/collections, job first-completions, secret missions/quests, arcade/minigame milestones, shop/house milestones, Space content (optional toggle).
+  - **Items:** progressive job permits/areas, vehicle unlocks, house deeds, special gadgets/tools (e.g., jetpack/glider/shrink ray/grappling/etc. as discovered in M1), cash bundles, outfit unlocks, optional traps.
+  - **Goals:** configurable (e.g., Present Hunt, Museum Completion, Job Master, Mansion/Space goal, or All-Rounder).
+- [ ] **M2.2** Implement `apworld/wobbly_life/` targeting Archipelago `0.6.8+` with options, regions, access rules, YAML presets, and automated generation tests (`tools/build_apworld.py`, `tools/test_apworld.py`).
+
+### M3 — BepInEx 5 x64 C# Mod (`mod/`)
+- [ ] **M3.1** Scaffold `mod/WobblyLifeDecrypted.csproj` targeting BepInEx 5 x64 (`.NET Framework 4.7.2` / `netstandard2.1` matching the game's `MonoBleedingEdge` runtime) with Harmony and `Archipelago.MultiClient.Net`.
+- [ ] **M3.2** Implement isolated Archipelago save handling, in-game connection panel (host/port/slot/password), room chat, `!hint`, and classification-colored item/check notifications.
+- [ ] **M3.3** Implement Harmony hooks for all location checks (presents, artifacts, jobs, quests, milestones) and item grants (cash, vehicles, houses, outfits, gadgets, progressive unlocks) cleanly without breaking physics or save state.
+- [ ] **M3.4** Verify multiplayer / co-op behavior (or clearly document single-player vs. host-only sync via `HawkNetworking`).
+
+### M4 — Quality of Life, DeathLink & Polish
+- [ ] **M4.1** Add QoL options: fast-travel/teleport helper (optional), check tracker / nearest-unchecked compass or map pins, DeathLink support, and automatic rolling save backups.
+- [ ] **M4.2** End-to-end playtest of solo and multiworld seeds on Archipelago `0.6.8+`.
+
+### M5 — Tracker, Player Hub & Releases
+- [ ] **M5.1** PopTracker auto-tracking pack (`tracker/`) and Universal Tracker support.
+- [ ] **M5.2** GitHub Pages player hub (`site/`) with setup checklist and YAML generator.
+- [ ] **M5.3** Automated release packaging (`dist/` — matched `WobblyLifeDecrypted` plugin + `wobbly_life.apworld` + tracker pack) via GitHub Actions.
+
+---
+
+## Standing Decisions
+
+- **Target build:** Steam Windows 64-bit (`STANDALONEWINDOWS64_1.2.0.0-e212af2372d`, App ID `1211020`), Unity Mono (`MonoBleedingEdge`), **BepInEx 5 x64**.
+- **Target Archipelago:** `0.6.8` or newer.
+- **No game binaries or decompiled source in Git:** `local/decompiled/`, `local/saves/`, `.dll`s, and raw Unity assets stay gitignored. We never ship recompiled game assemblies—only our BepInEx Harmony plugin and `apworld`.
+- **Vanilla save safety:** Archipelago runs must use isolated per-slot saves and never overwrite a player's vanilla Wobbly Life saves.

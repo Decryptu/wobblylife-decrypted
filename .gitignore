@@ -1,0 +1,40 @@
+# Local research, decompiled game code, save backups, and extracted assets
+/local/
+/dist/
+/build/
+/build-*/
+
+# Never commit retail game binaries, assemblies, or raw Unity assets
+*.dll
+*.exe
+*.assets
+*.resS
+*.resource
+*.unity3d
+*.bundle
+
+# Local workspace instruction files (kept untracked)
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# .NET / C# build outputs
+bin/
+obj/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+*.pdb
+
+# Python / Node / editor state
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.vs/
+.idea/
+*.swp
+*~
+*.log
