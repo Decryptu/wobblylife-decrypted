@@ -243,5 +243,53 @@ namespace WobblyLifeDecrypted.Patches
                 }
             }
         }
+
+        [HarmonyPatch(typeof(ClothesShop), nameof(ClothesShop.Buy))]
+        private static class ClothesShopBuyPatch
+        {
+            private static void Postfix(PlayerController playerController)
+            {
+                if (playerController != null && playerController.IsLocal() && ApSaveContext.IsActive && Plugin.Instance?.Session?.IsConnected == true)
+                {
+                    Plugin.Instance.Session.SendLocationCheckByGuid("shop:clothes");
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(VehicleShop), nameof(VehicleShop.Buy))]
+        private static class VehicleShopBuyPatch
+        {
+            private static void Postfix(PlayerController playerController)
+            {
+                if (playerController != null && playerController.IsLocal() && ApSaveContext.IsActive && Plugin.Instance?.Session?.IsConnected == true)
+                {
+                    Plugin.Instance.Session.SendLocationCheckByGuid("shop:vehicle");
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(PetShop), nameof(PetShop.PurchasePet))]
+        private static class PetShopBuyPatch
+        {
+            private static void Postfix(PlayerController playerController)
+            {
+                if (playerController != null && playerController.IsLocal() && ApSaveContext.IsActive && Plugin.Instance?.Session?.IsConnected == true)
+                {
+                    Plugin.Instance.Session.SendLocationCheckByGuid("shop:pet");
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(SpaceCenterAstronautTrainingLicenseShop), nameof(SpaceCenterAstronautTrainingLicenseShop.Purchase))]
+        private static class AstronautLicenseBuyPatch
+        {
+            private static void Postfix(PlayerController controller)
+            {
+                if (controller != null && controller.IsLocal() && ApSaveContext.IsActive && Plugin.Instance?.Session?.IsConnected == true)
+                {
+                    Plugin.Instance.Session.SendLocationCheckByGuid("shop:astronaut_license");
+                }
+            }
+        }
     }
 }

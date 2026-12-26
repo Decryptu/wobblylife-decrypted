@@ -2,6 +2,12 @@
 
 All notable changes to **Wobbly Life Decrypted** are documented here.
 
+## v0.5.0
+
+- **Universal Tracker (UT) Support:** Added `ut_can_gen_without_yaml = True`, `interpret_slot_data`, and `re_gen_passthrough` option hydration in `apworld/wobbly_life/`, verified by an automated UT passthrough test in `tools/test_apworld.py`.
+- **Shop Milestone Checks:** Added `include_shops` option (`First Clothes`, `First Vehicle`, `First Pet`, `Astronaut Training License`) with Harmony hooks on `ClothesShop.Buy`, `VehicleShop.Buy`, `PetShop.PurchasePet`, and `SpaceCenterAstronautTrainingLicenseShop.Purchase`.
+- **3D In-World Waypoint Marker:** Projected screen-space waypoint beacon (`♦ <Check Name> (<dist>m)`) pointing directly to the pinned or nearest unchecked check in 3D space (toggleable in the QoL tab).
+
 ## v0.4.0
 
 - **Counter Secret Checks:** Added `include_secrets` option (Snowmen x10, Toxic Waste Barrels x25/x50, Candy Canes x10) and `PlayerControllerUnlocker.SetWobblyStat` Harmony hook.

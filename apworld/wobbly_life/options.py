@@ -99,6 +99,12 @@ class IncludeSecrets(DefaultOnToggle):
     display_name = "Include Counter Secrets"
 
 
+class IncludeShops(DefaultOnToggle):
+    """Include shop purchase milestones (First Clothes, First Vehicle, First Pet, Astronaut License)."""
+
+    display_name = "Include Shop Milestones"
+
+
 class PresentGoalCount(Range):
     """Number of presents required for Present Hunt / All-Rounder goals (clamped to active world)."""
 
@@ -164,6 +170,7 @@ class WobblyLifeOptions(PerGameCommonOptions):
     houses_mode: HousesMode
     include_fishing: IncludeFishing
     include_secrets: IncludeSecrets
+    include_shops: IncludeShops
     present_goal_count: PresentGoalCount
     museum_goal_collections: MuseumGoalCollections
     job_goal_count: JobGoalCount
@@ -194,6 +201,7 @@ OPTION_GROUPS: list[OptionGroup] = [
             HousesMode,
             IncludeFishing,
             IncludeSecrets,
+            IncludeShops,
         ],
     ),
     OptionGroup(

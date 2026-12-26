@@ -240,6 +240,31 @@ def run_generation_suite(ap_dir: Path, apworld_path: Path, seed: int) -> None:
                         assert sd["death_link"] is True
                         assert sd["death_link_mode"] == "knockout"
 
+                    if label == "solo_full_space_void_boss":
+                        # Verify Universal Tracker (UT) YAML-less regeneration matches active locations 1:1
+                        assert getattr(w, "ut_can_gen_without_yaml", False) is True
+                        interpreted = w.interpret_slot_data(sd)
+                        assert interpreted == sd
+                        orig_loc_names = {loc.name for loc in mw.get_locations(p) if loc.address is not None}
+
+                        from BaseClasses import MultiWorld
+                        ut_mw = MultiWorld(1)
+                        ut_mw.set_seed(seed)
+                        ut_mw.game[1] = "Wobbly Life"
+                        ut_mw.re_gen_passthrough = {"Wobbly Life": interpreted}
+                        ut_world = type(w)(ut_mw, 1)
+                        ut_mw.worlds[1] = ut_world
+                        ut_world.options = type(w).options_dataclass(
+                            **{name: opt.from_any(opt.default) for name, opt in type(w).options_dataclass.type_hints.items()}
+                        )
+                        ut_world.generate_early()
+                        ut_world.create_regions()
+                        ut_loc_names = {loc.name for loc in ut_mw.get_locations(1) if loc.address is not None}
+                        assert ut_loc_names == orig_loc_names, (
+                            f"UT regenerated {len(ut_loc_names)} locs != {len(orig_loc_names)} original locs"
+                        )
+                        print(f"PASS ut_passthrough_regen (matched {len(ut_loc_names)} locations without YAML)")
+
                 print(
                     f"PASS {label} (players={mw.players}, items={len(mw.get_items())}, locs={len(mw.get_locations())})"
                 )

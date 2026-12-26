@@ -14,6 +14,10 @@ namespace WobblyLifeDecrypted.Core
         private float _nextRefreshTime;
         public long? PinnedLocationId { get; private set; }
         public string CachedBanner { get; private set; } = "";
+        public bool HasActiveTarget { get; private set; }
+        public Vector3 ActiveTargetPos { get; private set; }
+        public string ActiveTargetLabel { get; private set; } = "";
+        public int ActiveTargetDistance { get; private set; }
 
         public void PinLocation(long locationId)
         {
@@ -32,6 +36,7 @@ namespace WobblyLifeDecrypted.Core
             if (session == null || !session.IsConnected || !ApSaveContext.IsActive)
             {
                 CachedBanner = "";
+                HasActiveTarget = false;
                 return;
             }
 
@@ -44,6 +49,7 @@ namespace WobblyLifeDecrypted.Core
             if (!ItemGrantService.IsGameplayReady(out _, out var character))
             {
                 CachedBanner = "";
+                HasActiveTarget = false;
                 return;
             }
 
@@ -108,6 +114,7 @@ namespace WobblyLifeDecrypted.Core
             if (nearest == null)
             {
                 CachedBanner = "";
+                HasActiveTarget = false;
                 return;
             }
 
@@ -124,8 +131,13 @@ namespace WobblyLifeDecrypted.Core
                 elev = delta.y > 0f ? $" (+{Mathf.RoundToInt(delta.y)}m up)" : $" ({Mathf.RoundToInt(delta.y)}m down)";
             }
 
+            HasActiveTarget = true;
+            ActiveTargetPos = nearestPos;
+            ActiveTargetLabel = nearest.Name;
+            ActiveTargetDistance = Mathf.RoundToInt(dist);
+
             string labelPrefix = isPinnedTarget ? "Pinned Check" : "Nearest Check";
-            CachedBanner = $"{labelPrefix}: {nearest.Name} — {Mathf.RoundToInt(dist)}m {dir}{elev}";
+            CachedBanner = $"{labelPrefix}: {nearest.Name} — {ActiveTargetDistance}m {dir}{elev}";
         }
 
         private static bool TryResolvePosition(LocationEntry entry, bool hasGuidMgr, out Vector3 targetPos)

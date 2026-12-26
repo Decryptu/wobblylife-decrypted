@@ -16,6 +16,7 @@ namespace WobblyLifeDecrypted.UI
 
         private bool _showWindow = true;
         private bool _showCompass = true;
+        private bool _showWaypoint3D = true;
         private int _activeTab;
         private Rect _windowRect = new Rect(20, 20, 480, 500);
         private Vector2 _chatScroll = Vector2.zero;
@@ -52,6 +53,10 @@ namespace WobblyLifeDecrypted.UI
             if (_showCompass)
             {
                 DrawCompassBanner();
+            }
+            if (_showWaypoint3D)
+            {
+                DrawWorldWaypoint();
             }
 
             if (_showWindow)
@@ -325,6 +330,7 @@ namespace WobblyLifeDecrypted.UI
             GUI.enabled = true;
             GUILayout.Space(8);
             _showCompass = GUILayout.Toggle(_showCompass, " Show Nearest-Check Compass HUD");
+            _showWaypoint3D = GUILayout.Toggle(_showWaypoint3D, " Show 3D In-World Waypoint Marker");
             GUILayout.Space(8);
 
             if (ApSaveContext.IsActive)
@@ -384,6 +390,44 @@ namespace WobblyLifeDecrypted.UI
             var prev = GUI.color;
             GUI.color = new Color(0.7f, 0.92f, 1f);
             GUI.Label(new Rect(x + 12f, 16f, width - 24f, 22f), banner);
+            GUI.color = prev;
+        }
+
+        private static void DrawWorldWaypoint()
+        {
+            var compass = Plugin.Instance?.Compass;
+            if (compass == null || !compass.HasActiveTarget)
+            {
+                return;
+            }
+
+            var cam = Camera.main;
+            if (cam == null)
+            {
+                return;
+            }
+
+            Vector3 screenPos = cam.WorldToScreenPoint(compass.ActiveTargetPos + Vector3.up * 2f);
+            if (screenPos.z <= 0.5f)
+            {
+                return;
+            }
+
+            float guiX = Mathf.Clamp(screenPos.x, 80f, Screen.width - 80f);
+            float guiY = Mathf.Clamp(Screen.height - screenPos.y, 50f, Screen.height - 40f);
+
+            string text = $"♦ {compass.ActiveTargetLabel} ({compass.ActiveTargetDistance}m)";
+            float width = Mathf.Clamp(text.Length * 7.2f + 16f, 140f, 340f);
+            var rect = new Rect(guiX - width * 0.5f, guiY - 12f, width, 24f);
+
+            var prevBg = GUI.backgroundColor;
+            GUI.backgroundColor = new Color(0.08f, 0.14f, 0.24f, 0.8f);
+            GUI.Box(rect, GUIContent.none);
+            GUI.backgroundColor = prevBg;
+
+            var prev = GUI.color;
+            GUI.color = compass.PinnedLocationId.HasValue ? new Color(1f, 0.88f, 0.4f) : new Color(0.65f, 0.95f, 1f);
+            GUI.Label(new Rect(rect.x + 8f, rect.y + 2f, rect.width - 16f, 20f), text);
             GUI.color = prev;
         }
     }

@@ -108,6 +108,13 @@ COUNTER_SECRET_MILESTONES: tuple[tuple[str, int, str, str], ...] = (
     ("CandyCanes", 10, "Secret: Collect 10 Candy Canes", "Wobbly Island"),
 )
 
+SHOP_MILESTONES: tuple[tuple[str, str, str], ...] = (
+    ("shop:clothes", "Shop Milestone: Buy Clothing at a Clothes Shop", "Wobbly Island"),
+    ("shop:vehicle", "Shop Milestone: Buy a Vehicle at a Vehicle Shop", "Wobbly Island"),
+    ("shop:pet", "Shop Milestone: Adopt a Pet at the Pet Shop", "Wobbly Island"),
+    ("shop:astronaut_license", "Shop Milestone: Buy Astronaut Training License", "Wobbly Island"),
+)
+
 
 def _humanize_name(raw: str) -> str:
     text = raw
@@ -422,6 +429,20 @@ def _build_all_locations() -> list[LocationSpec]:
             )
         )
 
+    # 8. Shop Purchase Milestones (+2150..+2199)
+    for sh_idx, (shop_key, label, region) in enumerate(SHOP_MILESTONES):
+        specs.append(
+            LocationSpec(
+                code=BASE_ID + 2150 + sh_idx,
+                name=label,
+                region=region,
+                kind="shop_milestone",
+                world="wobbly_island",
+                guid=shop_key,
+                meta=shop_key,
+            )
+        )
+
     return specs
 
 
@@ -437,6 +458,7 @@ LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Houses": {s.name for s in ALL_LOCATION_SPECS if s.kind in ("house_affordable", "house_luxury")},
     "Fishing": {s.name for s in ALL_LOCATION_SPECS if s.kind == "fishing_area"},
     "Secrets": {s.name for s in ALL_LOCATION_SPECS if s.kind == "counter_secret"},
+    "Shops": {s.name for s in ALL_LOCATION_SPECS if s.kind == "shop_milestone"},
     "Space": {s.name for s in ALL_LOCATION_SPECS if s.world == "space"},
 }
 
@@ -451,6 +473,7 @@ def get_active_locations(options: WobblyLifeOptions) -> list[LocationSpec]:
     houses_mode = int(options.houses_mode.value)
     include_fishing = bool(options.include_fishing.value)
     include_secrets = bool(options.include_secrets.value)
+    include_shops = bool(options.include_shops.value)
 
     active: list[LocationSpec] = []
     for spec in ALL_LOCATION_SPECS:
@@ -488,5 +511,8 @@ def get_active_locations(options: WobblyLifeOptions) -> list[LocationSpec]:
                 active.append(spec)
         elif spec.kind == "counter_secret":
             if include_secrets:
+                active.append(spec)
+        elif spec.kind == "shop_milestone":
+            if include_shops:
                 active.append(spec)
     return active

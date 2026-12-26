@@ -52,6 +52,9 @@ class WobblyLifeWorld(World):
     options_dataclass = WobblyLifeOptions
     options: WobblyLifeOptions
 
+    # Universal Tracker (UT) YAML-less regeneration support
+    ut_can_gen_without_yaml: ClassVar[bool] = True
+
     item_name_to_id: ClassVar[dict[str, int]] = ITEM_NAME_TO_ID
     location_name_to_id: ClassVar[dict[str, int]] = LOCATION_NAME_TO_ID
     item_name_groups: ClassVar[dict[str, set[str]]] = ITEM_NAME_GROUPS
@@ -59,7 +62,50 @@ class WobblyLifeWorld(World):
 
     _active_locations: list[LocationSpec]
 
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        """Universal Tracker hook: return slot_data directly for re_gen_passthrough."""
+        return slot_data
+
+    def _apply_ut_passthrough(self) -> None:
+        passthrough = getattr(self.multiworld, "re_gen_passthrough", None)
+        if not isinstance(passthrough, dict) or self.game not in passthrough:
+            return
+        sd = passthrough[self.game]
+        if not isinstance(sd, dict):
+            return
+
+        choice_options = {
+            "goal": self.options.goal,
+            "presents_mode": self.options.presents_mode,
+            "museum_mode": self.options.museum_mode,
+            "jobs_mode": self.options.jobs_mode,
+            "houses_mode": self.options.houses_mode,
+            "death_link_mode": self.options.death_link_mode,
+        }
+        for key, opt in choice_options.items():
+            if key in sd and isinstance(sd[key], str):
+                mapped = opt.name_lookup
+                for val, name in mapped.items():
+                    if name == sd[key]:
+                        opt.value = val
+                        break
+
+        bool_options = {
+            "include_space": self.options.include_space,
+            "include_missions": self.options.include_missions,
+            "include_fishing": self.options.include_fishing,
+            "include_secrets": self.options.include_secrets,
+            "include_shops": self.options.include_shops,
+            "death_link": self.options.death_link,
+        }
+        for key, opt in bool_options.items():
+            if key in sd:
+                opt.value = int(bool(sd[key]))
+
     def generate_early(self) -> None:
+        self._apply_ut_passthrough()
+
         # Void Boss goal requires Space content.
         if int(self.options.goal.value) == 4 and not bool(self.options.include_space.value):
             self.options.include_space.value = 1
@@ -149,6 +195,7 @@ class WobblyLifeWorld(World):
             "houses_mode": self.options.houses_mode.current_key,
             "include_fishing": bool(self.options.include_fishing.value),
             "include_secrets": bool(self.options.include_secrets.value),
+            "include_shops": bool(self.options.include_shops.value),
             "present_goal_count": min(int(self.options.present_goal_count.value), max_presents),
             "museum_goal_collections": min(int(self.options.museum_goal_collections.value), max_collections),
             "job_goal_count": min(int(self.options.job_goal_count.value), max_jobs),
