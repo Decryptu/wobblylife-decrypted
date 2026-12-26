@@ -18,7 +18,7 @@
   const el = (id) => document.getElementById(id);
   const fields = [
     "slotName", "goal", "includeSpace", "presentsMode", "museumMode",
-    "jobsMode", "includeMissions", "housesMode", "includeFishing",
+    "jobsMode", "includeMissions", "housesMode", "includeFishing", "includeSecrets",
     "presentGoalCount", "startingCash", "trapPercentage", "deathLink", "deathLinkMode"
   ];
 
@@ -43,6 +43,7 @@
       `  include_missions: ${el("includeMissions").checked}`,
       `  houses_mode: ${el("housesMode").value}`,
       `  include_fishing: ${el("includeFishing").checked}`,
+      `  include_secrets: ${el("includeSecrets").checked}`,
       `  present_goal_count: ${Number(el("presentGoalCount").value) || 40}`,
       `  starting_cash: ${Number(el("startingCash").value) || 0}`,
       `  trap_percentage: ${Number(el("trapPercentage").value) || 0}`,

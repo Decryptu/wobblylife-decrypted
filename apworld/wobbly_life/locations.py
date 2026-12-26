@@ -101,6 +101,13 @@ SPACE_PRESENT_MILESTONES: tuple[tuple[int, str], ...] = (
     (51, "Space Presents Milestone (100% / 51)"),
 )
 
+COUNTER_SECRET_MILESTONES: tuple[tuple[str, int, str, str], ...] = (
+    ("SnowmanDestroyed", 10, "Secret: Destroy 10 Snowmen", "Wobbly Island"),
+    ("ToxicWasteBarrelsFed", 25, "Secret: Feed 25 Toxic Waste Barrels", "Wobbly Island"),
+    ("ToxicWasteBarrelsFed", 50, "Secret: Feed 50 Toxic Waste Barrels", "Wobbly Island - Underground & Secrets"),
+    ("CandyCanes", 10, "Secret: Collect 10 Candy Canes", "Wobbly Island"),
+)
+
 
 def _humanize_name(raw: str) -> str:
     text = raw
@@ -149,8 +156,15 @@ def _build_all_locations() -> list[LocationSpec]:
         idx = int(p["index"])
         raw_pos = p.get("pos")
         pos_tuple = (float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2])) if raw_pos and len(raw_pos) == 3 else None
-        # Spread later presents across Aerial & Underground so progression matters in all-presents mode.
-        if idx > 95:
+        # Classify by real 3D altitude when available, falling back to index brackets for interior presents.
+        if pos_tuple is not None:
+            if pos_tuple[1] >= 120.0:
+                region = "Wobbly Island - Aerial & Heights"
+            elif pos_tuple[1] <= -15.0:
+                region = "Wobbly Island - Underground & Secrets"
+            else:
+                region = "Wobbly Island"
+        elif idx > 95:
             region = "Wobbly Island - Aerial & Heights"
         elif idx > 80:
             region = "Wobbly Island - Underground & Secrets"
@@ -394,6 +408,20 @@ def _build_all_locations() -> list[LocationSpec]:
             )
         )
 
+    # 7. Sandbox Counter Secret Milestones (+2100..+2149)
+    for s_idx, (stat_name, threshold, label, region) in enumerate(COUNTER_SECRET_MILESTONES):
+        specs.append(
+            LocationSpec(
+                code=BASE_ID + 2100 + s_idx,
+                name=label,
+                region=region,
+                kind="counter_secret",
+                world="wobbly_island",
+                guid=f"stat:{stat_name}:{threshold}",
+                meta=stat_name,
+            )
+        )
+
     return specs
 
 
@@ -408,6 +436,7 @@ LOCATION_NAME_GROUPS: dict[str, set[str]] = {
     "Quests": {s.name for s in ALL_LOCATION_SPECS if s.kind == "mission"},
     "Houses": {s.name for s in ALL_LOCATION_SPECS if s.kind in ("house_affordable", "house_luxury")},
     "Fishing": {s.name for s in ALL_LOCATION_SPECS if s.kind == "fishing_area"},
+    "Secrets": {s.name for s in ALL_LOCATION_SPECS if s.kind == "counter_secret"},
     "Space": {s.name for s in ALL_LOCATION_SPECS if s.world == "space"},
 }
 
@@ -421,6 +450,7 @@ def get_active_locations(options: WobblyLifeOptions) -> list[LocationSpec]:
     include_missions = bool(options.include_missions.value)
     houses_mode = int(options.houses_mode.value)
     include_fishing = bool(options.include_fishing.value)
+    include_secrets = bool(options.include_secrets.value)
 
     active: list[LocationSpec] = []
     for spec in ALL_LOCATION_SPECS:
@@ -455,5 +485,8 @@ def get_active_locations(options: WobblyLifeOptions) -> list[LocationSpec]:
                 active.append(spec)
         elif spec.kind == "fishing_area":
             if include_fishing:
+                active.append(spec)
+        elif spec.kind == "counter_secret":
+            if include_secrets:
                 active.append(spec)
     return active

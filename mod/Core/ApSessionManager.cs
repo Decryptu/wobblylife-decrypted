@@ -43,6 +43,12 @@ namespace WobblyLifeDecrypted.Core
         private ArchipelagoSession _session;
         private DeathLinkService _deathLinkService;
         private bool _goalSent;
+        private bool _manualDisconnect;
+        private string _lastHost = "";
+        private int _lastPort = 38281;
+        private string _lastPassword = "";
+        private int _reconnectAttempts;
+        private float _nextReconnectTime;
 
         public bool IsConnected { get; private set; }
         public string StatusMessage { get; private set; } = "Disconnected";
@@ -86,6 +92,12 @@ namespace WobblyLifeDecrypted.Core
             {
                 Disconnect(restoreVanillaSaves: true);
             }
+
+            _manualDisconnect = false;
+            _lastHost = host;
+            _lastPort = port;
+            _lastPassword = password ?? "";
+            _reconnectAttempts = 0;
 
             StatusMessage = $"Connecting to {host}:{port}...";
             Plugin.Instance.LastHost.Value = host;
@@ -174,6 +186,8 @@ namespace WobblyLifeDecrypted.Core
 
         public void Disconnect(bool restoreVanillaSaves)
         {
+            _manualDisconnect = true;
+            _reconnectAttempts = 0;
             CleanupSocket();
             IsConnected = false;
             _goalSent = false;
@@ -325,6 +339,15 @@ namespace WobblyLifeDecrypted.Core
             }
 
             float now = Time.unscaledTime;
+            if (!IsConnected && !_manualDisconnect && ApSaveContext.IsActive && _reconnectAttempts > 0 && _reconnectAttempts <= 5 && now >= _nextReconnectTime)
+            {
+                int attempt = _reconnectAttempts;
+                _reconnectAttempts++;
+                _nextReconnectTime = now + Math.Min(30f, attempt * 5f);
+                PushChat($"Auto-reconnect attempt {attempt}/5...", new Color(1f, 0.85f, 0.4f));
+                Connect(_lastHost, _lastPort, SlotName, _lastPassword);
+            }
+
             for (int i = Toasts.Count - 1; i >= 0; i--)
             {
                 if (Toasts[i].ExpireTime <= now)
@@ -444,6 +467,12 @@ namespace WobblyLifeDecrypted.Core
                     IsConnected = false;
                     StatusMessage = $"Disconnected: {reason}";
                     PushChat(StatusMessage, new Color(1f, 0.55f, 0.45f));
+                    if (!_manualDisconnect && ApSaveContext.IsActive)
+                    {
+                        _reconnectAttempts = 1;
+                        _nextReconnectTime = Time.unscaledTime + 5f;
+                        PushToast("Connection lost — will auto-reconnect in 5s", new Color(1f, 0.8f, 0.35f));
+                    }
                 }
             });
         }

@@ -148,6 +148,7 @@ class WobblyLifeWorld(World):
             "include_missions": bool(self.options.include_missions.value),
             "houses_mode": self.options.houses_mode.current_key,
             "include_fishing": bool(self.options.include_fishing.value),
+            "include_secrets": bool(self.options.include_secrets.value),
             "present_goal_count": min(int(self.options.present_goal_count.value), max_presents),
             "museum_goal_collections": min(int(self.options.museum_goal_collections.value), max_collections),
             "job_goal_count": min(int(self.options.job_goal_count.value), max_jobs),

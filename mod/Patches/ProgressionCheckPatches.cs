@@ -216,5 +216,32 @@ namespace WobblyLifeDecrypted.Patches
                 }
             }
         }
+
+        [HarmonyPatch(typeof(PlayerControllerUnlocker), nameof(PlayerControllerUnlocker.SetWobblyStat))]
+        private static class CounterSecretStatPatch
+        {
+            private static void Postfix(WobblyPlayerStat playerStat, ushort stat)
+            {
+                if (!ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                var session = Plugin.Instance.Session;
+                switch (playerStat)
+                {
+                    case WobblyPlayerStat.SnowmanDestroyed:
+                        if (stat >= 10) session.SendLocationCheckByGuid("stat:SnowmanDestroyed:10");
+                        break;
+                    case WobblyPlayerStat.ToxicWasteBarrelsFed:
+                        if (stat >= 25) session.SendLocationCheckByGuid("stat:ToxicWasteBarrelsFed:25");
+                        if (stat >= 50) session.SendLocationCheckByGuid("stat:ToxicWasteBarrelsFed:50");
+                        break;
+                    case WobblyPlayerStat.CandyCanes:
+                        if (stat >= 10) session.SendLocationCheckByGuid("stat:CandyCanes:10");
+                        break;
+                }
+            }
+        }
     }
 }

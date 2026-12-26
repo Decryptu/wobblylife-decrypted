@@ -14,7 +14,7 @@ namespace WobblyLifeDecrypted
     {
         public const string PluginGuid = "com.decrypt.wobblylife.archipelago";
         public const string PluginName = "Wobbly Life Decrypted";
-        public const string PluginVersion = "0.3.0";
+        public const string PluginVersion = "0.4.0";
 
         internal static Plugin Instance { get; private set; }
         internal static ManualLogSource Log => Instance.Logger;

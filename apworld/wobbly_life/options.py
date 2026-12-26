@@ -93,6 +93,12 @@ class IncludeFishing(Toggle):
     default = False
 
 
+class IncludeSecrets(DefaultOnToggle):
+    """Include sandbox counter secret milestones (Snowmen, Toxic Waste Barrels, Candy Canes)."""
+
+    display_name = "Include Counter Secrets"
+
+
 class PresentGoalCount(Range):
     """Number of presents required for Present Hunt / All-Rounder goals (clamped to active world)."""
 
@@ -157,6 +163,7 @@ class WobblyLifeOptions(PerGameCommonOptions):
     include_missions: IncludeMissions
     houses_mode: HousesMode
     include_fishing: IncludeFishing
+    include_secrets: IncludeSecrets
     present_goal_count: PresentGoalCount
     museum_goal_collections: MuseumGoalCollections
     job_goal_count: JobGoalCount
@@ -186,6 +193,7 @@ OPTION_GROUPS: list[OptionGroup] = [
             IncludeMissions,
             HousesMode,
             IncludeFishing,
+            IncludeSecrets,
         ],
     ),
     OptionGroup(

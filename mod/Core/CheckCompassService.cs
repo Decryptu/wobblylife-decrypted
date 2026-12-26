@@ -12,7 +12,20 @@ namespace WobblyLifeDecrypted.Core
         private static readonly string[] Cardinals = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
 
         private float _nextRefreshTime;
+        public long? PinnedLocationId { get; private set; }
         public string CachedBanner { get; private set; } = "";
+
+        public void PinLocation(long locationId)
+        {
+            PinnedLocationId = locationId;
+            _nextRefreshTime = 0f;
+        }
+
+        public void ClearPin()
+        {
+            PinnedLocationId = null;
+            _nextRefreshTime = 0f;
+        }
 
         public void Tick(ApSessionManager session)
         {
@@ -42,45 +55,53 @@ namespace WobblyLifeDecrypted.Core
             LocationEntry nearest = null;
             Vector3 nearestPos = Vector3.zero;
             float bestDistSq = float.MaxValue;
+            bool isPinnedTarget = false;
 
             bool hasGuidMgr = UnitySingleton<GUIDComponentManager>.InstanceExists;
 
-            foreach (var entry in session.SlotConfig.LocationsById.Values)
+            // If user pinned a specific check, track it directly until checked or cleared
+            if (PinnedLocationId.HasValue)
             {
-                if (entry.World != activeWorld)
+                if (ApSaveContext.State.CheckedLocationIds.Contains(PinnedLocationId.Value))
                 {
-                    continue;
+                    PinnedLocationId = null;
                 }
-                if (ApSaveContext.State.CheckedLocationIds.Contains(entry.LocationId))
+                else if (session.SlotConfig.LocationsById.TryGetValue(PinnedLocationId.Value, out var pinned)
+                    && pinned.World == activeWorld
+                    && TryResolvePosition(pinned, hasGuidMgr, out var pPos))
                 {
-                    continue;
+                    nearest = pinned;
+                    nearestPos = pPos;
+                    bestDistSq = (pPos - playerPos).sqrMagnitude;
+                    isPinnedTarget = true;
                 }
+            }
 
-                Vector3 targetPos;
-                if (entry.HasPosition)
+            if (nearest == null)
+            {
+                foreach (var entry in session.SlotConfig.LocationsById.Values)
                 {
-                    targetPos = entry.Position;
-                }
-                else if (hasGuidMgr && entry.Kind == "present" && Guid.TryParse(entry.Guid, out var pGuid))
-                {
-                    var comp = UnitySingleton<GUIDComponentManager>.Instance.GetFirstGUIDComponent(pGuid);
-                    if (comp == null)
+                    if (entry.World != activeWorld)
                     {
                         continue;
                     }
-                    targetPos = comp.transform.position;
-                }
-                else
-                {
-                    continue;
-                }
+                    if (ApSaveContext.State.CheckedLocationIds.Contains(entry.LocationId))
+                    {
+                        continue;
+                    }
 
-                float dSq = (targetPos - playerPos).sqrMagnitude;
-                if (dSq < bestDistSq)
-                {
-                    bestDistSq = dSq;
-                    nearest = entry;
-                    nearestPos = targetPos;
+                    if (!TryResolvePosition(entry, hasGuidMgr, out var targetPos))
+                    {
+                        continue;
+                    }
+
+                    float dSq = (targetPos - playerPos).sqrMagnitude;
+                    if (dSq < bestDistSq)
+                    {
+                        bestDistSq = dSq;
+                        nearest = entry;
+                        nearestPos = targetPos;
+                    }
                 }
             }
 
@@ -103,7 +124,28 @@ namespace WobblyLifeDecrypted.Core
                 elev = delta.y > 0f ? $" (+{Mathf.RoundToInt(delta.y)}m up)" : $" ({Mathf.RoundToInt(delta.y)}m down)";
             }
 
-            CachedBanner = $"Nearest Check: {nearest.Name} — {Mathf.RoundToInt(dist)}m {dir}{elev}";
+            string labelPrefix = isPinnedTarget ? "Pinned Check" : "Nearest Check";
+            CachedBanner = $"{labelPrefix}: {nearest.Name} — {Mathf.RoundToInt(dist)}m {dir}{elev}";
+        }
+
+        private static bool TryResolvePosition(LocationEntry entry, bool hasGuidMgr, out Vector3 targetPos)
+        {
+            if (entry.HasPosition)
+            {
+                targetPos = entry.Position;
+                return true;
+            }
+            if (hasGuidMgr && entry.Kind == "present" && Guid.TryParse(entry.Guid, out var pGuid))
+            {
+                var comp = UnitySingleton<GUIDComponentManager>.Instance.GetFirstGUIDComponent(pGuid);
+                if (comp != null)
+                {
+                    targetPos = comp.transform.position;
+                    return true;
+                }
+            }
+            targetPos = Vector3.zero;
+            return false;
         }
     }
 }

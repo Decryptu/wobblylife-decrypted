@@ -231,6 +231,10 @@ namespace WobblyLifeDecrypted.UI
             GUILayout.BeginHorizontal();
             GUILayout.Label("Filter:", GUILayout.Width(45));
             _trackerFilter = GUILayout.TextField(_trackerFilter);
+            if (Plugin.Instance.Compass.PinnedLocationId.HasValue && GUILayout.Button("Clear Pin", GUILayout.Width(72)))
+            {
+                Plugin.Instance.Compass.ClearPin();
+            }
             GUILayout.EndHorizontal();
 
             bool inGame = ItemGrantService.IsGameplayReady(out _, out var character);
@@ -280,6 +284,15 @@ namespace WobblyLifeDecrypted.UI
                 }
 
                 GUILayout.Label($"{prefix} {loc.Name}");
+                if (loc.HasPosition || loc.Kind == "present")
+                {
+                    bool pinned = Plugin.Instance.Compass.PinnedLocationId == loc.LocationId;
+                    if (GUILayout.Button(pinned ? "Pinned" : "Track", GUILayout.Width(54)))
+                    {
+                        if (pinned) Plugin.Instance.Compass.ClearPin();
+                        else Plugin.Instance.Compass.PinLocation(loc.LocationId);
+                    }
+                }
                 if (GUILayout.Button("Hint", GUILayout.Width(44)))
                 {
                     session.SendChat($"!hint_location {loc.Name}");
