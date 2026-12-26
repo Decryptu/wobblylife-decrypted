@@ -1,0 +1,16 @@
+name: WobblyPlayer
+description: Approachable Wobbly Island preset (~100 checks, Present Hunt goal).
+game: Wobbly Life
+Wobbly Life:
+  goal: present_hunt
+  include_space: false
+  presents_mode: milestones
+  museum_mode: collections_only
+  jobs_mode: unique_jobs
+  include_missions: true
+  houses_mode: affordable
+  include_fishing: false
+  present_goal_count: 40
+  starting_cash: 200
+  trap_percentage: 0
+  death_link: false

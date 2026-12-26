@@ -14,8 +14,11 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
     - **M1.1:** decompiled `Game.dll`, `Space.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` into `local/decompiled/` and documented internals & Harmony hook targets in `docs/GAME_INTERNALS.md`.
     - **M1.2:** verified live Windows save paths and designed sibling-directory save isolation via `ComputerSaveGameManager.GetUserPath()` + `ap_state.json` sidecar in `docs/SAVE_ISOLATION.md`.
     - **M1.3:** built `tools/extract_catalog.py` to extract 171 presents, 16 museum collections (67 artifacts), 18 fish areas, 58 job dispensors, 94 missions, 33 houses, 117 vehicles, 671 clothing pieces, and 34 pets into `data/world_catalog.json`, verified by `tests/test_catalog.py`.
+  - **M2 — Archipelago World Design & `wobbly_life.apworld`:**
+    - **M2.1:** wrote `docs/ARCHIPELAGO.md` defining the ID space (`1211020000+`), regions, access rules, location/item pools, 6 configurable goals, Space/DeathLink options, and `slot_data` contract.
+    - **M2.2:** implemented `apworld/wobbly_life/` for Archipelago `0.6.8+`, YAML presets (`apworld/presets/`), `tools/build_apworld.py`, and `tools/test_apworld.py` (6/6 solo & 2-player multiworld generation tests passing).
 - **Next up (start here):**
-  - **M2.1 — Archipelago randomizer design spec:** write `docs/ARCHIPELAGO.md` defining regions, location pools, item pools, access rules, goals, and options built on `data/world_catalog.json`.
+  - **M3.1 — BepInEx 5 x64 C# Mod scaffold:** create `mod/WobblyLifeDecrypted.csproj` targeting BepInEx 5 x64 (`net472` / `netstandard2.1`) with Harmony and `Archipelago.MultiClient.Net`, wired to `Game.dll`, `Space.dll`, and `HawkNetworking.dll`.
 
 ---
 
@@ -27,11 +30,11 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
 - [x] **M1.3** Build a repeatable catalog extractor (`tools/extract_catalog.py`) to dump structured IDs/metadata (presents, museum artifacts, fish areas, jobs, missions, houses, vehicles, outfits, pets) into `data/world_catalog.json` (no raw game assets or copyrighted strings), with validation tests in `tests/test_catalog.py`.
 
 ### M2 — Archipelago World Design & `wobbly_life.apworld`
-- [ ] **M2.1** Design the Archipelago randomizer spec (`docs/ARCHIPELAGO.md`):
-  - **Locations:** hidden presents, museum artifacts/collections, job first-completions, secret missions/quests, arcade/minigame milestones, shop/house milestones, Space content (optional toggle).
-  - **Items:** progressive job permits/areas, vehicle unlocks, house deeds, special gadgets/tools (e.g., jetpack/glider/shrink ray/grappling/etc. as discovered in M1), cash bundles, outfit unlocks, optional traps.
-  - **Goals:** configurable (e.g., Present Hunt, Museum Completion, Job Master, Mansion/Space goal, or All-Rounder).
-- [ ] **M2.2** Implement `apworld/wobbly_life/` targeting Archipelago `0.6.8+` with options, regions, access rules, YAML presets, and automated generation tests (`tools/build_apworld.py`, `tools/test_apworld.py`).
+- [x] **M2.1** Design the Archipelago randomizer spec (`docs/ARCHIPELAGO.md`):
+  - **Locations:** hidden presents, museum artifacts/collections, job first-completions, secret missions/quests, shop/house milestones, fishing areas, Space content (optional toggle).
+  - **Items:** Space License, traversal outfits (`ClothingCustom`), vehicle licenses, house deeds, pets, cash/Space Credit bundles, outfit/vehicle unlocks, optional traps.
+  - **Goals:** configurable (`present_hunt`, `museum_curator`, `job_master`, `mansion_owner`, `void_boss`, `all_rounder`).
+- [x] **M2.2** Implement `apworld/wobbly_life/` targeting Archipelago `0.6.8+` with options, regions, access rules, YAML presets (`apworld/presets/`), and automated generation tests (`tools/build_apworld.py`, `tools/test_apworld.py`).
 
 ### M3 — BepInEx 5 x64 C# Mod (`mod/`)
 - [ ] **M3.1** Scaffold `mod/WobblyLifeDecrypted.csproj` targeting BepInEx 5 x64 (`.NET Framework 4.7.2` / `netstandard2.1` matching the game's `MonoBleedingEdge` runtime) with Harmony and `Archipelago.MultiClient.Net`.

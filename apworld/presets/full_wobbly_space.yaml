@@ -1,0 +1,15 @@
+name: SpaceWobbly
+description: Full Wobbly Island + Space expansion run targeting the Space Void Plant Boss.
+game: Wobbly Life
+Wobbly Life:
+  goal: void_boss
+  include_space: true
+  presents_mode: all
+  museum_mode: artifacts_and_collections
+  jobs_mode: unique_jobs
+  include_missions: true
+  houses_mode: all
+  include_fishing: true
+  starting_cash: 500
+  trap_percentage: 10
+  death_link: false
