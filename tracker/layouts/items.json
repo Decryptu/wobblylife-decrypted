@@ -1,0 +1,20 @@
+{
+  "item_grid": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "itemgrid",
+        "item_margin": "4,4",
+        "h_alignment": "left",
+        "rows": [
+          ["space_license", "jetpack", "propeller_hat", "parachute", "moon_boots", "cloud_pack"],
+          ["headlamp", "wizard_cape", "trial_hat", "weather_hat", "robot_flight", "alien_gravity"],
+          ["mining_drill", "helicopter", "plane", "speedboat", "ufo", "spaceship"],
+          ["rover"]
+        ]
+      }
+    ]
+  }
+}

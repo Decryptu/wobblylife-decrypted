@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow for tracker icon packaging
+        run: python -m pip install pillow
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Build apworld and tracker pack
+        run: python tools/build_release.py --version ci
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wobbly-life-decrypted-artifacts
+          path: dist/

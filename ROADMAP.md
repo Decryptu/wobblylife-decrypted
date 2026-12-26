@@ -21,9 +21,12 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
     - **M3.1–M3.3:** scaffolded `mod/WobblyLifeDecrypted.csproj` (`netstandard2.1`, BepInEx 5 x64, Harmony, `Archipelago.MultiClient.Net` `6.7.1`), isolated save handling (`ApSaveContext`), AP client & IMGUI overlay (`F7`), Harmony hooks for checks/gates/DeathLink/auto-complete guards, concrete House Deed/Pet/Clothing GUID grants, and `tests/test_id_space.py`.
     - **M3.4:** documented single-player (`OfflineMode`), split-screen, and online `HawkNetworking` co-op behavior in `docs/MULTIPLAYER.md` and added `tools/deploy_mod.ps1`.
   - **M4.1 — Quality of Life & DeathLink:** added fast-travel warps (bus stop / owned house / island start), filterable Check Tracker tab, `ClothingCustom` traversal ability gating, DeathLink (`respawn` / `knockout`), and isolated rolling save backups.
+  - **M5 — Tracker, Player Hub & Releases:**
+    - **M5.1:** created PopTracker AP auto-tracking pack (`tracker/` + `tools/build_tracker.py` with original generated badge icons) verified by `tests/test_tracker.py`.
+    - **M5.2:** created GitHub Pages player hub (`site/`) with persistent setup checklist and interactive YAML generator.
+    - **M5.3:** added `tools/build_release.py` and GitHub Actions workflows (`.github/workflows/ci.yml`, `.github/workflows/pages.yml`).
 - **Next up (start here):**
-  - **M4.2 — End-to-end live playtest:** run `pwsh tools/deploy_mod.ps1 -DeployApworld`, generate a seed on Archipelago `0.6.8+`, and playtest in *Wobbly Life*.
-  - **M5 — PopTracker pack, GitHub Pages player hub & release workflow.**
+  - **M4.2 — End-to-end live playtest:** launch *Wobbly Life* (plugin and `wobbly_life.apworld` already deployed locally via `tools/deploy_mod.ps1 -DeployApworld`), connect via `F7`, and verify checks, item grants, isolated saves, and goal completion live in-game.
 
 ---
 
@@ -52,9 +55,9 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
 - [ ] **M4.2** End-to-end playtest of solo and multiworld seeds on Archipelago `0.6.8+`.
 
 ### M5 — Tracker, Player Hub & Releases
-- [ ] **M5.1** PopTracker auto-tracking pack (`tracker/`) and Universal Tracker support.
-- [ ] **M5.2** GitHub Pages player hub (`site/`) with setup checklist and YAML generator.
-- [ ] **M5.3** Automated release packaging (`dist/` — matched `WobblyLifeDecrypted` plugin + `wobbly_life.apworld` + tracker pack) via GitHub Actions.
+- [x] **M5.1** PopTracker auto-tracking pack (`tracker/` + `tools/build_tracker.py`, verified by `tests/test_tracker.py`).
+- [x] **M5.2** GitHub Pages player hub (`site/`) with persistent setup checklist and interactive YAML generator.
+- [x] **M5.3** Automated release packaging (`tools/build_release.py` -> `dist/` matched `WobblyLifeDecrypted` plugin + `wobbly_life.apworld` + tracker pack) and GitHub Actions CI/Pages workflows (`.github/workflows/`).
 
 ---
 

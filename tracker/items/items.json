@@ -1,0 +1,21 @@
+[
+  { "name": "Space License", "type": "toggle", "img": "images/items/space_license.png", "codes": "space_license" },
+  { "name": "Jetpack", "type": "toggle", "img": "images/items/jetpack.png", "codes": "jetpack" },
+  { "name": "Propeller Hat", "type": "toggle", "img": "images/items/propeller_hat.png", "codes": "propeller_hat" },
+  { "name": "Parachute", "type": "toggle", "img": "images/items/parachute.png", "codes": "parachute" },
+  { "name": "Moon Boots", "type": "toggle", "img": "images/items/moon_boots.png", "codes": "moon_boots" },
+  { "name": "Cloud Pack", "type": "toggle", "img": "images/items/cloud_pack.png", "codes": "cloud_pack" },
+  { "name": "Headlamp", "type": "toggle", "img": "images/items/headlamp.png", "codes": "headlamp" },
+  { "name": "Wizard Magic Cape", "type": "toggle", "img": "images/items/wizard_cape.png", "codes": "wizard_cape" },
+  { "name": "Ancient Trial Hat", "type": "toggle", "img": "images/items/trial_hat.png", "codes": "trial_hat" },
+  { "name": "Weather Data Hat", "type": "toggle", "img": "images/items/weather_hat.png", "codes": "weather_hat" },
+  { "name": "Robot Flight Suit", "type": "toggle", "img": "images/items/robot_flight.png", "codes": "robot_flight" },
+  { "name": "Alien Gravity Suit", "type": "toggle", "img": "images/items/alien_gravity.png", "codes": "alien_gravity" },
+  { "name": "Mining Drill Suit", "type": "toggle", "img": "images/items/mining_drill.png", "codes": "mining_drill" },
+  { "name": "Helicopter License", "type": "toggle", "img": "images/items/helicopter.png", "codes": "helicopter" },
+  { "name": "Plane License", "type": "toggle", "img": "images/items/plane.png", "codes": "plane" },
+  { "name": "Speedboat License", "type": "toggle", "img": "images/items/speedboat.png", "codes": "speedboat" },
+  { "name": "UFO License", "type": "toggle", "img": "images/items/ufo.png", "codes": "ufo" },
+  { "name": "Spaceship License", "type": "toggle", "img": "images/items/spaceship.png", "codes": "spaceship" },
+  { "name": "Asteroid Rover License", "type": "toggle", "img": "images/items/rover.png", "codes": "rover" }
+]
