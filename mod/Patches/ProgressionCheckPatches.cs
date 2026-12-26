@@ -1,0 +1,180 @@
+using System;
+using HarmonyLib;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using WobblyLifeDecrypted.Core;
+
+namespace WobblyLifeDecrypted.Patches
+{
+    internal static class ProgressionCheckPatches
+    {
+        private static readonly int[] WobblyPresentMilestones = { 12, 30, 60, 90, 108, 120 };
+        private static readonly int[] SpacePresentMilestones = { 10, 25, 38, 51 };
+
+        private static string GetCurrentWorldKey()
+        {
+            if (GameInstance.InstanceExists && GameInstance.Instance.GetActiveLoadScene() == LoadScene.Space)
+            {
+                return "space";
+            }
+            return "wobbly_island";
+        }
+
+        [HarmonyPatch(typeof(PlayerControllerUnlocker), nameof(PlayerControllerUnlocker.UnlockPresent), typeof(Guid))]
+        private static class PresentUnlockPatch
+        {
+            private static void Postfix(Guid presentGUID)
+            {
+                if (!ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                var session = Plugin.Instance.Session;
+                session.SendLocationCheckByGuid(presentGUID.ToString());
+
+                // Also evaluate present milestone checks for the active world
+                int totalCollected = session.GetCollectedPresentCount();
+                string world = GetCurrentWorldKey();
+                int[] thresholds = world == "space" ? SpacePresentMilestones : WobblyPresentMilestones;
+                foreach (int threshold in thresholds)
+                {
+                    if (totalCollected >= threshold)
+                    {
+                        session.SendLocationCheckByGuid($"milestone:{world}:{threshold}");
+                    }
+                }
+
+                session.EvaluateGoalProgress();
+            }
+        }
+
+        [HarmonyPatch(typeof(WorldMissionMuseum), nameof(WorldMissionMuseum.SetFound), typeof(Transform), typeof(bool), typeof(Guid))]
+        private static class MuseumArtifactFoundPatch
+        {
+            private static void Postfix(bool bFound, Guid guid, bool __result)
+            {
+                if (!__result || !bFound || !ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                Plugin.Instance.Session.SendLocationCheckByGuid(guid.ToString());
+            }
+        }
+
+        [HarmonyPatch(typeof(MissionMuseumCollectionData), "Unlock")]
+        private static class MuseumCollectionUnlockPatch
+        {
+            private static void Postfix(MissionMuseumCollectionData __instance)
+            {
+                if (__instance == null || !ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                string world = GetCurrentWorldKey();
+                string colName = __instance.gameObject.name;
+                string colGuid = $"collection:{world}:{colName}";
+
+                ApSaveContext.State.CompletedMuseumCollections.Add(colGuid);
+                ApSaveContext.SaveSidecar();
+
+                Plugin.Instance.Session.SendLocationCheckByGuid(colGuid, colName);
+                Plugin.Instance.Session.EvaluateGoalProgress();
+            }
+        }
+
+        [HarmonyPatch(typeof(JobMission), "OnClientJobCompleted")]
+        private static class JobCompletedPatch
+        {
+            private static void Postfix(JobMission __instance, PlayerController playerController)
+            {
+                if (__instance == null || playerController == null || !playerController.IsLocal())
+                {
+                    return;
+                }
+                if (!ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                var dispensor = __instance.GetJobDispensor();
+                if (dispensor == null)
+                {
+                    return;
+                }
+
+                string dispensorGuid = dispensor.GetGUID().ToString().ToLowerInvariant();
+                ApSaveContext.State.CompletedJobGuids.Add(dispensorGuid);
+                ApSaveContext.SaveSidecar();
+
+                Plugin.Instance.Session.SendLocationCheckByGuid(dispensorGuid);
+                Plugin.Instance.Session.EvaluateGoalProgress();
+            }
+        }
+
+        [HarmonyPatch(typeof(WorldMission), nameof(WorldMission.CompleteMission))]
+        private static class MissionCompletedPatch
+        {
+            private static void Postfix(WorldMission __instance, bool bPreviousCompleted)
+            {
+                if (bPreviousCompleted || __instance == null || !ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                string guid = __instance.GetGuid().ToString();
+                Plugin.Instance.Session.SendLocationCheckByGuid(guid);
+            }
+        }
+
+        [HarmonyPatch(typeof(PlayerControllerUnlocker), nameof(PlayerControllerUnlocker.UnlockHouse), typeof(Scene), typeof(Guid))]
+        private static class HouseUnlockedPatch
+        {
+            private static void Postfix(Guid houseGUID, bool __result)
+            {
+                if (!__result || !ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                var session = Plugin.Instance.Session;
+                string guidStr = houseGUID.ToString().ToLowerInvariant();
+                session.SendLocationCheckByGuid(guidStr);
+
+                if (session.SlotConfig.LocationsByGuid.TryGetValue(guidStr, out var entry)
+                    && int.TryParse(entry.Meta, out var cost)
+                    && cost >= 10000)
+                {
+                    ApSaveContext.State.OwnsMansion = true;
+                    ApSaveContext.SaveSidecar();
+                    session.EvaluateGoalProgress();
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(AchievementManager), nameof(AchievementManager.UnlockAchievement))]
+        private static class AchievementUnlockPatch
+        {
+            private static void Postfix(WobblyAchievement achievement, PlayerController playerController)
+            {
+                if (playerController != null && !playerController.IsLocal())
+                {
+                    return;
+                }
+                if (!ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+
+                if (achievement == WobblyAchievement.SPACE_BEAT_VOID_BOSS)
+                {
+                    ApSaveContext.State.DefeatedVoidBoss = true;
+                    ApSaveContext.SaveSidecar();
+                    Plugin.Instance.Session.EvaluateGoalProgress();
+                }
+            }
+        }
+    }
+}

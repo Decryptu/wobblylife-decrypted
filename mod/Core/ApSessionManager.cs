@@ -1,0 +1,471 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
+using Archipelago.MultiClient.Net.Enums;
+using Archipelago.MultiClient.Net.MessageLog.Messages;
+using Archipelago.MultiClient.Net.Models;
+using UnityEngine;
+using Color = UnityEngine.Color;
+
+namespace WobblyLifeDecrypted.Core
+{
+    public sealed class ToastNotification
+    {
+        public string Text;
+        public Color Color;
+        public float ExpireTime;
+    }
+
+    public sealed class ChatLine
+    {
+        public string Text;
+        public Color Color;
+    }
+
+    public sealed class ReceivedItemEvent
+    {
+        public int Index;
+        public long ItemId;
+        public string ItemName;
+        public string SenderName;
+        public ItemFlags Flags;
+    }
+
+    public sealed class ApSessionManager
+    {
+        private readonly ConcurrentQueue<Action> _mainThreadQueue = new ConcurrentQueue<Action>();
+        private readonly Queue<ReceivedItemEvent> _pendingGrants = new Queue<ReceivedItemEvent>();
+        private readonly Queue<DeathLink> _pendingDeathLinks = new Queue<DeathLink>();
+
+        private ArchipelagoSession _session;
+        private DeathLinkService _deathLinkService;
+        private bool _goalSent;
+
+        public bool IsConnected { get; private set; }
+        public string StatusMessage { get; private set; } = "Disconnected";
+        public string SeedName { get; private set; } = "";
+        public string SlotName { get; private set; } = "";
+        public ApSlotConfig SlotConfig { get; private set; } = new ApSlotConfig();
+
+        public List<ChatLine> ChatHistory { get; } = new List<ChatLine>();
+        public List<ToastNotification> Toasts { get; } = new List<ToastNotification>();
+
+        public int CheckedCount => ApSaveContext.State.CheckedLocationIds.Count;
+        public int TotalLocations => SlotConfig.LocationsById.Count;
+
+        public bool HasSpaceLicense => ApSaveContext.State.HasSpaceLicense;
+
+        public bool TryDequeuePendingGrant(out ReceivedItemEvent ev)
+        {
+            if (_pendingGrants.Count > 0)
+            {
+                ev = _pendingGrants.Dequeue();
+                return true;
+            }
+            ev = null;
+            return false;
+        }
+
+        public bool TryDequeuePendingDeathLink(out DeathLink dl)
+        {
+            if (_pendingDeathLinks.Count > 0)
+            {
+                dl = _pendingDeathLinks.Dequeue();
+                return true;
+            }
+            dl = null;
+            return false;
+        }
+
+        public void Connect(string host, int port, string slot, string password)
+        {
+            if (IsConnected)
+            {
+                Disconnect(restoreVanillaSaves: true);
+            }
+
+            StatusMessage = $"Connecting to {host}:{port}...";
+            Plugin.Instance.LastHost.Value = host;
+            Plugin.Instance.LastPort.Value = port;
+            Plugin.Instance.LastSlot.Value = slot;
+            Plugin.Instance.LastPassword.Value = password ?? "";
+
+            try
+            {
+                _session = ArchipelagoSessionFactory.CreateSession(host, port);
+                _session.MessageLog.OnMessageReceived += OnMessageReceived;
+                _session.Items.ItemReceived += OnItemReceived;
+                _session.Socket.SocketClosed += OnSocketClosed;
+
+                var result = _session.TryConnectAndLogin(
+                    "Wobbly Life",
+                    slot,
+                    ItemsHandlingFlags.AllItems,
+                    new Version(0, 6, 8),
+                    tags: null,
+                    uuid: null,
+                    password: string.IsNullOrEmpty(password) ? null : password
+                );
+
+                if (!result.Successful)
+                {
+                    var fail = (LoginFailure)result;
+                    string reason = string.Join("; ", fail.Errors ?? Array.Empty<string>());
+                    StatusMessage = $"Login failed: {reason}";
+                    PushChat(StatusMessage, new Color(1f, 0.45f, 0.45f));
+                    CleanupSocket();
+                    return;
+                }
+
+                var ok = (LoginSuccessful)result;
+                SlotName = slot;
+                SeedName = _session.RoomState.Seed ?? $"{host}_{port}";
+                SlotConfig = ApSlotConfig.FromSlotData(ok.SlotData);
+                _goalSent = false;
+
+                // Activate M1.2 isolated save directory before gameplay loads
+                ApSaveContext.Activate(SeedName, SlotName, host, port);
+
+                // Reconcile server checked locations with local sidecar
+                foreach (long checkedId in _session.Locations.AllLocationsChecked)
+                {
+                    ApSaveContext.State.CheckedLocationIds.Add(checkedId);
+                }
+
+                // Re-send any local offline checks not yet on server
+                var missingOnServer = ApSaveContext.State.CheckedLocationIds
+                    .Where(id => !_session.Locations.AllLocationsChecked.Contains(id))
+                    .ToArray();
+                if (missingOnServer.Length > 0)
+                {
+                    _session.Locations.CompleteLocationChecks(missingOnServer);
+                }
+
+                // Configure DeathLink if enabled in slot_data
+                if (SlotConfig.DeathLink)
+                {
+                    _deathLinkService = _session.CreateDeathLinkService();
+                    _deathLinkService.EnableDeathLink();
+                    _deathLinkService.OnDeathLinkReceived += dl =>
+                    {
+                        _mainThreadQueue.Enqueue(() => _pendingDeathLinks.Enqueue(dl));
+                    };
+                }
+
+                // Queue any items already received by the server
+                ReplayServerItems();
+
+                IsConnected = true;
+                StatusMessage = $"Connected ({SlotName} @ {host}:{port})";
+                PushChat(StatusMessage, new Color(0.55f, 0.95f, 0.6f));
+                PushToast($"Connected to Archipelago as {SlotName}", new Color(0.55f, 0.95f, 0.6f));
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Connection error: {ex.Message}";
+                PushChat(StatusMessage, new Color(1f, 0.45f, 0.45f));
+                Plugin.Log.LogError(ex);
+                CleanupSocket();
+            }
+        }
+
+        public void Disconnect(bool restoreVanillaSaves)
+        {
+            CleanupSocket();
+            IsConnected = false;
+            _goalSent = false;
+            _pendingGrants.Clear();
+            _pendingDeathLinks.Clear();
+
+            if (ApSaveContext.IsActive)
+            {
+                ApSaveContext.Deactivate(restoreVanillaSaves);
+            }
+
+            StatusMessage = "Disconnected";
+            PushChat("Disconnected from Archipelago.", Color.gray);
+        }
+
+        public void SendChat(string text)
+        {
+            if (!IsConnected || _session == null || string.IsNullOrWhiteSpace(text))
+            {
+                return;
+            }
+            _session.Say(text.Trim());
+        }
+
+        public void SendLocationCheckByGuid(string guid, string fallbackLabel = null)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(guid))
+            {
+                return;
+            }
+
+            string normalized = guid.Trim().ToLowerInvariant();
+            if (!SlotConfig.LocationsByGuid.TryGetValue(normalized, out var entry))
+            {
+                return;
+            }
+
+            SendLocationCheck(entry.LocationId, entry.Name ?? fallbackLabel ?? normalized);
+        }
+
+        public void SendLocationCheckByMeta(string kind, string world, string meta)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(meta))
+            {
+                return;
+            }
+
+            string key = $"{kind}:{world}:{meta}";
+            if (!SlotConfig.LocationsByMeta.TryGetValue(key, out var entry))
+            {
+                return;
+            }
+
+            SendLocationCheck(entry.LocationId, entry.Name);
+        }
+
+        public void SendLocationCheck(long locationId, string displayName)
+        {
+            if (!IsConnected || _session == null)
+            {
+                return;
+            }
+
+            if (!ApSaveContext.State.CheckedLocationIds.Add(locationId))
+            {
+                return;
+            }
+
+            _session.Locations.CompleteLocationChecks(locationId);
+            ApSaveContext.SaveSidecar();
+            PushToast($"Check: {displayName}", new Color(0.6f, 0.9f, 1f));
+            EvaluateGoalProgress();
+        }
+
+        public void SendDeathLink(string cause)
+        {
+            if (!IsConnected || !SlotConfig.DeathLink || _deathLinkService == null)
+            {
+                return;
+            }
+
+            try
+            {
+                _deathLinkService.SendDeathLink(new DeathLink(SlotName, cause));
+                PushToast("Sent DeathLink!", new Color(1f, 0.5f, 0.45f));
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log.LogWarning($"Failed sending DeathLink: {ex.Message}");
+            }
+        }
+
+        public void EvaluateGoalProgress()
+        {
+            if (!IsConnected || _session == null || _goalSent)
+            {
+                return;
+            }
+
+            int presentCount = GetCollectedPresentCount();
+            int museumCount = ApSaveContext.State.CompletedMuseumCollections.Count;
+            int jobCount = ApSaveContext.State.CompletedJobGuids.Count;
+
+            bool achieved = SlotConfig.Goal switch
+            {
+                "present_hunt" => presentCount >= SlotConfig.PresentGoalCount,
+                "museum_curator" => museumCount >= SlotConfig.MuseumGoalCollections,
+                "job_master" => jobCount >= SlotConfig.JobGoalCount,
+                "mansion_owner" => ApSaveContext.State.OwnsMansion,
+                "void_boss" => ApSaveContext.State.DefeatedVoidBoss,
+                "all_rounder" => presentCount >= SlotConfig.PresentGoalCount
+                    && museumCount >= SlotConfig.MuseumGoalCollections
+                    && jobCount >= SlotConfig.JobGoalCount
+                    && (!SlotConfig.IncludeSpace || ApSaveContext.State.DefeatedVoidBoss),
+                _ => false
+            };
+
+            if (achieved)
+            {
+                _goalSent = true;
+                _session.SetGoalAchieved();
+                PushToast("GOAL ACHIEVED! Victory sent to Archipelago!", new Color(1f, 0.85f, 0.25f));
+                PushChat("GOAL ACHIEVED! Victory sent to Archipelago!", new Color(1f, 0.85f, 0.25f));
+            }
+        }
+
+        public int GetCollectedPresentCount()
+        {
+            if (!SaveGameManager.InstanceExists)
+            {
+                return 0;
+            }
+            var data = SaveGameManager.Instance.GetLastSelectedPlayerPersistentData();
+            return data?.MiscData?.presentsUnlocked?.Count ?? 0;
+        }
+
+        public void PumpMainThread()
+        {
+            while (_mainThreadQueue.TryDequeue(out var action))
+            {
+                try
+                {
+                    action();
+                }
+                catch (Exception ex)
+                {
+                    Plugin.Log.LogError($"AP main-thread callback error: {ex}");
+                }
+            }
+
+            float now = Time.unscaledTime;
+            for (int i = Toasts.Count - 1; i >= 0; i--)
+            {
+                if (Toasts[i].ExpireTime <= now)
+                {
+                    Toasts.RemoveAt(i);
+                }
+            }
+        }
+
+        public void PushToast(string text, Color color, float durationSeconds = 5f)
+        {
+            Toasts.Add(new ToastNotification
+            {
+                Text = text,
+                Color = color,
+                ExpireTime = Time.unscaledTime + durationSeconds
+            });
+            while (Toasts.Count > 8)
+            {
+                Toasts.RemoveAt(0);
+            }
+        }
+
+        public void PushChat(string text, Color color)
+        {
+            ChatHistory.Add(new ChatLine { Text = text, Color = color });
+            while (ChatHistory.Count > 100)
+            {
+                ChatHistory.RemoveAt(0);
+            }
+        }
+
+        public static Color ColorForFlags(ItemFlags flags)
+        {
+            if ((flags & ItemFlags.Advancement) != 0)
+            {
+                return new Color(0.95f, 0.72f, 1f); // Progression (plum/lavender)
+            }
+            if ((flags & ItemFlags.NeverExclude) != 0)
+            {
+                return new Color(0.55f, 0.85f, 1f); // Useful (sky blue)
+            }
+            if ((flags & ItemFlags.Trap) != 0)
+            {
+                return new Color(1f, 0.45f, 0.42f); // Trap (salmon red)
+            }
+            return new Color(0.85f, 0.85f, 0.85f); // Filler
+        }
+
+        private void ReplayServerItems()
+        {
+            if (_session == null)
+            {
+                return;
+            }
+
+            var allItems = _session.Items.AllItemsReceived;
+            for (int i = 0; i < allItems.Count; i++)
+            {
+                EnqueueItemEvent(i, allItems[i]);
+            }
+        }
+
+        private void OnItemReceived(Archipelago.MultiClient.Net.Helpers.ReceivedItemsHelper helper)
+        {
+            int idx = helper.Index - 1;
+            var item = helper.DequeueItem();
+            if (item == null)
+            {
+                return;
+            }
+            _mainThreadQueue.Enqueue(() => EnqueueItemEvent(idx, item));
+        }
+
+        private void EnqueueItemEvent(int index, ItemInfo item)
+        {
+            string itemName = item.ItemDisplayName ?? $"Item #{item.ItemId}";
+            string sender = item.Player?.Alias ?? "Archipelago";
+
+            _pendingGrants.Enqueue(new ReceivedItemEvent
+            {
+                Index = index,
+                ItemId = item.ItemId,
+                ItemName = itemName,
+                SenderName = sender,
+                Flags = item.Flags
+            });
+        }
+
+        private void OnMessageReceived(LogMessage message)
+        {
+            string text = message?.ToString();
+            if (string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+
+            Color col = Color.white;
+            if (message is ItemSendLogMessage itemMsg)
+            {
+                col = ColorForFlags(itemMsg.Item.Flags);
+            }
+            else if (message is HintItemSendLogMessage)
+            {
+                col = new Color(1f, 0.9f, 0.45f);
+            }
+
+            _mainThreadQueue.Enqueue(() => PushChat(text, col));
+        }
+
+        private void OnSocketClosed(string reason)
+        {
+            _mainThreadQueue.Enqueue(() =>
+            {
+                if (IsConnected)
+                {
+                    IsConnected = false;
+                    StatusMessage = $"Disconnected: {reason}";
+                    PushChat(StatusMessage, new Color(1f, 0.55f, 0.45f));
+                }
+            });
+        }
+
+        private void CleanupSocket()
+        {
+            if (_session != null)
+            {
+                try
+                {
+                    _session.MessageLog.OnMessageReceived -= OnMessageReceived;
+                    _session.Items.ItemReceived -= OnItemReceived;
+                    _session.Socket.SocketClosed -= OnSocketClosed;
+                    _session.Socket.DisconnectAsync();
+                }
+                catch
+                {
+                    // Ignore disconnect errors during cleanup.
+                }
+                _session = null;
+                _deathLinkService = null;
+            }
+        }
+    }
+}

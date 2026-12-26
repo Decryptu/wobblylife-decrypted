@@ -1,0 +1,158 @@
+using System;
+using UnityEngine;
+using WobblyLifeDecrypted.Core;
+
+namespace WobblyLifeDecrypted.UI
+{
+    /// <summary>
+    /// Lightweight IMGUI Archipelago panel (toggleable via F7) and toast feed.
+    /// </summary>
+    public sealed class ArchipelagoOverlay : MonoBehaviour
+    {
+        private bool _showWindow = true;
+        private Rect _windowRect = new Rect(20, 20, 420, 440);
+        private Vector2 _chatScroll = Vector2.zero;
+
+        private string _hostInput = "localhost";
+        private string _portInput = "38281";
+        private string _slotInput = "WobblyPlayer";
+        private string _passwordInput = "";
+        private string _chatInput = "";
+
+        private void Start()
+        {
+            _hostInput = Plugin.Instance.LastHost.Value;
+            _portInput = Plugin.Instance.LastPort.Value.ToString();
+            _slotInput = Plugin.Instance.LastSlot.Value;
+            _passwordInput = Plugin.Instance.LastPassword.Value;
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(Plugin.Instance.ToggleUiKey.Value))
+            {
+                _showWindow = !_showWindow;
+            }
+        }
+
+        private void OnGUI()
+        {
+            DrawToasts();
+
+            if (_showWindow)
+            {
+                _windowRect = GUILayout.Window(
+                    1211020,
+                    _windowRect,
+                    DrawMainWindow,
+                    $"Wobbly Life Decrypted v{Plugin.PluginVersion}  [{Plugin.Instance.ToggleUiKey.Value} to hide]"
+                );
+            }
+        }
+
+        private void DrawMainWindow(int id)
+        {
+            var session = Plugin.Instance.Session;
+
+            GUILayout.Label($"Status: {session.StatusMessage}");
+            if (ApSaveContext.IsActive)
+            {
+                GUILayout.Label($"Isolated Save: {ApSaveContext.SlotKey} | Checks: {session.CheckedCount}/{session.TotalLocations} | Goal: {session.SlotConfig.Goal}");
+            }
+
+            GUILayout.Space(6);
+
+            if (!session.IsConnected)
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Host:", GUILayout.Width(70));
+                _hostInput = GUILayout.TextField(_hostInput);
+                GUILayout.EndHorizontal();
+
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Port:", GUILayout.Width(70));
+                _portInput = GUILayout.TextField(_portInput);
+                GUILayout.EndHorizontal();
+
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Slot:", GUILayout.Width(70));
+                _slotInput = GUILayout.TextField(_slotInput);
+                GUILayout.EndHorizontal();
+
+                GUILayout.BeginHorizontal();
+                GUILayout.Label("Password:", GUILayout.Width(70));
+                _passwordInput = GUILayout.PasswordField(_passwordInput, '*');
+                GUILayout.EndHorizontal();
+
+                if (GUILayout.Button("Connect to Archipelago"))
+                {
+                    int port = int.TryParse(_portInput, out var parsed) ? parsed : 38281;
+                    session.Connect(_hostInput.Trim(), port, _slotInput.Trim(), _passwordInput);
+                }
+            }
+            else
+            {
+                if (GUILayout.Button("Disconnect (Restore Vanilla Saves)"))
+                {
+                    session.Disconnect(restoreVanillaSaves: true);
+                }
+            }
+
+            GUILayout.Space(8);
+            GUILayout.Label("Room Chat & !hint:");
+
+            _chatScroll = GUILayout.BeginScrollView(_chatScroll, GUILayout.Height(180));
+            foreach (var line in session.ChatHistory)
+            {
+                var prev = GUI.color;
+                GUI.color = line.Color;
+                GUILayout.Label(line.Text);
+                GUI.color = prev;
+            }
+            GUILayout.EndScrollView();
+
+            if (session.IsConnected)
+            {
+                GUILayout.BeginHorizontal();
+                _chatInput = GUILayout.TextField(_chatInput);
+                if (GUILayout.Button("Send", GUILayout.Width(60)) && !string.IsNullOrWhiteSpace(_chatInput))
+                {
+                    session.SendChat(_chatInput);
+                    _chatInput = "";
+                }
+                GUILayout.EndHorizontal();
+            }
+
+            GUI.DragWindow(new Rect(0, 0, 10000, 24));
+        }
+
+        private void DrawToasts()
+        {
+            var toasts = Plugin.Instance.Session?.Toasts;
+            if (toasts == null || toasts.Count == 0)
+            {
+                return;
+            }
+
+            float width = 380f;
+            float x = Screen.width - width - 16f;
+            float y = 16f;
+
+            foreach (var toast in toasts)
+            {
+                var rect = new Rect(x, y, width, 28f);
+                var prevBg = GUI.backgroundColor;
+                GUI.backgroundColor = new Color(0.08f, 0.08f, 0.12f, 0.85f);
+                GUI.Box(rect, GUIContent.none);
+                GUI.backgroundColor = prevBg;
+
+                var prev = GUI.color;
+                GUI.color = toast.Color;
+                GUI.Label(new Rect(x + 8f, y + 4f, width - 16f, 22f), toast.Text);
+                GUI.color = prev;
+
+                y += 32f;
+            }
+        }
+    }
+}

@@ -17,8 +17,12 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
   - **M2 — Archipelago World Design & `wobbly_life.apworld`:**
     - **M2.1:** wrote `docs/ARCHIPELAGO.md` defining the ID space (`1211020000+`), regions, access rules, location/item pools, 6 configurable goals, Space/DeathLink options, and `slot_data` contract.
     - **M2.2:** implemented `apworld/wobbly_life/` for Archipelago `0.6.8+`, YAML presets (`apworld/presets/`), `tools/build_apworld.py`, and `tools/test_apworld.py` (6/6 solo & 2-player multiworld generation tests passing).
+  - **M3 — BepInEx 5 x64 C# Mod (`mod/`) (M3.1–M3.3):**
+    - **M3.1:** scaffolded `mod/WobblyLifeDecrypted.csproj` (`netstandard2.1`, BepInEx 5 x64, Harmony, `Archipelago.MultiClient.Net` `6.7.1`, `Game.dll`, `Space.dll`, `HawkNetworking.dll`) — builds cleanly with 0 warnings / 0 errors.
+    - **M3.2:** implemented M1.2 isolated save handling (`ApSaveContext`, `SaveIsolationPatches`), `ApSessionManager` (login, reconnect reconciliation, chat/`!hint`, classification-colored toasts, DeathLink), `ItemGrantService`, and toggleable IMGUI overlay (`F7`).
+    - **M3.3:** implemented Harmony hooks for presents/milestones, museum artifacts/collections, jobs, missions, houses, Void Boss goal, Space License gate (`AllWobblySceneRequirements`), DeathLink, and mandatory auto-complete guards (`WorldMission` & `WorldMissionMuseum`), plus `tests/test_id_space.py` verifying Python/C# ID parity.
 - **Next up (start here):**
-  - **M3.1 — BepInEx 5 x64 C# Mod scaffold:** create `mod/WobblyLifeDecrypted.csproj` targeting BepInEx 5 x64 (`net472` / `netstandard2.1`) with Harmony and `Archipelago.MultiClient.Net`, wired to `Game.dll`, `Space.dll`, and `HawkNetworking.dll`.
+  - **M3.4 / M4 — Live playtest, multiplayer verification & QoL:** deploy `WobblyLifeDecrypted.dll` + dependencies to `BepInEx\plugins\`, playtest solo & co-op behavior against Archipelago `0.6.8+`, and add QoL helpers (outfit/vehicle/pet GUID grants, fast-travel, check tracker).
 
 ---
 
@@ -37,9 +41,9 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
 - [x] **M2.2** Implement `apworld/wobbly_life/` targeting Archipelago `0.6.8+` with options, regions, access rules, YAML presets (`apworld/presets/`), and automated generation tests (`tools/build_apworld.py`, `tools/test_apworld.py`).
 
 ### M3 — BepInEx 5 x64 C# Mod (`mod/`)
-- [ ] **M3.1** Scaffold `mod/WobblyLifeDecrypted.csproj` targeting BepInEx 5 x64 (`.NET Framework 4.7.2` / `netstandard2.1` matching the game's `MonoBleedingEdge` runtime) with Harmony and `Archipelago.MultiClient.Net`.
-- [ ] **M3.2** Implement isolated Archipelago save handling, in-game connection panel (host/port/slot/password), room chat, `!hint`, and classification-colored item/check notifications.
-- [ ] **M3.3** Implement Harmony hooks for all location checks (presents, artifacts, jobs, quests, milestones) and item grants (cash, vehicles, houses, outfits, gadgets, progressive unlocks) cleanly without breaking physics or save state.
+- [x] **M3.1** Scaffold `mod/WobblyLifeDecrypted.csproj` targeting BepInEx 5 x64 (`netstandard2.1` matching the game's `MonoBleedingEdge` runtime) with Harmony and `Archipelago.MultiClient.Net` `6.7.1`.
+- [x] **M3.2** Implement isolated Archipelago save handling (`ApSaveContext`), in-game connection panel (host/port/slot/password, `F7`), room chat, `!hint`, and classification-colored item/check notifications (`ArchipelagoOverlay`).
+- [x] **M3.3** Implement Harmony hooks for location checks (presents/milestones, museum artifacts/collections, jobs, quests, houses, Void Boss), Space License gating, DeathLink, auto-complete guards, and item grants (`ItemGrantService`).
 - [ ] **M3.4** Verify multiplayer / co-op behavior (or clearly document single-player vs. host-only sync via `HawkNetworking`).
 
 ### M4 — Quality of Life, DeathLink & Polish
