@@ -1,4 +1,7 @@
+ScriptHost:LoadScript("scripts/logic.lua")
+
 Tracker:AddItems("items/items.json")
+Tracker:AddLocations("locations/locations.json")
 Tracker:AddLayouts("layouts/items.json")
 Tracker:AddLayouts("layouts/tracker.json")
 

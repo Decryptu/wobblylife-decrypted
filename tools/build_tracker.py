@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Package the PopTracker auto-tracking pack with original generated badge icons."""
+"""Package the PopTracker auto-tracking pack with generated icons, locations, and AP mappings."""
 
 from __future__ import annotations
 
 import argparse
 import io
+import json
+import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -37,6 +39,15 @@ ICON_SPECS: dict[str, tuple[tuple[int, int, int], str]] = {
     "rover": ((109, 76, 65), "RV"),
 }
 
+REGION_RULES: dict[str, list[str]] = {
+    "Wobbly Island": [],
+    "Wobbly Island - Aerial & Heights": ["$has_aerial"],
+    "Wobbly Island - Underground & Secrets": ["$has_underground"],
+    "Wobbly Island - Real Estate": ["$has_real_estate"],
+    "Space - Station & Jobs": ["$has_space"],
+    "Space - Deep Space & Void": ["$has_deep_space"],
+}
+
 
 def render_badge_png(bg: tuple[int, int, int], label: str) -> bytes:
     img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
@@ -48,12 +59,73 @@ def render_badge_png(bg: tuple[int, int, int], label: str) -> bytes:
     return buf.getvalue()
 
 
+def generate_location_data() -> tuple[str, str]:
+    """Generate locations/locations.json and scripts/autotracking/location_mapping.lua from world_catalog.json."""
+    import importlib.util
+    import types
+
+    # Load catalog.py and locations.py standalone without triggering wobbly_life/__init__.py
+    pkg_name = "_wobbly_tracker_pkg"
+    pkg = types.ModuleType(pkg_name)
+    pkg.__path__ = [str(REPO_ROOT / "apworld" / "wobbly_life")]
+    sys.modules[pkg_name] = pkg
+
+    if "BaseClasses" not in sys.modules:
+        bc = types.ModuleType("BaseClasses")
+        bc.Location = object
+        sys.modules["BaseClasses"] = bc
+
+    cat_spec = importlib.util.spec_from_file_location(
+        f"{pkg_name}.catalog", REPO_ROOT / "apworld" / "wobbly_life" / "catalog.py"
+    )
+    assert cat_spec is not None and cat_spec.loader is not None
+    cat_mod = importlib.util.module_from_spec(cat_spec)
+    sys.modules[f"{pkg_name}.catalog"] = cat_mod
+    cat_spec.loader.exec_module(cat_mod)
+
+    loc_spec = importlib.util.spec_from_file_location(
+        f"{pkg_name}.locations", REPO_ROOT / "apworld" / "wobbly_life" / "locations.py"
+    )
+    assert loc_spec is not None and loc_spec.loader is not None
+    loc_mod = importlib.util.module_from_spec(loc_spec)
+    sys.modules[f"{pkg_name}.locations"] = loc_mod
+    loc_spec.loader.exec_module(loc_mod)
+
+    ALL_LOCATION_SPECS = loc_mod.ALL_LOCATION_SPECS
+
+    by_region: dict[str, list] = {}
+    lua_lines = ["LOCATION_MAPPING = {"]
+    for spec in ALL_LOCATION_SPECS:
+        by_region.setdefault(spec.region, []).append(spec)
+        safe_region = spec.region.replace('"', '\\"')
+        safe_name = spec.name.replace('"', '\\"')
+        lua_lines.append(f'    [{spec.code}] = "@{safe_region}/{safe_name}",')
+    lua_lines.append("}")
+
+    location_tree = []
+    for region_name, specs in sorted(by_region.items()):
+        entry: dict = {
+            "name": region_name,
+            "sections": [{"name": spec.name} for spec in specs],
+        }
+        rules = REGION_RULES.get(region_name, [])
+        if rules:
+            entry["access_rules"] = rules
+        location_tree.append(entry)
+
+    return json.dumps(location_tree, indent=2) + "\n", "\n".join(lua_lines) + "\n"
+
+
 def build_tracker(output: Path) -> Path:
+    locations_json, location_mapping_lua = generate_location_data()
+
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
         for path in sorted(p for p in TRACKER_DIR.rglob("*") if p.is_file()):
             rel = path.relative_to(TRACKER_DIR).as_posix()
             archive.write(path, rel)
+        archive.writestr("locations/locations.json", locations_json)
+        archive.writestr("scripts/autotracking/location_mapping.lua", location_mapping_lua)
         for icon_name, (bg, label) in sorted(ICON_SPECS.items()):
             archive.writestr(f"images/items/{icon_name}.png", render_badge_png(bg, label))
     return output

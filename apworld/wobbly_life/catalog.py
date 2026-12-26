@@ -13,7 +13,11 @@ BASE_ID = 1_211_020_000
 
 @lru_cache(maxsize=1)
 def load_catalog() -> dict[str, Any]:
-    raw = pkgutil.get_data(__package__ or "wobbly_life", "catalog_data.json")
+    raw = None
+    try:
+        raw = pkgutil.get_data(__package__ or "wobbly_life", "catalog_data.json")
+    except (ValueError, FileNotFoundError, ModuleNotFoundError):
+        raw = None
     if raw is not None:
         return json.loads(raw.decode("utf-8"))
 

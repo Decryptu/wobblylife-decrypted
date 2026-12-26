@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,6 +17,7 @@ namespace WobblyLifeDecrypted.Core
         private readonly System.Random _rng = new System.Random();
 
         internal static bool SuppressOutgoingDeathLink { get; private set; }
+        internal static bool IsGrantingApItem { get; private set; }
 
         // Verified BuyableHouse GUIDs from data/world_catalog.json
         private static readonly Dictionary<long, (string SceneName, Guid HouseGuid, bool IsMansion)> HouseDeeds =
@@ -41,6 +44,50 @@ namespace WobblyLifeDecrypted.Core
             [IdSpace.PetCopterBot] = new Guid("f7167669-a432-46b3-a117-ea315de99d47"),
             [IdSpace.PetVoidCrystal] = new Guid("9fea066a-c0de-4d39-a56f-e3638d252673"),
         };
+
+        // Verified VehicleAssetReference GUIDs from data/world_catalog.json
+        private static readonly Dictionary<long, Guid> VehicleLicenseUnlocks = new Dictionary<long, Guid>
+        {
+            [IdSpace.HelicopterLicense] = new Guid("ae817284-a7c1-4bb2-a9c3-f11c06cfee7c"),
+            [IdSpace.PlaneLicense] = new Guid("b8fd9c41-e921-45b1-9948-75c344f5c322"),
+            [IdSpace.SpeedboatLicense] = new Guid("3cdb94f4-3103-4195-9371-515f8754ec72"),
+            [IdSpace.UfoLicense] = new Guid("f0f17d03-ac72-47df-9b05-4cc5536d9438"),
+            [IdSpace.SpaceshipLicense] = new Guid("0530d82c-0b9e-41c2-859f-d7313cafbb3d"),
+            [IdSpace.AsteroidRoverLicense] = new Guid("f8a06400-f73a-4479-892f-ae767cb1eba9"),
+        };
+
+        // Verified ClothingAssetReference GUIDs for traversal outfits from data/world_catalog.json
+        private static readonly Dictionary<long, Guid[]> TraversalOutfitUnlocks = new Dictionary<long, Guid[]>
+        {
+            [IdSpace.PropellerHat] = new[] { new Guid("54d8f8a6-ff13-4fe3-bb89-3927f3659baf") },
+            [IdSpace.Parachute] = new[] { new Guid("4c4581da-ade8-498d-ab55-07ebd1ffde73") },
+            [IdSpace.MoonBoots] = new[] { new Guid("d52a4849-630a-4442-9a29-8b5d7ea59ef4") },
+            [IdSpace.CloudPack] = new[] { new Guid("d8a0e99a-f33d-48e6-a43d-0e09873daee0") },
+            [IdSpace.Headlamp] = new[] { new Guid("b8bf0df3-850f-4f45-abbb-8d8d21225fb3") },
+            [IdSpace.WizardMagicCape] = new[] { new Guid("4e11d509-6c6f-414b-8d36-09eff4ef6068") },
+            [IdSpace.AncientTrialHat] = new[] { new Guid("e3fb17ff-d839-429d-beae-43dc44cd454d") },
+            [IdSpace.RobotFlightSuit] = new[]
+            {
+                new Guid("93ea09ce-bd34-4d2f-a8ae-b96efae41e4e"),
+                new Guid("c3d1d6fd-15af-4b5d-8a67-80773b96c91b"),
+                new Guid("89545d11-d794-40a2-8ca3-89c2fc52cc12"),
+            },
+            [IdSpace.AlienGravitySuit] = new[]
+            {
+                new Guid("60f1ce47-ff28-4656-a8a8-ae648149bdb3"),
+                new Guid("01943f00-e10f-4c1d-b874-53be97975169"),
+                new Guid("5405b825-a02f-493d-85d3-d62412301ad7"),
+            },
+            [IdSpace.MiningDrillSuit] = new[]
+            {
+                new Guid("60b1d92a-1f76-4ac6-ab49-a9b0e4d3642b"),
+                new Guid("f6f3be71-17ec-4f71-892b-1f8a3b6fda44"),
+                new Guid("6abf1d08-92de-45eb-85b5-bec90b7ccf73"),
+            },
+        };
+
+        private static readonly FieldInfo VehicleRefsListField =
+            AccessTools.Field(typeof(VehicleManager), "allVehiclesAssetReferences");
 
         public ItemGrantService(ApSessionManager session)
         {
@@ -71,7 +118,16 @@ namespace WobblyLifeDecrypted.Core
             while (_session.TryDequeuePendingGrant(out var ev))
             {
                 bool isNew = ev.Index >= ApSaveContext.State.LastReceivedIndex;
-                ApplyItem(controller, ev, isNew);
+                IsGrantingApItem = true;
+                try
+                {
+                    ApplyItem(controller, ev, isNew);
+                }
+                finally
+                {
+                    IsGrantingApItem = false;
+                }
+
                 if (isNew)
                 {
                     ApSaveContext.State.LastReceivedIndex = ev.Index + 1;
@@ -140,31 +196,28 @@ namespace WobblyLifeDecrypted.Core
                 return;
             }
 
+            if (VehicleLicenseUnlocks.TryGetValue(ev.ItemId, out var vehicleGuid))
+            {
+                ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
+                GrantVehicleByGuid(controller, vehicleGuid);
+                return;
+            }
+
+            if (TraversalOutfitUnlocks.TryGetValue(ev.ItemId, out var outfitGuids))
+            {
+                ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
+                GrantClothingByGuids(controller, outfitGuids);
+                return;
+            }
+
             switch (ev.ItemId)
             {
                 case IdSpace.SpaceLicense:
                     ApSaveContext.State.HasSpaceLicense = true;
                     break;
 
-                // Traversal abilities & vehicle licenses (enforced in AccessGatePatches)
                 case IdSpace.Jetpack:
-                case IdSpace.PropellerHat:
-                case IdSpace.Parachute:
-                case IdSpace.MoonBoots:
-                case IdSpace.CloudPack:
-                case IdSpace.Headlamp:
-                case IdSpace.WizardMagicCape:
-                case IdSpace.AncientTrialHat:
                 case IdSpace.WeatherDataHat:
-                case IdSpace.RobotFlightSuit:
-                case IdSpace.AlienGravitySuit:
-                case IdSpace.MiningDrillSuit:
-                case IdSpace.HelicopterLicense:
-                case IdSpace.PlaneLicense:
-                case IdSpace.SpeedboatLicense:
-                case IdSpace.UfoLicense:
-                case IdSpace.SpaceshipLicense:
-                case IdSpace.AsteroidRoverLicense:
                     ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
                     break;
 
@@ -191,7 +244,7 @@ namespace WobblyLifeDecrypted.Core
                     if (isNew) GrantRandomClothing(controller);
                     break;
                 case IdSpace.RandomVehicleUnlock:
-                    if (isNew) GrantMoney(controller, 350);
+                    if (isNew) GrantRandomVehicle(controller);
                     break;
 
                 case IdSpace.TrapRagdoll:
@@ -250,6 +303,44 @@ namespace WobblyLifeDecrypted.Core
             }
         }
 
+        private void GrantClothingByGuids(PlayerController controller, Guid[] guids)
+        {
+            if (!UnitySingleton<ClothingManager>.InstanceExists)
+            {
+                return;
+            }
+
+            var unlocker = controller.GetPlayerControllerUnlocker();
+            if (unlocker == null)
+            {
+                return;
+            }
+
+            foreach (var guid in guids)
+            {
+                var clothRef = UnitySingleton<ClothingManager>.Instance.GetClothingReference(guid);
+                if (clothRef != null)
+                {
+                    unlocker.UnlockClothing(this, clothRef);
+                }
+            }
+        }
+
+        private static void GrantVehicleByGuid(PlayerController controller, Guid vehicleGuid)
+        {
+            if (!UnitySingleton<VehicleManager>.InstanceExists)
+            {
+                return;
+            }
+
+            var unlocker = controller.GetPlayerControllerUnlocker();
+            var vehRef = UnitySingleton<VehicleManager>.Instance.GetVehicleReference(vehicleGuid);
+            if (unlocker != null && vehRef != null)
+            {
+                unlocker.UnlockVehicle(vehRef);
+            }
+        }
+
         private void GrantRandomClothing(PlayerController controller)
         {
             if (!UnitySingleton<ClothingManager>.InstanceExists)
@@ -269,6 +360,51 @@ namespace WobblyLifeDecrypted.Core
             {
                 unlocker.UnlockClothing(this, chosen);
             }
+        }
+
+        private void GrantRandomVehicle(PlayerController controller)
+        {
+            if (!UnitySingleton<VehicleManager>.InstanceExists)
+            {
+                GrantMoney(controller, 350);
+                return;
+            }
+
+            var unlocker = controller.GetPlayerControllerUnlocker();
+            if (unlocker == null)
+            {
+                return;
+            }
+
+            var groups = VehicleRefsListField?.GetValue(UnitySingleton<VehicleManager>.Instance) as List<AllVehiclesAssetReferences>;
+            if (groups == null || groups.Count == 0)
+            {
+                GrantMoney(controller, 350);
+                return;
+            }
+
+            var candidates = new List<VehicleAssetReference>();
+            foreach (var group in groups)
+            {
+                if (group == null) continue;
+                var refs = group.GetAllVehicleReferences();
+                if (refs == null) continue;
+                foreach (var vr in refs)
+                {
+                    if (vr != null && !unlocker.IsVehicleUnlocked(vr.vehicleGuid))
+                    {
+                        candidates.Add(vr);
+                    }
+                }
+            }
+
+            if (candidates.Count == 0)
+            {
+                GrantMoney(controller, 350);
+                return;
+            }
+
+            unlocker.UnlockVehicle(candidates[_rng.Next(candidates.Count)]);
         }
 
         private static void GrantMoney(PlayerController controller, int amount)
@@ -296,7 +432,7 @@ namespace WobblyLifeDecrypted.Core
                 return;
             }
 
-            var spaceType = HarmonyLib.AccessTools.TypeByName("SaveSpacePlayer");
+            var spaceType = AccessTools.TypeByName("SaveSpacePlayer");
             if (spaceType == null)
             {
                 return;
