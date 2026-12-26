@@ -93,6 +93,37 @@ class CrossLayerContractTests(unittest.TestCase):
                     if child.get("map_locations")
                 )
                 self.assertGreaterEqual(mapped_pins, 200)
+                lua_map = zf.read("scripts/autotracking/location_mapping.lua").decode("utf-8")
+                self.assertRegex(
+                    lua_map,
+                    r'"@[^/"]+/[^/"]+/[^/"]+"',
+                    "PopTracker location_mapping.lua must target 3-segment @Region/Location/Section paths",
+                )
+
+    def test_version_consistency_across_packages(self) -> None:
+        ap_ver = json.loads((REPO_ROOT / "apworld" / "wobbly_life" / "archipelago.json").read_text(encoding="utf-8"))[
+            "world_version"
+        ]
+        tracker_ver = json.loads((REPO_ROOT / "tracker" / "manifest.json").read_text(encoding="utf-8"))[
+            "package_version"
+        ]
+        plugin_cs = (REPO_ROOT / "mod" / "Plugin.cs").read_text(encoding="utf-8")
+        csproj = (REPO_ROOT / "mod" / "WobblyLifeDecrypted.csproj").read_text(encoding="utf-8")
+
+        m_plugin = re.search(r'PluginVersion\s*=\s*"([^"]+)"', plugin_cs)
+        m_csproj = re.search(r"<Version>([^<]+)</Version>", csproj)
+        self.assertIsNotNone(m_plugin)
+        self.assertIsNotNone(m_csproj)
+        self.assertEqual(ap_ver, tracker_ver)
+        self.assertEqual(ap_ver, m_plugin.group(1))
+        self.assertEqual(ap_ver, m_csproj.group(1))
+
+    def test_mansion_house_guids_exist_in_catalog(self) -> None:
+        patches_cs = (REPO_ROOT / "mod" / "Patches" / "ProgressionCheckPatches.cs").read_text(encoding="utf-8")
+        mansion_guids = {h["guid"].lower() for h in self.catalog["houses"] if int(h["cost"]) >= 10000}
+        found = {g.lower() for g in re.findall(r'"([0-9a-fA-F]{8}-[0-9a-fA-F-]{27})"', patches_cs)}
+        self.assertTrue(mansion_guids, "Expected at least one mansion in catalog")
+        self.assertEqual(mansion_guids, found)
 
 
 if __name__ == "__main__":

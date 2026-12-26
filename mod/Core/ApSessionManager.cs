@@ -49,6 +49,7 @@ namespace WobblyLifeDecrypted.Core
         private string _lastPassword = "";
         private int _reconnectAttempts;
         private float _nextReconnectTime;
+        private int _sessionItemCursor;
 
         public bool IsConnected { get; private set; }
         public string StatusMessage { get; private set; } = "Disconnected";
@@ -90,7 +91,7 @@ namespace WobblyLifeDecrypted.Core
             return false;
         }
 
-        public void Connect(string host, int port, string slot, string password)
+        public void Connect(string host, int port, string slot, string password, bool isReconnect = false)
         {
             if (IsConnected)
             {
@@ -101,7 +102,12 @@ namespace WobblyLifeDecrypted.Core
             _lastHost = host;
             _lastPort = port;
             _lastPassword = password ?? "";
-            _reconnectAttempts = 0;
+            if (!isReconnect)
+            {
+                _reconnectAttempts = 0;
+            }
+            _sessionItemCursor = 0;
+            _pendingGrants.Clear();
 
             StatusMessage = $"Connecting to {host}:{port}...";
             Plugin.Instance.LastHost.Value = host;
@@ -178,9 +184,10 @@ namespace WobblyLifeDecrypted.Core
                     InitEnergyLink();
                 }
 
-                // Queue any items already received by the server
-                ReplayServerItems();
+                // Drain any items already queued during login with exact sequential indices
+                DrainReceivedItems();
 
+                _reconnectAttempts = 0;
                 IsConnected = true;
                 StatusMessage = $"Connected ({SlotName} @ {host}:{port})";
                 PushChat(StatusMessage, new Color(0.55f, 0.95f, 0.6f));
@@ -263,8 +270,7 @@ namespace WobblyLifeDecrypted.Core
             }
 
             var employment = controller.GetPlayerControllerEmployment();
-            var persistent = controller.GetPlayerPersistentData();
-            if (employment == null || persistent?.MiscData == null || persistent.MiscData.money < dollars)
+            if (employment == null || employment.GetLocalMoney() < dollars)
             {
                 PushToast($"Not enough cash to deposit ${dollars}.", new Color(1f, 0.55f, 0.45f));
                 return false;
@@ -272,6 +278,7 @@ namespace WobblyLifeDecrypted.Core
 
             employment.UpdateMoney(-dollars);
             long joules = dollars * EnergyPerDollar;
+            EnergyLinkBalance += joules;
             _session.DataStorage[Scope.Global, GetEnergyLinkKey()] += joules;
             PushToast($"Deposited ${dollars} into EnergyLink pool.", new Color(0.55f, 0.95f, 0.6f));
             return true;
@@ -297,6 +304,7 @@ namespace WobblyLifeDecrypted.Core
                 return false;
             }
 
+            EnergyLinkBalance = Math.Max(0L, EnergyLinkBalance - joules);
             _session.DataStorage[Scope.Global, GetEnergyLinkKey()] -= joules;
             employment.UpdateMoney(dollars);
             PushToast($"Withdrew ${dollars} from EnergyLink pool.", new Color(0.55f, 0.95f, 0.6f));
@@ -436,7 +444,7 @@ namespace WobblyLifeDecrypted.Core
                 _reconnectAttempts++;
                 _nextReconnectTime = now + Math.Min(30f, attempt * 5f);
                 PushChat($"Auto-reconnect attempt {attempt}/5...", new Color(1f, 0.85f, 0.4f));
-                Connect(_lastHost, _lastPort, SlotName, _lastPassword);
+                Connect(_lastHost, _lastPort, SlotName, _lastPassword, isReconnect: true);
             }
 
             for (int i = Toasts.Count - 1; i >= 0; i--)
@@ -488,29 +496,28 @@ namespace WobblyLifeDecrypted.Core
             return new Color(0.85f, 0.85f, 0.85f); // Filler
         }
 
-        private void ReplayServerItems()
+        private void DrainReceivedItems()
         {
             if (_session == null)
             {
                 return;
             }
 
-            var allItems = _session.Items.AllItemsReceived;
-            for (int i = 0; i < allItems.Count; i++)
+            while (_session.Items.Any())
             {
-                EnqueueItemEvent(i, allItems[i]);
+                var item = _session.Items.DequeueItem();
+                if (item == null)
+                {
+                    break;
+                }
+                int idx = _sessionItemCursor++;
+                EnqueueItemEvent(idx, item);
             }
         }
 
         private void OnItemReceived(Archipelago.MultiClient.Net.Helpers.ReceivedItemsHelper helper)
         {
-            int idx = helper.Index - 1;
-            var item = helper.DequeueItem();
-            if (item == null)
-            {
-                return;
-            }
-            _mainThreadQueue.Enqueue(() => EnqueueItemEvent(idx, item));
+            _mainThreadQueue.Enqueue(DrainReceivedItems);
         }
 
         private void EnqueueItemEvent(int index, ItemInfo item)

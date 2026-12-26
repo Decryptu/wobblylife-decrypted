@@ -21,7 +21,7 @@ An [Archipelago](https://archipelago.gg) (`0.6.8+`) multiworld randomizer and Be
 pwsh tools/deploy_mod.ps1 -DeployApworld
 
 # Build matched release archives into dist/
-python tools/build_release.py --version 1.0.0
+python tools/build_release.py --version 1.1.0
 
 # Run Python unit/contract tests, C# core tests, and Archipelago 0.6.8+ multiworld generation tests
 python -m unittest discover -s tests -v

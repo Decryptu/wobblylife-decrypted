@@ -63,6 +63,11 @@ namespace WobblyLifeDecrypted.Tests
                 }
             };
 
+            var aliasMap = new JObject
+            {
+                ["SECONDARY-JOB-GUID"] = 1211022001L
+            };
+
             var slotData = new Dictionary<string, object>
             {
                 ["schema_version"] = 1,
@@ -74,6 +79,8 @@ namespace WobblyLifeDecrypted.Tests
                 ["include_missions"] = true,
                 ["houses_mode"] = "all",
                 ["include_fishing"] = true,
+                ["include_secrets"] = false,
+                ["include_shops"] = false,
                 ["present_goal_count"] = 80,
                 ["museum_goal_collections"] = 10,
                 ["job_goal_count"] = 20,
@@ -82,6 +89,7 @@ namespace WobblyLifeDecrypted.Tests
                 ["energy_link"] = true,
                 ["death_link"] = true,
                 ["death_link_mode"] = "knockout",
+                ["job_alias_map"] = aliasMap,
                 ["location_guid_map"] = locMap
             };
 
@@ -89,6 +97,8 @@ namespace WobblyLifeDecrypted.Tests
 
             Assert.Equal("void_boss", cfg.Goal);
             Assert.True(cfg.IncludeSpace);
+            Assert.False(cfg.IncludeSecrets);
+            Assert.False(cfg.IncludeShops);
             Assert.True(cfg.GateVehicles);
             Assert.True(cfg.EnergyLink);
             Assert.True(cfg.DeathLink);
@@ -101,6 +111,9 @@ namespace WobblyLifeDecrypted.Tests
             Assert.Equal(12.5f, present.Position.x);
             Assert.Equal(45.0f, present.Position.y);
             Assert.Equal(-88.25f, present.Position.z);
+
+            Assert.True(cfg.LocationsByGuid.TryGetValue("secondary-job-guid", out var aliased));
+            Assert.Equal(1211022001L, aliased.LocationId);
 
             Assert.True(cfg.LocationsByMeta.TryGetValue("shop:wobbly_island:clothes_first", out var shop));
             Assert.False(shop.HasPosition);

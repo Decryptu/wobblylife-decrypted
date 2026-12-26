@@ -28,6 +28,8 @@ namespace WobblyLifeDecrypted.Core
         public bool IncludeMissions { get; private set; } = true;
         public string HousesMode { get; private set; } = "affordable";
         public bool IncludeFishing { get; private set; }
+        public bool IncludeSecrets { get; private set; } = true;
+        public bool IncludeShops { get; private set; } = true;
         public int PresentGoalCount { get; private set; } = 40;
         public int MuseumGoalCollections { get; private set; } = 6;
         public int JobGoalCount { get; private set; } = 15;
@@ -58,6 +60,8 @@ namespace WobblyLifeDecrypted.Core
             cfg.IncludeMissions = ReadBool(slotData, "include_missions", true);
             cfg.HousesMode = ReadString(slotData, "houses_mode", "affordable");
             cfg.IncludeFishing = ReadBool(slotData, "include_fishing", false);
+            cfg.IncludeSecrets = ReadBool(slotData, "include_secrets", true);
+            cfg.IncludeShops = ReadBool(slotData, "include_shops", true);
             cfg.PresentGoalCount = ReadInt(slotData, "present_goal_count", 40);
             cfg.MuseumGoalCollections = ReadInt(slotData, "museum_goal_collections", 6);
             cfg.JobGoalCount = ReadInt(slotData, "job_goal_count", 15);
@@ -104,6 +108,22 @@ namespace WobblyLifeDecrypted.Core
                     if (!string.IsNullOrEmpty(entry.Meta))
                     {
                         cfg.LocationsByMeta[$"{entry.Kind}:{entry.World}:{entry.Meta}"] = entry;
+                    }
+                }
+            }
+
+            if (slotData.TryGetValue("job_alias_map", out var aliasObj) && aliasObj is JObject aliasJObj)
+            {
+                foreach (var prop in aliasJObj.Properties())
+                {
+                    long targetLocId = prop.Value.Value<long>();
+                    if (cfg.LocationsById.TryGetValue(targetLocId, out var targetEntry))
+                    {
+                        string aliasGuid = prop.Name.Trim().ToLowerInvariant();
+                        if (!string.IsNullOrEmpty(aliasGuid) && !cfg.LocationsByGuid.ContainsKey(aliasGuid))
+                        {
+                            cfg.LocationsByGuid[aliasGuid] = targetEntry;
+                        }
                     }
                 }
             }

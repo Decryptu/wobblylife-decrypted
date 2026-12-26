@@ -11,6 +11,16 @@ namespace WobblyLifeDecrypted.Patches
         private static readonly int[] WobblyPresentMilestones = { 12, 30, 60, 90, 108, 120 };
         private static readonly int[] SpacePresentMilestones = { 10, 25, 38, 51 };
 
+        // All $10,000+ mansion house GUIDs from data/world_catalog.json (used even when houses_mode != all).
+        private static readonly System.Collections.Generic.HashSet<string> MansionHouseGuids =
+            new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "45150353-0ad8-4ae5-a4a1-286cbf943eae", // IslandMansion_1 ($10,000)
+                "aa2efdb7-6cf7-48a7-a342-91a56cc9ee37", // IslandMansion_2 ($10,000)
+                "d7ae7378-472d-4a8a-99d5-67ca23a3c7f4", // CountryManorHouse_1 ($11,000)
+                "a7fbdc13-0591-4012-b60c-163c52fb0d31", // Building_SpaceMansion ($10,000)
+            };
+
         private static string GetCurrentWorldKey()
         {
             if (GameInstance.InstanceExists && GameInstance.Instance.GetActiveLoadScene() == LoadScene.Space)
@@ -31,15 +41,24 @@ namespace WobblyLifeDecrypted.Patches
                 }
 
                 var session = Plugin.Instance.Session;
-                session.SendLocationCheckByGuid(presentGUID.ToString());
+                string guidStr = presentGUID.ToString().ToLowerInvariant();
+                session.SendLocationCheckByGuid(guidStr);
 
-                // Also evaluate present milestone checks for the active world
-                int totalCollected = session.GetCollectedPresentCount();
+                // Track per-world present counts so Wobbly Island presents do not prematurely fire Space milestones
                 string world = GetCurrentWorldKey();
+                var worldSet = world == "space"
+                    ? ApSaveContext.State.SpacePresents
+                    : ApSaveContext.State.WobblyIslandPresents;
+                if (worldSet.Add(guidStr))
+                {
+                    ApSaveContext.SaveSidecar();
+                }
+
+                int worldCollected = worldSet.Count;
                 int[] thresholds = world == "space" ? SpacePresentMilestones : WobblyPresentMilestones;
                 foreach (int threshold in thresholds)
                 {
-                    if (totalCollected >= threshold)
+                    if (worldCollected >= threshold)
                     {
                         session.SendLocationCheckByGuid($"milestone:{world}:{threshold}");
                     }
@@ -106,11 +125,16 @@ namespace WobblyLifeDecrypted.Patches
                 }
 
                 string dispensorGuid = dispensor.GetGUID().ToString().ToLowerInvariant();
-                ApSaveContext.State.CompletedJobGuids.Add(dispensorGuid);
+                var session = Plugin.Instance.Session;
+                // Record the canonical primary job GUID when aliased so unique job counts stay accurate
+                string canonicalKey = session.SlotConfig.LocationsByGuid.TryGetValue(dispensorGuid, out var jobEntry)
+                    ? jobEntry.Guid
+                    : dispensorGuid;
+                ApSaveContext.State.CompletedJobGuids.Add(canonicalKey);
                 ApSaveContext.SaveSidecar();
 
-                Plugin.Instance.Session.SendLocationCheckByGuid(dispensorGuid);
-                Plugin.Instance.Session.EvaluateGoalProgress();
+                session.SendLocationCheckByGuid(dispensorGuid);
+                session.EvaluateGoalProgress();
             }
         }
 
@@ -141,11 +165,16 @@ namespace WobblyLifeDecrypted.Patches
 
                 var session = Plugin.Instance.Session;
                 string guidStr = houseGUID.ToString().ToLowerInvariant();
-                session.SendLocationCheckByGuid(guidStr);
+                if (!ItemGrantService.IsGrantingApItem)
+                {
+                    session.SendLocationCheckByGuid(guidStr);
+                }
 
-                if (session.SlotConfig.LocationsByGuid.TryGetValue(guidStr, out var entry)
-                    && int.TryParse(entry.Meta, out var cost)
-                    && cost >= 10000)
+                bool isMansion = MansionHouseGuids.Contains(guidStr)
+                    || (session.SlotConfig.LocationsByGuid.TryGetValue(guidStr, out var entry)
+                        && int.TryParse(entry.Meta, out var cost)
+                        && cost >= 10000);
+                if (isMansion)
                 {
                     ApSaveContext.State.OwnsMansion = true;
                     ApSaveContext.SaveSidecar();

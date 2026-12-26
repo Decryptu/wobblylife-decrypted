@@ -21,6 +21,8 @@ namespace WobblyLifeDecrypted.Core
         public HashSet<long> CheckedLocationIds { get; set; } = new HashSet<long>();
         public HashSet<string> CompletedJobGuids { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> CompletedMuseumCollections { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        public HashSet<string> WobblyIslandPresents { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        public HashSet<string> SpacePresents { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> UnlockedAbilities { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> UnlockedVehicleLicenses { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public bool HasSpaceLicense { get; set; }
@@ -58,9 +60,21 @@ namespace WobblyLifeDecrypted.Core
 
         public static void Activate(string seedName, string slotName, string host, int port)
         {
-            SlotKey = ComputeSlotKey(seedName, slotName);
+            string nextSlotKey = ComputeSlotKey(seedName, slotName);
+            bool sameActiveSlot = IsActive && string.Equals(SlotKey, nextSlotKey, StringComparison.OrdinalIgnoreCase);
+
+            SlotKey = nextSlotKey;
             string root = GetIsolatedRootDir();
             Directory.CreateDirectory(root);
+
+            if (sameActiveSlot)
+            {
+                State.LastHost = host ?? State.LastHost;
+                State.LastPort = port;
+                SaveSidecar();
+                Plugin.Log.LogInfo($"Reconnected to active isolated AP save context: {root}");
+                return;
+            }
 
             SeedSettingsFromVanillaReadOnly(root);
             LoadSidecar(root, seedName, slotName, host, port);

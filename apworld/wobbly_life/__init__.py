@@ -21,6 +21,7 @@ from .locations import (
     LOCATION_NAME_GROUPS,
     LOCATION_NAME_TO_ID,
     LocationSpec,
+    build_job_family_aliases,
     get_active_locations,
 )
 from .options import OPTION_GROUPS, WobblyLifeOptions
@@ -206,6 +207,7 @@ class WobblyLifeWorld(World):
             "energy_link": bool(self.options.energy_link.value),
             "death_link": bool(self.options.death_link.value),
             "death_link_mode": self.options.death_link_mode.current_key,
+            "job_alias_map": build_job_family_aliases(self._active_locations),
             "location_guid_map": {
                 str(spec.code): {
                     "kind": spec.kind,

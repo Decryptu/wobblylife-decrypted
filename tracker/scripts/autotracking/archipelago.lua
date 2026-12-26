@@ -41,7 +41,7 @@ function onLocation(location_id, location_name)
     end
     local obj = Tracker:FindObjectForCode(loc_path)
     if obj then
-        obj.AvailableChestCount = math.max(0, obj.AvailableChestCount - 1)
+        obj.AvailableChestCount = 0
     end
 end
 

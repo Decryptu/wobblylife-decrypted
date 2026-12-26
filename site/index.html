@@ -33,7 +33,7 @@
         <li><label><input type="checkbox" data-step="plugin" /> Extract <code>WobblyLifeDecrypted</code> into <code>BepInEx/plugins/WobblyLifeDecrypted/</code>.</label></li>
         <li><label><input type="checkbox" data-step="apworld" /> Copy <code>wobbly_life.apworld</code> into Archipelago <code>custom_worlds/</code> (0.6.8+).</label></li>
         <li><label><input type="checkbox" data-step="yaml" /> Generate your player YAML below and roll your multiworld seed.</label></li>
-        <li><label><input type="checkbox" data-step="connect" /> Launch <em>Wobbly Life</em>, press <code>F7</code> on the Main Menu, connect, and play on the isolated AP save.</label></li>
+        <li><label><input type="checkbox" data-step="connect" /> Launch <em>Wobbly Life</em>, press <code>F8</code> on the Main Menu, connect, and play on the isolated AP save.</label></li>
       </ul>
     </section>
 
@@ -92,6 +92,8 @@
           <label class="inline"><input id="includeSecrets" type="checkbox" checked /> Include Counter Secrets (Snowmen, Toxic Barrels, Candy Canes)</label>
           <label class="inline"><input id="includeShops" type="checkbox" checked /> Include Shop Milestones</label>
           <label>Present Goal Count <input id="presentGoalCount" type="number" min="10" max="171" value="40" /></label>
+          <label>Museum Collections Goal <input id="museumGoalCollections" type="number" min="1" max="16" value="6" /></label>
+          <label>Unique Jobs Goal <input id="jobGoalCount" type="number" min="5" max="36" value="15" /></label>
           <label>Starting Cash ($) <input id="startingCash" type="number" min="0" max="2000" step="50" value="200" /></label>
           <label>Trap Percentage (%) <input id="trapPercentage" type="number" min="0" max="30" value="0" /></label>
           <label class="inline"><input id="gateVehicles" type="checkbox" /> Gate Vehicle Categories by License</label>

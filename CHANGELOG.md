@@ -2,6 +2,17 @@
 
 All notable changes to **Wobbly Life Decrypted** are documented here.
 
+## v1.1.0
+
+- **Multi-Item Packet & Replay Fix (`ApSessionManager`):** Replaced `helper.Index - 1` + duplicate `ReplayServerItems()` with a sequential per-session item cursor (`DrainReceivedItems`), ensuring multi-item batches and live consumable/trap/filler deliveries are never dropped or duplicated.
+- **Auto-Reconnect Reliability:** Fixed auto-reconnect resetting retry count on attempt 1 failure (now properly retries up to 5 times with backoff) and avoided reloading the active isolated save when reconnecting to the same slot.
+- **Mansion Owner Goal & House Deed Fix:** Added verified mansion GUID tracking independent of `houses_mode` so `mansion_owner` is always completable when buying any mansion, and prevented Archipelago-granted House Deeds from double-firing house purchase checks.
+- **Job Family Aliasing (`jobs_mode: unique_jobs`):** Added `job_alias_map` to `slot_data` so completing any secondary kiosk of a job family fires its primary unique job check and counts accurately toward `job_master`.
+- **Per-World Present Milestones:** Tracked Wobbly Island and Space presents separately in `ap_state.json` so Wobbly Island presents cannot prematurely trigger Space present milestones.
+- **EnergyLink & Filler Polish:** Added immediate local balance deduction on EnergyLink withdraw, unified cash balance checks via `GetLocalMoney()`, and filtered `Random Outfit Piece` to unowned outfits (with `$200` cash fallback).
+- **PopTracker Auto-Tracking Fix:** Corrected generated `location_mapping.lua` paths to `@Region/Location/Section` so PopTracker updates `AvailableChestCount` reliably on location checks.
+- **Overlay & Player Hub Improvements:** Cached the Check Tracker list (0.5s refresh) to eliminate per-frame IMGUI LINQ/GC overhead, added dedicated `all_rounder` goal progress display, added Enter-to-send in chat, updated the Player Hub hotkey hint (`F8`), added `museum_goal_collections` and `job_goal_count` YAML controls, and synced version numbers across all packages.
+
 ## v1.0.0
 
 - **Live In-Game Playtest Verified (`M4.2`):** Verified end-to-end inside *Wobbly Life* on Archipelago `0.6.8` (isolated saves, starting cash, Wardrobe & cash item grants, present & job check firing, Nearest-Check Compass, 3D In-World Waypoint, QoL warps, and EnergyLink deposit/withdraw).

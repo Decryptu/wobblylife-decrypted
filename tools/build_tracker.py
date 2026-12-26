@@ -150,7 +150,7 @@ def generate_location_data() -> tuple[str, str]:
         by_region.setdefault(spec.region, []).append(spec)
         safe_region = spec.region.replace('"', '\\"')
         safe_name = spec.name.replace('"', '\\"')
-        lua_lines.append(f'    [{spec.code}] = "@{safe_region}/{safe_name}",')
+        lua_lines.append(f'    [{spec.code}] = "@{safe_region}/{safe_name}/{safe_name}",')
     lua_lines.append("}")
 
     location_tree = []

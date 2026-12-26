@@ -7,7 +7,7 @@ using WobblyLifeDecrypted.Core;
 namespace WobblyLifeDecrypted.UI
 {
     /// <summary>
-    /// Toggleable IMGUI Archipelago panel (F7) with Goal Progress Bar, Connection/Chat,
+    /// Toggleable IMGUI Archipelago panel (F8) with Goal Progress Bar, Connection/Chat,
     /// distance-sorted Check Tracker with one-click !hint, QoL Warps, Compass HUD, and Toast Feed.
     /// </summary>
     public sealed class ArchipelagoOverlay : MonoBehaviour
@@ -22,6 +22,11 @@ namespace WobblyLifeDecrypted.UI
         private Vector2 _chatScroll = Vector2.zero;
         private Vector2 _trackerScroll = Vector2.zero;
         private string _trackerFilter = "";
+        private List<LocationEntry> _cachedTrackerEntries = new List<LocationEntry>();
+        private float _nextTrackerRefreshTime;
+        private string _lastTrackerFilter = "";
+        private int _lastTrackerCheckedCount = -1;
+        private string _lastTrackerWorld = "";
 
         private string _hostInput = "localhost";
         private string _portInput = "38281";
@@ -149,6 +154,27 @@ namespace WobblyLifeDecrypted.UI
                     progress = ApSaveContext.State.DefeatedVoidBoss ? 1f : 0f;
                     label = $"Goal (Void Boss): {(ApSaveContext.State.DefeatedVoidBoss ? "Defeated!" : "Alive in Space")}";
                     break;
+                case "all_rounder":
+                {
+                    int pCur = session.GetCollectedPresentCount();
+                    int pReq = Math.Max(1, cfg.PresentGoalCount);
+                    int mCur = ApSaveContext.State.CompletedMuseumCollections.Count;
+                    int mReq = Math.Max(1, cfg.MuseumGoalCollections);
+                    int jCur = ApSaveContext.State.CompletedJobGuids.Count;
+                    int jReq = Math.Max(1, cfg.JobGoalCount);
+                    float parts = Mathf.Clamp01((float)pCur / pReq)
+                        + Mathf.Clamp01((float)mCur / mReq)
+                        + Mathf.Clamp01((float)jCur / jReq);
+                    float denom = cfg.IncludeSpace ? 4f : 3f;
+                    if (cfg.IncludeSpace && ApSaveContext.State.DefeatedVoidBoss)
+                    {
+                        parts += 1f;
+                    }
+                    progress = Mathf.Clamp01(parts / denom);
+                    string bossPart = cfg.IncludeSpace ? $" | Boss:{(ApSaveContext.State.DefeatedVoidBoss ? "OK" : "-")}" : "";
+                    label = $"All-Rounder: P {pCur}/{pReq} | M {mCur}/{mReq} | J {jCur}/{jReq}{bossPart}";
+                    break;
+                }
                 default:
                     progress = session.TotalLocations > 0 ? Mathf.Clamp01((float)session.CheckedCount / session.TotalLocations) : 0f;
                     label = $"Goal ({cfg.Goal}): {session.CheckedCount}/{session.TotalLocations} checks";
@@ -224,8 +250,12 @@ namespace WobblyLifeDecrypted.UI
             if (session.IsConnected)
             {
                 GUILayout.BeginHorizontal();
+                GUI.SetNextControlName("ApChatInput");
                 _chatInput = GUILayout.TextField(_chatInput);
-                if (GUILayout.Button("Send", GUILayout.Width(60)) && !string.IsNullOrWhiteSpace(_chatInput))
+                bool enterPressed = Event.current.type == EventType.KeyDown
+                    && (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter)
+                    && GUI.GetNameOfFocusedControl() == "ApChatInput";
+                if ((GUILayout.Button("Send", GUILayout.Width(60)) || enterPressed) && !string.IsNullOrWhiteSpace(_chatInput))
                 {
                     session.SendChat(_chatInput);
                     _chatInput = "";
@@ -257,25 +287,40 @@ namespace WobblyLifeDecrypted.UI
                 ? "space"
                 : "wobbly_island";
 
-            var candidates = session.SlotConfig.LocationsById.Values
-                .Where(l => !ApSaveContext.State.CheckedLocationIds.Contains(l.LocationId))
-                .Where(l => string.IsNullOrWhiteSpace(_trackerFilter)
-                    || l.Name.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0
-                    || l.Kind.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0);
+            // Refresh filtered/sorted tracker list at most every 0.5s (or when filter/check count/world changes)
+            float now = Time.unscaledTime;
+            if (now >= _nextTrackerRefreshTime
+                || !string.Equals(_trackerFilter, _lastTrackerFilter, StringComparison.Ordinal)
+                || session.CheckedCount != _lastTrackerCheckedCount
+                || !string.Equals(activeWorld, _lastTrackerWorld, StringComparison.Ordinal))
+            {
+                _nextTrackerRefreshTime = now + 0.5f;
+                _lastTrackerFilter = _trackerFilter;
+                _lastTrackerCheckedCount = session.CheckedCount;
+                _lastTrackerWorld = activeWorld;
 
-            List<LocationEntry> ordered = inGame
-                ? candidates
-                    .OrderBy(l => l.World == activeWorld ? 0 : 1)
-                    .ThenBy(l => l.HasPosition ? (l.Position - playerPos).sqrMagnitude : float.MaxValue)
-                    .ThenBy(l => l.Name)
-                    .Take(80)
-                    .ToList()
-                : candidates
-                    .OrderBy(l => l.World)
-                    .ThenBy(l => l.Kind)
-                    .ThenBy(l => l.Name)
-                    .Take(80)
-                    .ToList();
+                var candidates = session.SlotConfig.LocationsById.Values
+                    .Where(l => !ApSaveContext.State.CheckedLocationIds.Contains(l.LocationId))
+                    .Where(l => string.IsNullOrWhiteSpace(_trackerFilter)
+                        || l.Name.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0
+                        || l.Kind.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0);
+
+                _cachedTrackerEntries = inGame
+                    ? candidates
+                        .OrderBy(l => l.World == activeWorld ? 0 : 1)
+                        .ThenBy(l => l.HasPosition ? (l.Position - playerPos).sqrMagnitude : float.MaxValue)
+                        .ThenBy(l => l.Name)
+                        .Take(80)
+                        .ToList()
+                    : candidates
+                        .OrderBy(l => l.World)
+                        .ThenBy(l => l.Kind)
+                        .ThenBy(l => l.Name)
+                        .Take(80)
+                        .ToList();
+            }
+
+            List<LocationEntry> ordered = _cachedTrackerEntries;
 
             GUILayout.Label($"Remaining (showing {ordered.Count} of {session.TotalLocations - session.CheckedCount}, sorted by distance):");
             _trackerScroll = GUILayout.BeginScrollView(_trackerScroll, GUILayout.Height(300));

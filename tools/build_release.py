@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -29,9 +30,18 @@ def build_plugin_zip(output: Path) -> Path | None:
     return output
 
 
+def _default_version() -> str:
+    ap_manifest = REPO_ROOT / "apworld" / "wobbly_life" / "archipelago.json"
+    if ap_manifest.is_file():
+        data = json.loads(ap_manifest.read_text(encoding="utf-8"))
+        if isinstance(data.get("world_version"), str) and data["world_version"]:
+            return data["world_version"]
+    return "1.1.0"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="0.5.0")
+    parser.add_argument("--version", default=_default_version())
     args = parser.parse_args()
 
     apworld = build_apworld(DIST_DIR / "wobbly_life.apworld")

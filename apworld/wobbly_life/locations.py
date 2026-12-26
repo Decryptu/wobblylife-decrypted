@@ -446,6 +446,28 @@ def _build_all_locations() -> list[LocationSpec]:
     return specs
 
 
+def build_job_family_aliases(active_locations: list[LocationSpec]) -> dict[str, int]:
+    """Map secondary job dispensor GUIDs to their primary location ID when jobs_mode is unique_jobs."""
+    cat = load_catalog()
+    primary_by_family: dict[tuple[str, str], int] = {}
+    for spec in active_locations:
+        if spec.kind == "job_primary":
+            family = _job_family_key(spec.meta)
+            primary_by_family[(spec.world, family)] = spec.code
+
+    active_guids = {spec.guid.lower() for spec in active_locations}
+    aliases: dict[str, int] = {}
+    for job in cat["jobs"]:
+        guid = job["guid"].lower()
+        if guid in active_guids:
+            continue
+        family = _job_family_key(job["name"])
+        primary_id = primary_by_family.get((job["world"], family))
+        if primary_id is not None:
+            aliases[guid] = primary_id
+    return aliases
+
+
 ALL_LOCATION_SPECS: tuple[LocationSpec, ...] = tuple(_build_all_locations())
 LOCATION_TABLE: dict[str, LocationSpec] = {spec.name: spec for spec in ALL_LOCATION_SPECS}
 LOCATION_NAME_TO_ID: dict[str, int] = {spec.name: spec.code for spec in ALL_LOCATION_SPECS}

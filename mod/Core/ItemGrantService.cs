@@ -355,6 +355,7 @@ namespace WobblyLifeDecrypted.Core
         {
             if (!UnitySingleton<ClothingManager>.InstanceExists)
             {
+                GrantMoney(controller, 200);
                 return;
             }
 
@@ -362,14 +363,26 @@ namespace WobblyLifeDecrypted.Core
             var all = UnitySingleton<ClothingManager>.Instance.GetAllClothingReferences();
             if (unlocker == null || all == null || all.Length == 0)
             {
+                GrantMoney(controller, 200);
                 return;
             }
 
-            var chosen = all[_rng.Next(all.Length)];
-            if (chosen != null)
+            var candidates = new List<ClothingAssetReference>();
+            foreach (var cloth in all)
             {
-                unlocker.UnlockClothing(this, chosen);
+                if (cloth != null && !unlocker.IsClothingUnlocked(cloth))
+                {
+                    candidates.Add(cloth);
+                }
             }
+
+            if (candidates.Count == 0)
+            {
+                GrantMoney(controller, 200);
+                return;
+            }
+
+            unlocker.UnlockClothing(this, candidates[_rng.Next(candidates.Count)]);
         }
 
         private void GrantRandomVehicle(PlayerController controller)
