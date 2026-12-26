@@ -10,17 +10,21 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
 
 - **Completed:**
   - **M0 — Repository scaffold & decompile tooling:** repo layout mirroring `thelonging-decrypted` / `hkss-decrypted`, `.githooks/` + `tools/check_public_metadata.py`, and `tools/decompile.ps1` wired to `ilspycmd` for `Wobbly Life_Data\Managed\`.
+  - **M1 — Game internals audit, save isolation & world catalog:**
+    - **M1.1:** decompiled `Game.dll`, `Space.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` into `local/decompiled/` and documented internals & Harmony hook targets in `docs/GAME_INTERNALS.md`.
+    - **M1.2:** verified live Windows save paths and designed sibling-directory save isolation via `ComputerSaveGameManager.GetUserPath()` + `ap_state.json` sidecar in `docs/SAVE_ISOLATION.md`.
+    - **M1.3:** built `tools/extract_catalog.py` to extract 171 presents, 16 museum collections (67 artifacts), 18 fish areas, 58 job dispensors, 94 missions, 33 houses, 117 vehicles, 671 clothing pieces, and 34 pets into `data/world_catalog.json`, verified by `tests/test_catalog.py`.
 - **Next up (start here):**
-  - **M1.1 — Decompile & map Wobbly Life assemblies:** run `pwsh tools/decompile.ps1` on `Game.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` into gitignored `local/decompiled/`, and document the save system, progression flags (presents, artifacts, jobs, houses, vehicles, outfits, secrets/quests, Space update content), and Harmony hook targets in `docs/GAME_INTERNALS.md`.
+  - **M2.1 — Archipelago randomizer design spec:** write `docs/ARCHIPELAGO.md` defining regions, location pools, item pools, access rules, goals, and options built on `data/world_catalog.json`.
 
 ---
 
 ## Milestones
 
 ### M1 — Game Internals Audit & World Catalog
-- [ ] **M1.1** Decompile `Game.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` locally into `local/decompiled/` and document core managers (save/profile system, money/bank, job completion, presents, museum artifacts, quests/secrets, houses, vehicles, clothing, player spawning/teleporting, and multiplayer/host authority via `HawkNetworking.dll`) in `docs/GAME_INTERNALS.md`.
-- [ ] **M1.2** Determine how saves are stored locally (format, paths, slot isolation) and design isolated Archipelago slot saves so vanilla saves are never touched.
-- [ ] **M1.3** Build a repeatable catalog extractor (`tools/extract_catalog.py`) to dump structured IDs/metadata (presents, museum artifacts, jobs, quests, houses, vehicles, outfits) into `data/world_catalog.json` (no raw game assets or copyrighted strings).
+- [x] **M1.1** Decompile `Game.dll`, `Assembly-CSharp.dll`, and `ModWobblyLife.dll` (plus `Space.dll` discovered during audit) locally into `local/decompiled/` and document core managers (save/profile system, money/bank/Space Credits, job completion, presents, museum artifacts, fishing, quests/secrets, houses, vehicles, clothing/traversal abilities, player spawning/teleporting/DeathLink, and multiplayer/host authority via `HawkNetworking.dll`) in `docs/GAME_INTERNALS.md`.
+- [x] **M1.2** Determine how saves are stored locally (format, paths, slot isolation) and design isolated Archipelago slot saves so vanilla saves are never touched (`docs/SAVE_ISOLATION.md`).
+- [x] **M1.3** Build a repeatable catalog extractor (`tools/extract_catalog.py`) to dump structured IDs/metadata (presents, museum artifacts, fish areas, jobs, missions, houses, vehicles, outfits, pets) into `data/world_catalog.json` (no raw game assets or copyrighted strings), with validation tests in `tests/test_catalog.py`.
 
 ### M2 — Archipelago World Design & `wobbly_life.apworld`
 - [ ] **M2.1** Design the Archipelago randomizer spec (`docs/ARCHIPELAGO.md`):

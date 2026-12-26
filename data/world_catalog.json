@@ -1,0 +1,6533 @@
+{
+  "schema_version": 1,
+  "game_build": "STANDALONEWINDOWS64_1.2.0.0-e212af2372d",
+  "counts": {
+    "presents_total": 171,
+    "presents_wobbly_island": 120,
+    "presents_space": 51,
+    "museum_collections": 16,
+    "museum_artifacts": 67,
+    "fish_areas": 18,
+    "jobs": 58,
+    "missions": 94,
+    "houses": 33,
+    "vehicles": 117,
+    "clothing": 671,
+    "pets": 34
+  },
+  "presents": [
+    {
+      "index": 1,
+      "guid": "2eb3e298-8747-4258-a61f-0dbd2ef825b3",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 2,
+      "guid": "053c56e7-a20b-4107-9369-a1b3cb49821b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 3,
+      "guid": "75704763-2235-4381-af6d-2e8f40a24618",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 4,
+      "guid": "2ec2c333-0e3f-4108-aef3-1d9c7e3fa683",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 5,
+      "guid": "f3ce6ef0-1aca-499d-9d18-cc6f66f51931",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 6,
+      "guid": "ee1b4f15-987e-494b-8079-e207f2c1b3fc",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 7,
+      "guid": "0ba0135f-437a-4970-b09b-3bff0932e11e",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 8,
+      "guid": "e3925159-ef4b-4251-a769-34944fd15845",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 9,
+      "guid": "a779b25c-da9e-4388-a363-1c51f6e85a2e",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 10,
+      "guid": "79298006-04ae-4ebc-91fc-adb30666ca07",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 11,
+      "guid": "8a9ec117-913b-4b9b-9bbf-c65718a7cdce",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 12,
+      "guid": "e5024d89-308d-4fa2-b725-09dbd140da48",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 13,
+      "guid": "a6f4b7db-d53a-4926-956a-5e4670633211",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 14,
+      "guid": "ede8f726-4324-4137-9207-c38fd10f379b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 15,
+      "guid": "32be6aab-2d4d-47b1-9405-d8fad47662f4",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 16,
+      "guid": "e765f7bd-4c21-4ad5-9d04-8ab874659a3c",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 17,
+      "guid": "571a14f2-f25d-4cdb-91a8-1f1847cd24e1",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 18,
+      "guid": "1c90d1fb-5f0a-4bd6-aabe-9d3228d66f23",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 19,
+      "guid": "72de6f91-efcf-404b-ab5f-9e404926c368",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 20,
+      "guid": "3bc29d2d-b0b9-4616-b285-f6903fc2a75b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 21,
+      "guid": "e6d136f9-bf55-4f84-84d0-9836305d5e19",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 22,
+      "guid": "c7c38131-a5f2-4fd9-bcf0-0dc2c78afb71",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 23,
+      "guid": "13f5e5b9-00ad-493a-8b59-0bdfe73cb8f2",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 24,
+      "guid": "862147a6-7bd1-4890-a1d7-28f2f6438762",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 25,
+      "guid": "580ddc3f-e2e9-483f-823e-0dbd58a20a16",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 26,
+      "guid": "2712120e-38f5-4ce9-8268-1f8df2b19ab3",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 27,
+      "guid": "e7defeaa-dc30-46d5-aff5-6a951ccc3039",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 28,
+      "guid": "10b16b17-584b-4d24-a5e6-ab674f68b36d",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 29,
+      "guid": "df078005-1b48-4325-bf77-81cb6c646e01",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 30,
+      "guid": "b3577a8e-9a1f-489b-8734-ab9d9fe0a3e4",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 31,
+      "guid": "e9a38964-83e0-49f7-b66c-0bad2a98c57b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 32,
+      "guid": "34da264b-2db4-4270-884a-7bcbccc41882",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 33,
+      "guid": "f7aeb504-da15-48fb-b5f5-425ef8f97b4c",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 34,
+      "guid": "2d68e588-017e-4754-909b-43a58ff4c2ef",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 35,
+      "guid": "869debc9-ae23-4a77-98d8-b3ba0ecef0ee",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 36,
+      "guid": "dbeef58f-d7b3-4029-9af8-6bb9b54492de",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 37,
+      "guid": "831935ce-dfc7-4faf-bab4-2d178fca64c9",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 38,
+      "guid": "5965d7a9-64aa-4aeb-9a61-9c9c34436520",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 39,
+      "guid": "20ce6d94-0e28-4bb4-a470-494d405a2ed3",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 40,
+      "guid": "1dc1c5c7-2d80-4c16-976b-98cc23f10bdc",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 41,
+      "guid": "c33f0676-09dc-4ba5-b2c2-eea0fd62ed98",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 42,
+      "guid": "c81b6d49-9029-4fc3-92ae-0d8120674908",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 43,
+      "guid": "1b5ab826-ff68-46f5-a6c9-78b98deb8b32",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 44,
+      "guid": "74240d7d-72a5-40ac-9660-d9c145daa924",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 45,
+      "guid": "9afe1541-6a4f-45da-b7e9-5a95b589f5e4",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 46,
+      "guid": "dc767db9-8a30-48e0-9399-1bf39da2fe7b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 47,
+      "guid": "c9e8b975-e1e5-4359-8b94-10fcf76887fa",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 48,
+      "guid": "0a30e7f7-1215-4673-a084-eff42f8dc60b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 49,
+      "guid": "142fb9d4-46b1-400b-8bb2-c9e13c583529",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 50,
+      "guid": "e27fa4c6-d04b-4d22-9b6a-9227905e0acd",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 51,
+      "guid": "1d0c9777-6afa-4b0a-8547-de144df97b6e",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 52,
+      "guid": "588909d9-e919-43f1-abd2-ca5768070ff0",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 53,
+      "guid": "9e46cba9-4152-4188-95a1-6b67ad6fa107",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 54,
+      "guid": "7d3d524b-2467-4b36-8fa3-0fd7d26c0bc5",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 55,
+      "guid": "fc446f8f-4183-4d39-9c37-641d8b680239",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 56,
+      "guid": "bd0db935-27c4-4524-9804-a3fbb8e1766a",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 57,
+      "guid": "631fc24d-73fb-45fe-9d15-0531fb81afef",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 58,
+      "guid": "1dd846ed-74b4-49d7-a17c-7c74f00fc05f",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 59,
+      "guid": "745c5a7b-f62c-478d-9aa3-5fa78c10a21a",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 60,
+      "guid": "a44786b1-1fa9-4fc9-9506-a9a027275316",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 61,
+      "guid": "61755db5-7c46-460f-bc8d-ba9ea378998c",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 62,
+      "guid": "e316fd15-1867-44dd-993e-94276ef16b07",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 63,
+      "guid": "d07a6947-c7ff-415f-b6fb-656e5f90b36f",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 64,
+      "guid": "b9440b92-48d7-4711-9483-e10fc0567cde",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 65,
+      "guid": "df0fc7db-5086-42fc-a303-7eb8dd600e46",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 66,
+      "guid": "718b2e8c-f890-45b4-9cdc-3c755ca30952",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 67,
+      "guid": "8e129440-fc40-4376-bcdc-b6e53381f0e6",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 68,
+      "guid": "6206cf3c-8e64-4fde-8cc6-b12551c88bc5",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 69,
+      "guid": "bffe0e68-a6c5-4638-b29e-771070443db4",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 70,
+      "guid": "d365fbca-3c21-436c-8d1a-5b98d664f947",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 71,
+      "guid": "954acfa4-2387-4ad3-ae29-b2be0a149f9b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 72,
+      "guid": "09907b18-723e-4681-8f0b-9ec3bbe86b28",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 73,
+      "guid": "0fb53e1d-9b23-4152-a3a0-eded04fe361a",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 74,
+      "guid": "f7b8b358-3018-4d4b-8fde-c91bbd5bc978",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 75,
+      "guid": "8ac70a25-c3d7-4193-96e5-5095a2ad2aa0",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 76,
+      "guid": "63b71dc6-e520-49f0-b0fc-4bb29a0cd3e9",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 77,
+      "guid": "64a306b6-c672-4583-ab95-70f7e3ed6a44",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 78,
+      "guid": "46dcbba9-0de6-4781-b11b-f7f61b9ae680",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 79,
+      "guid": "0117d3d4-3285-4c36-8985-67983d904231",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 80,
+      "guid": "01273bfe-1c4b-4cb0-9eb7-78e885d3a91f",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 81,
+      "guid": "d2e33106-cbb6-4970-83df-08ddde34dcd8",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 82,
+      "guid": "1757e424-6404-4aaa-b61d-3bcea9e72ec8",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 83,
+      "guid": "9e82af60-582b-44cb-9cc0-68995e2ef842",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 84,
+      "guid": "67f98892-7c78-4505-8827-146a9cbf5f5b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 85,
+      "guid": "765f8149-b72c-4e45-a1fd-f334704c3a6f",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 86,
+      "guid": "0fe5d30c-ad42-492a-aa6a-8f03fbd76fb7",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 87,
+      "guid": "15d8fbad-8b8c-4582-b5aa-c7564492b485",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 88,
+      "guid": "b4372a1e-b93b-4e10-9427-53b2b4000298",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 89,
+      "guid": "4baea890-acae-4c2f-a933-74dfd70f6453",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 90,
+      "guid": "e91a2ef5-edc8-4e19-9a36-fa8e3815b58a",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 91,
+      "guid": "3c9a9511-80f8-471a-a22d-4c452aa7b6f6",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 92,
+      "guid": "86fcfe0a-f2eb-4626-9e36-b55f15782747",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 93,
+      "guid": "93e10be5-9238-496e-ad11-efb7285e8d13",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 94,
+      "guid": "f9ee9d7f-1172-4899-8c26-69fdc3dbc5d4",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 95,
+      "guid": "36d161c1-52f6-4d13-9fdb-85e7b39a3171",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 96,
+      "guid": "84097401-12fa-4782-9d52-3d9d6b716147",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 97,
+      "guid": "acba450d-5072-436b-b3d2-c95c3ef764ed",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 98,
+      "guid": "9fad0025-be12-4cd4-bbe0-cd442aca02e8",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 99,
+      "guid": "e3edc9bd-b5be-41ea-81f2-83343c2acf78",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 100,
+      "guid": "a9beb9e2-a6f5-46e9-983f-826fe5237f02",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 101,
+      "guid": "81b71fd1-e104-44fb-bf03-f1e74b3cc802",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 102,
+      "guid": "9ec6f34f-6579-4cc9-9bcb-4899143afa46",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 103,
+      "guid": "33e499ff-3871-4f99-b9f5-daa835d8bd81",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 104,
+      "guid": "e48e29d3-afbf-4b85-8f96-e7207362be54",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 105,
+      "guid": "bacaf37d-820d-43b2-befa-2011498385db",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 106,
+      "guid": "648a6a35-0afd-4806-809f-26a6711245d7",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 107,
+      "guid": "a0042448-65c8-425f-9d05-3b8e3563576b",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 108,
+      "guid": "6761b6d0-c5d1-4827-9013-9cb01c744ec6",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 109,
+      "guid": "d63550cf-14bc-41cc-afe1-9435819b0b35",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 110,
+      "guid": "4c9d6ffa-3e1f-4ac2-a6b4-9567f4081bdb",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 111,
+      "guid": "82c975da-380a-4713-bc3b-4f512c7e6548",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 112,
+      "guid": "b86e92d8-1a36-4aaf-96bf-a3fa7b46b8f0",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 113,
+      "guid": "e27da007-34c2-4111-8ab2-faaf2712548e",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 114,
+      "guid": "bec0635b-1a4b-49ed-8196-58121c154e62",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 115,
+      "guid": "c2fd4249-90d8-4ab3-8d8b-cdad9d567a2c",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 116,
+      "guid": "f82ee2be-8642-4461-aac1-ba1cc201cae6",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 117,
+      "guid": "2dea9c98-3457-4c9f-9e34-e18a28045ce0",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 118,
+      "guid": "9a9c0557-1461-41b9-b07a-28a955b41f97",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 119,
+      "guid": "8393455c-d42a-48b2-b9fb-8d444228bf70",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 120,
+      "guid": "11675360-6ffd-4a4d-8820-50cda74f4e2e",
+      "world": "wobbly_island"
+    },
+    {
+      "index": 1,
+      "guid": "a2896fae-70f6-4806-863d-caaaf966aa14",
+      "world": "space"
+    },
+    {
+      "index": 2,
+      "guid": "d0c4c185-a6ac-4976-9758-06ace600a7a4",
+      "world": "space"
+    },
+    {
+      "index": 3,
+      "guid": "599e5491-199d-4568-b113-5d70532d1229",
+      "world": "space"
+    },
+    {
+      "index": 4,
+      "guid": "ca5e7bde-2b3c-403c-a559-abbbcd650407",
+      "world": "space"
+    },
+    {
+      "index": 5,
+      "guid": "030f1698-a180-464e-8a18-c0dbe16d3d90",
+      "world": "space"
+    },
+    {
+      "index": 6,
+      "guid": "9edd7162-93a1-4e0c-adde-89716bf0ec0a",
+      "world": "space"
+    },
+    {
+      "index": 7,
+      "guid": "35ca3016-d0c8-42a8-94ea-57029a7da5bc",
+      "world": "space"
+    },
+    {
+      "index": 8,
+      "guid": "d4b41cac-154a-4240-b4b8-60b02627c208",
+      "world": "space"
+    },
+    {
+      "index": 9,
+      "guid": "399bd1c7-3437-4be3-9d1a-f28368b3f933",
+      "world": "space"
+    },
+    {
+      "index": 10,
+      "guid": "bd3a052f-cf9a-48e9-b48d-81167d8d5f85",
+      "world": "space"
+    },
+    {
+      "index": 11,
+      "guid": "b04f9c9d-8778-43ba-88ce-18a52489fb40",
+      "world": "space"
+    },
+    {
+      "index": 12,
+      "guid": "505ac9fd-c7f8-4fab-a5f5-e5feddec72eb",
+      "world": "space"
+    },
+    {
+      "index": 13,
+      "guid": "9c2cad83-c2a4-4764-a78e-a1838933837c",
+      "world": "space"
+    },
+    {
+      "index": 14,
+      "guid": "a94be394-6f74-4be4-b1fe-2b4df71f19d2",
+      "world": "space"
+    },
+    {
+      "index": 15,
+      "guid": "55c39d70-e23c-4764-b08e-fcd652c6109e",
+      "world": "space"
+    },
+    {
+      "index": 16,
+      "guid": "dcc42afd-1358-46fc-8430-cd59979cbc87",
+      "world": "space"
+    },
+    {
+      "index": 17,
+      "guid": "0fc6692c-4937-4191-b8d4-b78d3e6192ee",
+      "world": "space"
+    },
+    {
+      "index": 18,
+      "guid": "7c706cce-1464-46f5-bf72-5d130ab49f42",
+      "world": "space"
+    },
+    {
+      "index": 19,
+      "guid": "77248a84-81d4-45ca-b636-c55dad158a13",
+      "world": "space"
+    },
+    {
+      "index": 20,
+      "guid": "3bb8f643-3dbd-47c8-b481-140b31825dc4",
+      "world": "space"
+    },
+    {
+      "index": 21,
+      "guid": "fda7944f-ad9f-48f5-aa64-b758ed5c86a6",
+      "world": "space"
+    },
+    {
+      "index": 22,
+      "guid": "7ec9bb3e-8108-46ee-8e60-e8e199bbe9b8",
+      "world": "space"
+    },
+    {
+      "index": 23,
+      "guid": "ef073001-cf2c-4987-976a-22253ed939ad",
+      "world": "space"
+    },
+    {
+      "index": 24,
+      "guid": "1c36eb37-2253-4562-bd58-3c48dc3ad2ea",
+      "world": "space"
+    },
+    {
+      "index": 25,
+      "guid": "46cdefc9-b0cf-420f-a0de-54c544555b38",
+      "world": "space"
+    },
+    {
+      "index": 26,
+      "guid": "b62b2f69-0c1f-49f7-bf05-dff5057dde49",
+      "world": "space"
+    },
+    {
+      "index": 27,
+      "guid": "7bbefab8-e206-47b5-bbf4-a604b7166ebe",
+      "world": "space"
+    },
+    {
+      "index": 28,
+      "guid": "31908145-56a5-47ab-95ae-9501f0c857a4",
+      "world": "space"
+    },
+    {
+      "index": 29,
+      "guid": "be539265-c3e1-41fb-b3b7-029939fb45e8",
+      "world": "space"
+    },
+    {
+      "index": 30,
+      "guid": "b6d12c98-784e-40ac-83f6-373ba1212eb0",
+      "world": "space"
+    },
+    {
+      "index": 31,
+      "guid": "2f9a66ef-2310-4dd3-bb44-29fccf040c03",
+      "world": "space"
+    },
+    {
+      "index": 32,
+      "guid": "8ae835f1-8640-427c-ae7b-0660a51f6045",
+      "world": "space"
+    },
+    {
+      "index": 33,
+      "guid": "810ef274-3655-4841-962b-b1ae4145bb78",
+      "world": "space"
+    },
+    {
+      "index": 34,
+      "guid": "46e722ae-0df6-4971-a35f-6a308168a8f2",
+      "world": "space"
+    },
+    {
+      "index": 35,
+      "guid": "90e2ca79-3418-4f57-a490-a5bf30936f06",
+      "world": "space"
+    },
+    {
+      "index": 36,
+      "guid": "a8866713-9a48-4472-b637-7ec6465209f5",
+      "world": "space"
+    },
+    {
+      "index": 37,
+      "guid": "5eca14b2-4afe-4299-a2b2-352aff00e378",
+      "world": "space"
+    },
+    {
+      "index": 38,
+      "guid": "217dda54-5b8f-404f-b399-7694241c7b8d",
+      "world": "space"
+    },
+    {
+      "index": 39,
+      "guid": "6a4910cf-e819-4a10-960b-92859ba8d2ac",
+      "world": "space"
+    },
+    {
+      "index": 40,
+      "guid": "ca477a9a-c0b1-41c0-945f-9c9577ab232b",
+      "world": "space"
+    },
+    {
+      "index": 41,
+      "guid": "ed66f06e-3567-4ef7-9861-567af13c6532",
+      "world": "space"
+    },
+    {
+      "index": 42,
+      "guid": "1b473a43-b594-47dc-806d-4763e95af621",
+      "world": "space"
+    },
+    {
+      "index": 43,
+      "guid": "90779830-f3b3-402b-8155-46590ef5c9a2",
+      "world": "space"
+    },
+    {
+      "index": 44,
+      "guid": "e04886ef-fdf2-4217-a062-0d33778ba80c",
+      "world": "space"
+    },
+    {
+      "index": 45,
+      "guid": "24d7850a-7c15-4ec5-b738-0bd64a2a7a35",
+      "world": "space"
+    },
+    {
+      "index": 46,
+      "guid": "e4672298-85d1-4359-92fe-9cfdeaae1ebe",
+      "world": "space"
+    },
+    {
+      "index": 47,
+      "guid": "2bf59401-e373-4ba9-a668-24c064790e00",
+      "world": "space"
+    },
+    {
+      "index": 48,
+      "guid": "6f926d9a-cb47-4eb5-aced-00a7fc3ef653",
+      "world": "space"
+    },
+    {
+      "index": 49,
+      "guid": "df8a0df5-4a1f-4639-9d57-2dd73db141da",
+      "world": "space"
+    },
+    {
+      "index": 50,
+      "guid": "f6626d14-620c-431a-a2ca-a5075c24bbe6",
+      "world": "space"
+    },
+    {
+      "index": 51,
+      "guid": "a9bdc7ca-a6bf-49db-8ed0-ba77fca129d2",
+      "world": "space"
+    }
+  ],
+  "museum_collections": [
+    {
+      "name": "Ancient Fossils_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "20294c85-1139-447c-a638-7f3ea1d4eb7d",
+        "2a48e67d-e8ec-4867-85e5-766643144a08",
+        "8eb0929d-bda8-4ac4-a04f-8a45aa4c33b3",
+        "eff78d24-15a9-427c-88cf-38708683a852",
+        "f8066145-e4b7-4184-a700-305ced9f5714"
+      ]
+    },
+    {
+      "name": "Cave_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "0f96072c-0ea1-4229-bb77-3b57720ef5df",
+        "5e414f4d-c383-40be-ad65-bc1cb2c6c950",
+        "a52f5645-bb49-462d-89ac-845ecd536efd",
+        "bb398939-c37a-458d-8bab-bd37c7a2fbeb"
+      ]
+    },
+    {
+      "name": "Dino_Fosseils_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "83377240-df30-4913-b63d-e5cdeed3dbe8",
+        "a7936c85-6d0b-46ef-b514-94b39d933754",
+        "ce35e355-aee1-44b8-8e24-fa3b0ce43a43",
+        "d3c0ce69-f84b-4076-996b-0571c269b767",
+        "e332028d-efea-465d-ad1f-75a74f4a3fad"
+      ]
+    },
+    {
+      "name": "EarlyWobblies_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "954e2e4b-ace0-48a0-9e07-bdbe98ccc033",
+        "c37d7b26-6743-4c61-a455-d866ca90e0ae",
+        "c44137cb-3aaa-4f99-b103-8430cd9d63f2",
+        "d8a9b82f-f084-4627-a55f-7f1cfe613583",
+        "ee0d4e07-749a-49d7-9cf5-82b8f7a4a16c"
+      ]
+    },
+    {
+      "name": "Gold_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "7ef70d52-b9df-43fd-9a8a-95d38f47436e",
+        "96c81d17-48d7-4ce5-9740-af170cc6bd7c",
+        "e60d5ff8-a7d7-44db-84f4-41a1f2c3de75",
+        "e7f9537f-242b-4093-88b3-5e91b75e4ee2"
+      ]
+    },
+    {
+      "name": "Ice Cave_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "45582ab5-6470-4f84-827f-2234c3e75e8a",
+        "55822b4f-fcda-401b-b5c9-07baed186056",
+        "5e7b5ec0-6f4c-4adb-bfbb-453f2b261ce7",
+        "a78ab006-95fe-4874-b59b-94364f2a58e8"
+      ]
+    },
+    {
+      "name": "Jungle_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "18993744-c7bf-4e3f-a8c7-2572cc014ca8",
+        "2d6536f4-c1b0-41bd-a4a6-ed8ab1481c53",
+        "51a44e1b-f7e1-4a71-8a57-405731f882ab",
+        "6a3eadd9-170b-4050-b94b-868183f01952"
+      ]
+    },
+    {
+      "name": "Ocean_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "0238e3a3-4fbf-4127-b50c-23a2b9416b9c",
+        "52c9edb5-88f7-4eea-b923-de1a9ec7ef9d",
+        "bff20aab-ebea-4305-8246-197c1b1459cc",
+        "cfd57e7a-c66e-44b5-92a8-e5fd73eaccd2"
+      ]
+    },
+    {
+      "name": "ParadiseIsland_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "598ce5fa-2cc5-45cb-95fd-473ca74a0a4d",
+        "60bc1ba4-9504-4eea-b10c-0e1dc2217c00",
+        "dd24ead5-e7dc-4a67-ae2f-7743b043ff81",
+        "dd7f82d3-4861-431f-9de7-6b0f3ef91ebf"
+      ]
+    },
+    {
+      "name": "Sewer_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "3510fcb1-b49b-4641-9376-87fa28002277",
+        "8a287c9e-3fca-4020-8480-02cee6880e86",
+        "8f7887a3-e355-4bff-9ae1-6c6a8d27fd2c",
+        "a121dc11-ede0-4a78-b447-eab613afd3ba"
+      ]
+    },
+    {
+      "name": "TRex_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "335b1c33-1be4-43bb-8eef-4e9c224d8536",
+        "39d98201-7951-4bb8-b669-e4f0e85a70d2",
+        "ca29271b-a62d-4f30-8986-6f96c259d2ea",
+        "e0148356-83f9-4e0c-a43e-27a8975adb5f"
+      ]
+    },
+    {
+      "name": "Treasure_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "19d45d3f-6dec-4a65-94e1-3fa2a7cd40ab",
+        "99480e9a-6e9a-4017-b520-0b02f3e6efe0",
+        "a3dd5199-3840-44ed-8574-e6e5efe72c30",
+        "ce34c611-1e24-4361-8776-34e5cf8c10ce"
+      ]
+    },
+    {
+      "name": "Wizard_Collection",
+      "world": "wobbly_island",
+      "artifact_guids": [
+        "20a056f4-bcbf-443f-a603-ed2b580f1869",
+        "539dc9a4-9a13-4340-bf0a-39c712f3f4e2",
+        "611dae38-e639-4cc7-9c27-c949a2dacd00",
+        "c28c7542-b9bc-459d-bcb3-7beb18b0371d"
+      ]
+    },
+    {
+      "name": "Explorer_Collection",
+      "world": "space",
+      "artifact_guids": [
+        "26757e33-3556-40dd-9cd8-83e84b70db4b",
+        "694a1ba2-391e-4efd-969c-cd5f0751ecd7",
+        "837c22dc-f632-4ae3-8165-cc09c61e2df7",
+        "f71d8296-51ec-4295-afb1-495acf5c9fcb"
+      ]
+    },
+    {
+      "name": "Living Space_Collection",
+      "world": "space",
+      "artifact_guids": [
+        "951c731f-772d-4687-9206-6464ef07089d",
+        "a25999e6-ed13-4de5-be88-d929f9738817",
+        "c8829f30-ddf7-4f34-bb8d-de3327136ac7",
+        "d069d502-66ad-4e0b-b591-62439dba1884"
+      ]
+    },
+    {
+      "name": "Mystery_Collection",
+      "world": "space",
+      "artifact_guids": [
+        "19233fde-521f-4d8b-a342-3c349a3b7e1b",
+        "33ce6d31-22af-49b6-aae1-3a2fb6dc9883",
+        "a53a2046-6338-4c9f-8a5b-106a23729aae",
+        "da2144fc-3941-49fd-8efe-fe0f6d9dcc32"
+      ]
+    }
+  ],
+  "fish_areas": [
+    {
+      "name": "BadFishingArea_JungleSea_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4278221475,
+      "display_in_book": false,
+      "fish_count": 5
+    },
+    {
+      "name": "BadFishingArea_ShallowSea_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4278213544,
+      "display_in_book": false,
+      "fish_count": 5
+    },
+    {
+      "name": "Coral_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4278255615,
+      "display_in_book": true,
+      "fish_count": 11
+    },
+    {
+      "name": "DeepSea_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4290871864,
+      "display_in_book": true,
+      "fish_count": 10
+    },
+    {
+      "name": "Default_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4290427585,
+      "display_in_book": true,
+      "fish_count": 14
+    },
+    {
+      "name": "Dock_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4284915941,
+      "display_in_book": true,
+      "fish_count": 12
+    },
+    {
+      "name": "FreshWater_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4293902240,
+      "display_in_book": true,
+      "fish_count": 9
+    },
+    {
+      "name": "Ice Fishing_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4294959679,
+      "display_in_book": true,
+      "fish_count": 9
+    },
+    {
+      "name": "ParadiseIslandBeach_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4294902015,
+      "display_in_book": false,
+      "fish_count": 14
+    },
+    {
+      "name": "Shipwreck_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4281542911,
+      "display_in_book": false,
+      "fish_count": 10
+    },
+    {
+      "name": "Tropical_FishAreaScriptableObject",
+      "world": "wobbly_island",
+      "unique_id": 4278255564,
+      "display_in_book": true,
+      "fish_count": 8
+    },
+    {
+      "name": "Space_AsteroidFishSkeletonArtefact_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4282335042,
+      "display_in_book": true,
+      "fish_count": 1
+    },
+    {
+      "name": "Space_Default_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4290427585,
+      "display_in_book": true,
+      "fish_count": 0
+    },
+    {
+      "name": "Space_GlobeCatcher_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4286047584,
+      "display_in_book": true,
+      "fish_count": 1
+    },
+    {
+      "name": "Space_MechaPiranha_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4278650879,
+      "display_in_book": true,
+      "fish_count": 1
+    },
+    {
+      "name": "Space_PlatinumFish_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4294967295,
+      "display_in_book": true,
+      "fish_count": 1
+    },
+    {
+      "name": "Space_SpearfaceFish_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4278255607,
+      "display_in_book": true,
+      "fish_count": 1
+    },
+    {
+      "name": "Space_SpinySpaceSquid_FishAreaScriptableObject",
+      "world": "space",
+      "unique_id": 4294921984,
+      "display_in_book": true,
+      "fish_count": 1
+    }
+  ],
+  "jobs": [
+    {
+      "guid": "5b4a1f99-f75f-4778-8e7a-0e1ae3340ead",
+      "name": "AirRescueHospitalJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 11
+    },
+    {
+      "guid": "f8af80b1-34f5-4656-896a-947c0b0e2b57",
+      "name": "ArtStudioJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "4f14b5ab-6b9f-4686-bf32-88e91d2e042c",
+      "name": "BurgerJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "4742dbfa-95c6-4f20-8eec-a56b490ae686",
+      "name": "ConstructionConstructionJobDispensor_01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "304d3b38-c96b-463d-b384-ea67b5ea4088",
+      "name": "ConstructionDestructionJobDispensor_01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "8723bd5b-f6ba-4440-b779-ebfac65b45c6",
+      "name": "ConstructionResourcesJobDispensor_01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "19824463-bf5d-4d76-bb0d-f242e1c58751",
+      "name": "DiscoJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "117787c3-b53d-4382-981d-e67564c3fc17",
+      "name": "FarmHarvestingJobDispensor_Farm01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 4
+    },
+    {
+      "guid": "f6a7b003-2f43-4750-ad5e-2f451ec92904",
+      "name": "FarmHarvestingJobDispensor_Farm02",
+      "world": "wobbly_island",
+      "mission_prefab_count": 4
+    },
+    {
+      "guid": "16a20ac8-e693-43a7-8fe1-10eae8c02ca9",
+      "name": "FarmPlowingJobDispensor_Farm01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "7254d4e7-ae9e-450c-bdd7-8700e714747c",
+      "name": "FarmPlowingJobDispensor_Farm02",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "85cbe526-1108-4df0-b0bf-adcb2a29c93f",
+      "name": "FarmSeedingJobDispensor_Farm01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "2d2e23cc-111a-46b8-972c-a8a54991de44",
+      "name": "FarmSeedingJobDispensor_Farm02",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "6bbf0eac-d83c-4f69-81df-257d202113fc",
+      "name": "FireFighterJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 6
+    },
+    {
+      "guid": "2637d419-dc0e-4b9f-b990-ef184eba071d",
+      "name": "FireFighterJobDispensorTank",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "37a04a01-450c-4bb9-93c0-2427d0ba5f0b",
+      "name": "FishingJobDispensor_Docks",
+      "world": "wobbly_island",
+      "mission_prefab_count": 9
+    },
+    {
+      "guid": "db2c2651-411d-45d1-8fe3-164da58c27c1",
+      "name": "FishingJobDispensor_Jungle",
+      "world": "wobbly_island",
+      "mission_prefab_count": 7
+    },
+    {
+      "guid": "81ac4b32-7191-427a-b394-f6561e35f891",
+      "name": "FishingJobDispensor_Marina",
+      "world": "wobbly_island",
+      "mission_prefab_count": 8
+    },
+    {
+      "guid": "5eccc1a3-e1eb-4bdb-bd61-e0c807671705",
+      "name": "FurnitureDeliveryJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 20
+    },
+    {
+      "guid": "3f09bbd6-53fc-4bea-9bce-3dab2033b5f5",
+      "name": "GarbageJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 4
+    },
+    {
+      "guid": "82b9f0a7-93aa-4a51-b776-fb55819e3b21",
+      "name": "HospitalJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 16
+    },
+    {
+      "guid": "7f714adc-d5c3-4821-a487-ce3f6318dc59",
+      "name": "IceCreamJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "878f565b-e53a-45a7-96f8-c6c26e5cc92f",
+      "name": "JellyJob_JobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 3
+    },
+    {
+      "guid": "0ec1ba17-7bba-4cba-9c7f-6823c6bdaa04",
+      "name": "MinerJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "a29f4728-8550-4841-8a47-dd948dc8f793",
+      "name": "NewsRoundJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "4faa0aa9-e6bd-45b1-95c0-b2e58e405fd2",
+      "name": "NewsRoundJobDispensor_ParadiseIsland",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "8759ef10-8a64-48ef-ad5f-2c42778dd143",
+      "name": "PizzaDeliveryJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 35
+    },
+    {
+      "guid": "2835425c-7650-424a-9479-c3e4ee21258b",
+      "name": "PowerPlantJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "d0407b47-339a-4be8-ba51-9fc69b7378ae",
+      "name": "QuizMasterJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "ad14c151-1fe5-4342-a786-0764e7735378",
+      "name": "RaceJobDispensor_Air_AircraftCarrier",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "334a13ec-2cc1-43c5-a1ac-bec490f80466",
+      "name": "RaceJobDispensor_Air_Mountain",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "f8905825-2411-41f6-9c0e-52178b506af6",
+      "name": "RaceJobDispensor_Air_Resort",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "f1a9d79a-25e4-44fe-9eb9-5ede41639a87",
+      "name": "RaceJobDispensor_Ground_City",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "fe47c467-4572-4656-a157-0a834e869368",
+      "name": "RaceJobDispensor_Ground_Docks",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "08f4eeb3-0079-4c11-9117-175633189c68",
+      "name": "RaceJobDispensor_Ground_Farm",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "1464e57c-444e-4f57-9736-18dd48e35581",
+      "name": "RaceJobDispensor_Ground_Jungle",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "64b4a7d9-3cf3-4aeb-bfd9-d86f7a53b55f",
+      "name": "RaceJobDispensor_Ground_Mountain",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "1b6cda22-16d9-499e-a209-7e13fb5ddf8d",
+      "name": "RaceJobDispensor_Ground_Pond",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "a4b133f9-6e21-43d3-a440-e3563c3c814b",
+      "name": "RaceJobDispensor_Sea_Beach",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "b1c87cdf-329b-414a-b93b-2ed6059cd3a0",
+      "name": "ScienceMachineJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "3f30a24c-459e-4252-8ce3-a5da667c3acd",
+      "name": "TaxiJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "0890f038-6110-49bb-86a8-92618434e46f",
+      "name": "TaxiJobDispensor_Booth_01",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "3d6cbc3c-be1c-4ac0-b4b1-8a9af184930a",
+      "name": "TaxiJobDispensor_Booth_02",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "d52bd98a-2625-4598-bf4f-95a966ee6492",
+      "name": "TreasureJobDispensor_City",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "8ca4a187-d9d0-4ba2-8048-3bcc68aff065",
+      "name": "TreasureJobDispensor_Jungle",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "75e3b608-acca-4632-95f8-dd6fab2d343c",
+      "name": "TreasureJobDispensor_Mountain",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "f95f91d8-586f-4e50-9d68-9df9e27283a7",
+      "name": "WeatherResearchJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 6
+    },
+    {
+      "guid": "22c88701-a6fd-4e90-bc68-2c2ca74e6b0a",
+      "name": "WoodCutterJobDispensor",
+      "world": "wobbly_island",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "b8bf808d-1cc1-4e99-84b5-8d4bd1247ed6",
+      "name": "AsteroidDefenceJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "abacda02-9ef1-423c-995f-408b8920f99a",
+      "name": "MiningAsteroidJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "4b3b945c-0493-4a3d-b591-9f39cb8ca311",
+      "name": "ShipCourierDeliveryJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 20
+    },
+    {
+      "guid": "4b8fc180-c12c-4b68-802e-9692e6caa86d",
+      "name": "SpaceDinerJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "ab349673-17a7-4fc3-9c57-37e1fe78f70a",
+      "name": "SpaceMechanicJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "889ad09c-07c1-4318-a28b-8e81b02ff460",
+      "name": "SpaceRescueJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "d2287219-94e5-4efa-b52d-f9e3d4826c38",
+      "name": "SpaceShipRacing_Garage_JobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "893e5c94-73de-4c82-b5f5-0f31e60f34c4",
+      "name": "SpaceShipRacing_Village_JobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "547ca2f9-cfc9-4f88-9430-d40125c2a934",
+      "name": "SpaceStationDiscoJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 1
+    },
+    {
+      "guid": "1c5e1247-bdf6-41e5-9df9-30e2865a713b",
+      "name": "SuitcaseDeliveryJobDispensor",
+      "world": "space",
+      "mission_prefab_count": 10
+    }
+  ],
+  "missions": [
+    {
+      "guid": "2e238f1a-c3a8-4c8b-a8f2-14e7533bcef7",
+      "name": "WorldMission_WobblyIsland_AncientTrials",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": false
+    },
+    {
+      "guid": "3b49e9c0-a071-45e5-b0c0-fc2642a1967a",
+      "name": "WorldMission_WobblyIsland_AncientTrials_Completed",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "cd094228-146d-4b10-8d37-805a3fc8a88b",
+      "name": "WorldMission_WobblyIsland_BadHair",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "a36aaf46-bc79-40ae-8425-2c49cf8a52fe",
+      "name": "WorldMission_WobblyIsland_BankUnrobbery",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "80757ec6-eb8c-4491-9b4e-f1c25d73e39f",
+      "name": "WorldMission_WobblyIsland_BuildUFO",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": false
+    },
+    {
+      "guid": "a9a5351a-1ec1-4fa0-b7b4-f4590a3042d9",
+      "name": "WorldMission_WobblyIsland_CollectAllPresents",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "b146f002-bd9b-4421-adf9-f3bc13eb6e38",
+      "name": "WorldMission_WobblyIsland_DesertIslandDrink",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "7a2938c4-d45d-4e33-bb54-a5ac13bbf020",
+      "name": "WorldMission_WobblyIsland_Detective_HauntedHouse_06",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "9b0f0c82-a501-4380-82a4-300d8727515f",
+      "name": "WorldMission_WobblyIsland_Detective_LostCat_03",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "2ce1c50a-217e-426e-8b45-1e857a640d89",
+      "name": "WorldMission_WobblyIsland_Detective_LostMagnifyingGlass_01",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "3135c242-743c-48f0-9fe7-cee2a0a49090",
+      "name": "WorldMission_WobblyIsland_Detective_MissingCheese_02",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "f37ba96d-47d4-4a78-8c3a-0de4341be7da",
+      "name": "WorldMission_WobblyIsland_Detective_StolenHat_05",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "d1a59943-0eb1-45c2-9fbc-2caee82519b3",
+      "name": "WorldMission_WobblyIsland_Detective_VigilanteJelly_04",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "e98f5671-df3a-4ea6-999e-a231ad1e8bf9",
+      "name": "WorldMission_WobblyIsland_Dream",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "bab38c53-2810-4368-8884-4cdf2b0ae143",
+      "name": "WorldMission_WobblyIsland_DressAsClown",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "9cf4dfd5-ad5d-4685-8951-2a17d627a518",
+      "name": "WorldMission_WobblyIsland_DressAsShark",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "efa29951-f36d-4c9f-89ba-956897eee784",
+      "name": "WorldMission_WobblyIsland_FindCrabs",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "76b7c7bb-dd6d-42d4-b7c1-ac068f58cbd6",
+      "name": "WorldMission_WobblyIsland_FindLittleSpider",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "ad2e5e6e-e38d-450a-8844-3bcdd216c8f3",
+      "name": "WorldMission_WobblyIsland_FindScientists",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": false
+    },
+    {
+      "guid": "927db5b7-2a29-4a36-8c1b-fff57d3f5c6f",
+      "name": "WorldMission_WobblyIsland_FirstClothes",
+      "world": "wobbly_island",
+      "category": "Secret",
+      "is_common": false
+    },
+    {
+      "guid": "2688c35a-8718-48ff-9d09-ac05507545b5",
+      "name": "WorldMission_WobblyIsland_FirstHouse",
+      "world": "wobbly_island",
+      "category": "Secret",
+      "is_common": false
+    },
+    {
+      "guid": "e31e50f4-60c5-4ee6-b160-e5006a7aa91a",
+      "name": "WorldMission_WobblyIsland_FirstJob",
+      "world": "wobbly_island",
+      "category": "Secret",
+      "is_common": false
+    },
+    {
+      "guid": "6b0a5953-dcec-4e41-85e8-3d056f65152f",
+      "name": "WorldMission_WobblyIsland_Fishing",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "fa42417e-ba78-4f26-b9ab-ee10c7e9f589",
+      "name": "WorldMission_WobblyIsland_FishingSuperYacht",
+      "world": "wobbly_island",
+      "category": "Secret",
+      "is_common": false
+    },
+    {
+      "guid": "a556e497-4335-465f-a190-80962809a50d",
+      "name": "WorldMission_WobblyIsland_FormulaWobblyCar",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "038e5d51-617a-4e29-9bb5-89dcc9351eab",
+      "name": "WorldMission_WobblyIsland_FrogPet",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": false
+    },
+    {
+      "guid": "a642d5ed-e461-495f-8e4e-56511feb2120",
+      "name": "WorldMission_WobblyIsland_FrozenWobbly",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "aca61aba-2e64-4c9c-903c-80f1531d8001",
+      "name": "WorldMission_WobblyIsland_GoToSpace",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "36e0639c-8b7e-4885-b682-b4dfe6821ed4",
+      "name": "WorldMission_WobblyIsland_GoldenBall",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "2df7c803-e689-44da-9d5b-6af32d383638",
+      "name": "WorldMission_WobblyIsland_HauntedCave",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "2ca83884-d3a3-4552-8b63-e7cbdd450a06",
+      "name": "WorldMission_WobblyIsland_Intro",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "1ff7a43e-ba1f-4fdd-9020-bedacc3471bf",
+      "name": "WorldMission_WobblyIsland_JellyManBasement",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": false
+    },
+    {
+      "guid": "e8020d72-2ed1-4286-8032-48766fa3a951",
+      "name": "WorldMission_WobblyIsland_JungleGorilla",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "a0310ae9-88a7-4bb5-a137-9f4c8b3df675",
+      "name": "WorldMission_WobblyIsland_LittleLouieCave",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "4acd9e25-c405-4659-8a85-3200a0fcfc7b",
+      "name": "WorldMission_WobblyIsland_LostBees",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "0d01ca8c-b62f-42a3-817a-6621e55bbb68",
+      "name": "WorldMission_WobblyIsland_LostBinoculars",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "82afd8ac-5010-47b8-8bd0-aeafeab3ef8f",
+      "name": "WorldMission_WobblyIsland_LostBoot",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "04f47ccb-a7aa-4194-aa48-c012429d229e",
+      "name": "WorldMission_WobblyIsland_LostCow",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "0a1a66be-a41b-4164-8650-bf5a05174078",
+      "name": "WorldMission_WobblyIsland_LostMap",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "5698ae5b-e7dc-4849-9adc-647cb7763865",
+      "name": "WorldMission_WobblyIsland_LouiesToxicRecipe",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "b7963d0d-992a-4f6a-b3d6-e757d0e84187",
+      "name": "WorldMission_WobblyIsland_Museum",
+      "world": "wobbly_island",
+      "category": "Secret",
+      "is_common": false
+    },
+    {
+      "guid": "52ed20b2-dd24-4cc1-8de5-08de83c4401c",
+      "name": "WorldMission_WobblyIsland_MuseumComplete",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "c4a794a4-b9b3-42b7-9f9d-b7e3f857b51d",
+      "name": "WorldMission_WobblyIsland_MuseumIntro",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "c98d166d-8b8f-405d-ab29-a57d4549eb2b",
+      "name": "WorldMission_WobblyIsland_Observatory",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": false
+    },
+    {
+      "guid": "59882c50-9248-4414-87da-922112dc2356",
+      "name": "WorldMission_WobblyIsland_RocketOutfit",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "d8a9709b-01e9-4d34-9e9f-5606a433be9c",
+      "name": "WorldMission_WobblyIsland_Sewer",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "2fbd7a1a-854d-4440-a4c2-6b01585c3232",
+      "name": "WorldMission_WobblyIsland_SofaCar",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "3df04a6a-bc48-41fd-89a3-a77f158d38fc",
+      "name": "WorldMission_WobblyIsland_SpaceTraining",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "e8c222ed-4cdc-4ec0-99c9-3318de82c98e",
+      "name": "WorldMission_WobblyIsland_StolenSandwich",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "4a8506de-92ad-434a-a1c0-cf21c8e1bd93",
+      "name": "WorldMission_WobblyIsland_ThreeBrothers",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "aefa84a6-627a-4b11-8024-7dda55b6fb9f",
+      "name": "WorldMission_WobblyIsland_TinFoilHat",
+      "world": "wobbly_island",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "4b3088d7-12c4-4136-9fde-c995483fd13e",
+      "name": "WorldMission_WobblyIsland_Tutorial_01",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "bfe0b31f-e597-490a-a453-a9dac39019a5",
+      "name": "WorldMission_WobblyIsland_UFOEgg",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "7773dd25-2957-4e0a-91f6-500dc41fd43b",
+      "name": "WorldMission_WobblyIsland_WatsonFallsInLove",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "53a6f25e-7daa-44e3-b9fb-14fc952d0118",
+      "name": "WorldMission_WobblyIsland_WeatherStation",
+      "world": "wobbly_island",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "ccb62511-c0f9-4510-8044-ea1beaad70e5",
+      "name": "WorldMission_WobblyIsland_Wizard",
+      "world": "wobbly_island",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "8ae543c5-67e0-4986-b905-d73151cacad1",
+      "name": "WorldMission_Space_BigAsteroidWorm",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "abd3b357-6372-473b-a040-1390b6a17bd0",
+      "name": "WorldMission_Space_Bobbleheads",
+      "world": "space",
+      "category": "Secret",
+      "is_common": true
+    },
+    {
+      "guid": "08581bcd-bb8d-408d-ba8c-b3dbe410a3f6",
+      "name": "WorldMission_Space_Captain_AlienTests_03",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "513d227e-a2a3-4ea0-abf5-55a2341a127b",
+      "name": "WorldMission_Space_Captain_LostLunch_01",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "ad03889b-1539-4a21-a167-5fe84986e4b0",
+      "name": "WorldMission_Space_Captain_Shipwreck_02",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "f193c99b-ab88-40ab-bb22-81f073f1f0c9",
+      "name": "WorldMission_Space_CaptainsCoffeeMap",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "075752f8-5c23-4e5b-8093-a5a8cf4d6099",
+      "name": "WorldMission_Space_ChomperBotEscape",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "4509eb76-da0f-488d-8673-c3f2b5618a73",
+      "name": "WorldMission_Space_CollectAllPresents",
+      "world": "space",
+      "category": "None",
+      "is_common": false
+    },
+    {
+      "guid": "93c02886-d85f-4543-ba55-ee43ba8c5e9a",
+      "name": "WorldMission_Space_CubeSecret",
+      "world": "space",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "f1896991-7dbf-450b-a280-9b7f86ffd68f",
+      "name": "WorldMission_Space_Detective_LostGlasses_01",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "88aa6118-7596-46c5-825c-b9f738c0b469",
+      "name": "WorldMission_Space_Detective_RobotRiddle_02",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "daa130de-765c-4d8c-b63f-7dd323f59901",
+      "name": "WorldMission_Space_Detective_ShopSearch_03",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "dda37c0f-9433-4dc7-8b2d-53c231bd9b9e",
+      "name": "WorldMission_Space_Detective_ToTheMoon_04",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "3a6f68fb-01d4-4214-bfca-a9ed132a4aa4",
+      "name": "WorldMission_Space_DroppedTeddy",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "75df5eac-6566-4ad8-80b7-5d93cc5353a5",
+      "name": "WorldMission_Space_ForgottenCode",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "efd142ad-182e-4dd1-9a8b-e1dc5b9bc197",
+      "name": "WorldMission_Space_GiveMoney",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "11558e10-191b-4f28-b82d-13c82b7cfc9d",
+      "name": "WorldMission_Space_Hermit",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "38df4c55-4b30-4c42-a820-d5f53128df21",
+      "name": "WorldMission_Space_JamTart",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "63c6b099-a114-42ce-89ca-85e6cb7a582f",
+      "name": "WorldMission_Space_LostMemory",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "cac70db5-21ad-46c0-a997-f0625f201412",
+      "name": "WorldMission_Space_LostSpaceStation",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "f6068399-f2e5-402c-b1b2-088bf8d7956f",
+      "name": "WorldMission_Space_MallShopping",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "5c61e6b3-3269-48fe-a405-6ddbad092f46",
+      "name": "WorldMission_Space_MiningBoss",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "7252dae9-6910-4fed-99a9-838ab17dabf4",
+      "name": "WorldMission_Space_Museum",
+      "world": "space",
+      "category": "Secret",
+      "is_common": false
+    },
+    {
+      "guid": "165dc8a5-0141-44c7-9287-5e85cf5a6482",
+      "name": "WorldMission_Space_MuseumComplete",
+      "world": "space",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "02b54f36-f7a0-48d9-b01f-7271f48b2bdd",
+      "name": "WorldMission_Space_MuseumIntro",
+      "world": "space",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "b4010dcb-a7f3-41da-af50-de5c48de4f52",
+      "name": "WorldMission_Space_RobotFactory",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "0fe27366-a640-46f2-9be2-4a947f0e16f4",
+      "name": "WorldMission_Space_RocketSpaceship",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "ed8fccd3-0e7b-4216-b1fa-605764ef2c3e",
+      "name": "WorldMission_Space_ShipwreckLogs",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "414c58fa-1222-4224-b300-9fb4aed3e3b2",
+      "name": "WorldMission_Space_SpaceBugNest",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "e96ccaa2-d871-42a1-813c-860afb2090a2",
+      "name": "WorldMission_Space_SpaceCow",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "31005d3a-f32e-4eeb-aa46-dd626a2c24d5",
+      "name": "WorldMission_Space_SpaceFishing",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "94fe2138-ca3b-4b67-82d4-6034ef5fd5b3",
+      "name": "WorldMission_Space_SpaceGarden_1_Basics",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "64286d4b-4575-42dc-9866-952f3ab623c7",
+      "name": "WorldMission_Space_SpaceGarden_2_Planting",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "cd3a0a42-a9bf-45d5-a97f-0ef708942a07",
+      "name": "WorldMission_Space_SpaceGarden_3_PlantCare",
+      "world": "space",
+      "category": "Main",
+      "is_common": true
+    },
+    {
+      "guid": "c6297986-e246-4e18-8b65-fac6efb51c49",
+      "name": "WorldMission_Space_SpacerSpeedwayBeatScore",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "22b8a1a0-f86a-44ab-b666-0b68e2a2f50d",
+      "name": "WorldMission_Space_VillageTrashCollection",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    },
+    {
+      "guid": "3301da08-c8f0-47ff-a45e-388368cc169b",
+      "name": "WorldMission_Space_Wizard",
+      "world": "space",
+      "category": "None",
+      "is_common": true
+    },
+    {
+      "guid": "848361b4-9588-49a9-9409-3219dc967df3",
+      "name": "WorldMission_Space_WormBoppersBeatScore",
+      "world": "space",
+      "category": "Side",
+      "is_common": true
+    }
+  ],
+  "houses": [
+    {
+      "guid": "b772e6c4-e169-491e-befa-484d4f1f62e7",
+      "name": "Apartment_1",
+      "world": "wobbly_island",
+      "cost": 500
+    },
+    {
+      "guid": "8d540ab7-8241-45a8-a843-ae9b81f89cb8",
+      "name": "Apartment_2",
+      "world": "wobbly_island",
+      "cost": 500
+    },
+    {
+      "guid": "52385ec7-6dbe-43b6-99a9-47d9f432e64e",
+      "name": "LogCabbin_2",
+      "world": "wobbly_island",
+      "cost": 500
+    },
+    {
+      "guid": "4398b7a7-0c03-46c7-952d-4ee0f478c622",
+      "name": "BeachHutLarge",
+      "world": "wobbly_island",
+      "cost": 600
+    },
+    {
+      "guid": "d7701177-5421-4356-bc53-b75edf914d75",
+      "name": "BeachHutLarge_1",
+      "world": "wobbly_island",
+      "cost": 600
+    },
+    {
+      "guid": "ca83bb4b-b871-4c85-b1e7-484d038cf3af",
+      "name": "Bungalow",
+      "world": "wobbly_island",
+      "cost": 750
+    },
+    {
+      "guid": "91a73f11-285f-4d57-899c-f71c9b1cfed1",
+      "name": "House_1",
+      "world": "wobbly_island",
+      "cost": 750
+    },
+    {
+      "guid": "5ea296e9-afce-48ad-8f3e-73ca9a35d9a2",
+      "name": "House_3 (1)",
+      "world": "wobbly_island",
+      "cost": 750
+    },
+    {
+      "guid": "e035e563-9af6-408c-bc81-c00742bba70b",
+      "name": "BigHouse",
+      "world": "wobbly_island",
+      "cost": 1000
+    },
+    {
+      "guid": "32c77436-1676-43fc-8c7b-12a0a19b706c",
+      "name": "BigHouseBlue",
+      "world": "wobbly_island",
+      "cost": 1000
+    },
+    {
+      "guid": "4a7e20f2-bce8-4ded-a4e3-387dfaf4718a",
+      "name": "BigHouseRed",
+      "world": "wobbly_island",
+      "cost": 1000
+    },
+    {
+      "guid": "8cbc0a2c-e93b-44a0-8452-0f844a4cc290",
+      "name": "BigHouseYellow",
+      "world": "wobbly_island",
+      "cost": 1000
+    },
+    {
+      "guid": "e27aa3e7-edb3-4bce-9396-e62bf06bdcc2",
+      "name": "FarmHouse",
+      "world": "wobbly_island",
+      "cost": 1000
+    },
+    {
+      "guid": "bea69f2c-095f-4d01-bf8d-92d55135cc4a",
+      "name": "LogCabbin_M_3",
+      "world": "wobbly_island",
+      "cost": 1000
+    },
+    {
+      "guid": "9d0dfc43-668d-45b8-9cad-1954167cb5b8",
+      "name": "Beach_House (3)",
+      "world": "wobbly_island",
+      "cost": 1500
+    },
+    {
+      "guid": "5cdd6eff-5406-402b-b7e0-a26bb62199e3",
+      "name": "LogCabin_L",
+      "world": "wobbly_island",
+      "cost": 2000
+    },
+    {
+      "guid": "c790f89f-b641-49ba-ab20-16e8fe4f0a36",
+      "name": "Apartment_01",
+      "world": "wobbly_island",
+      "cost": 4000
+    },
+    {
+      "guid": "624b9512-81eb-4255-bf26-10b7b2b2f769",
+      "name": "Apartment_02",
+      "world": "wobbly_island",
+      "cost": 5000
+    },
+    {
+      "guid": "eb8c915a-a69a-40cd-a6d4-ab86106fbf71",
+      "name": "Apartment_03",
+      "world": "wobbly_island",
+      "cost": 8000
+    },
+    {
+      "guid": "a8b69bb0-7314-42ac-b74b-784dc31c133c",
+      "name": "CountryManorHouse_2",
+      "world": "wobbly_island",
+      "cost": 9500
+    },
+    {
+      "guid": "45150353-0ad8-4ae5-a4a1-286cbf943eae",
+      "name": "IslandMansion_1",
+      "world": "wobbly_island",
+      "cost": 10000
+    },
+    {
+      "guid": "aa2efdb7-6cf7-48a7-a342-91a56cc9ee37",
+      "name": "IslandMansion_2",
+      "world": "wobbly_island",
+      "cost": 10000
+    },
+    {
+      "guid": "d7ae7378-472d-4a8a-99d5-67ca23a3c7f4",
+      "name": "CountryManorHouse_1",
+      "world": "wobbly_island",
+      "cost": 11000
+    },
+    {
+      "guid": "6544512d-024a-4b6b-ad5a-1894ebea3ac6",
+      "name": "House",
+      "world": "space",
+      "cost": 750
+    },
+    {
+      "guid": "d6fd3791-d4d6-412d-b86c-ac056ec1a1b4",
+      "name": "Space_Hotel_House_1",
+      "world": "space",
+      "cost": 1000
+    },
+    {
+      "guid": "aacdc641-1190-4690-8af4-f57f108308c0",
+      "name": "Space_Hotel_House_2",
+      "world": "space",
+      "cost": 1000
+    },
+    {
+      "guid": "2de58e55-0fe7-4f8c-acc1-e133b11b42dd",
+      "name": "Space_Hotel_House_3",
+      "world": "space",
+      "cost": 1000
+    },
+    {
+      "guid": "22eb0f00-3360-41ff-aedf-d60db3b81f0f",
+      "name": "Space_Hotel_House_4",
+      "world": "space",
+      "cost": 1000
+    },
+    {
+      "guid": "7d3f91f2-afcd-4e7b-b178-8503cbc65065",
+      "name": "Asteroid_Village_House_Blue",
+      "world": "space",
+      "cost": 1250
+    },
+    {
+      "guid": "25eda2d3-073b-467c-be1a-e2b4b48bb53e",
+      "name": "Asteroid_Village_House_Green_1",
+      "world": "space",
+      "cost": 1250
+    },
+    {
+      "guid": "4623bf84-57f0-4abf-9c90-548fcf4cabff",
+      "name": "House_1",
+      "world": "space",
+      "cost": 1500
+    },
+    {
+      "guid": "b33e9efe-9315-48f8-8e26-4ad287968a47",
+      "name": "Space_Hotel_House_Fancy",
+      "world": "space",
+      "cost": 2000
+    },
+    {
+      "guid": "a7fbdc13-0591-4012-b60c-163c52fb0d31",
+      "name": "Building_SpaceMansion",
+      "world": "space",
+      "cost": 10000
+    }
+  ],
+  "vehicles": [
+    {
+      "guid": "0530d82c-0b9e-41c2-859f-d7313cafbb3d",
+      "asset_guid": "bab30788a1702f241a5279c3bd343c5a",
+      "world": "space"
+    },
+    {
+      "guid": "163ced21-876b-49e0-b619-1c300c45f04c",
+      "asset_guid": "f30ae336026c4d3449ccd34d4875a3ed",
+      "world": "space"
+    },
+    {
+      "guid": "3308885b-66f6-482f-b056-af4920da4d2a",
+      "asset_guid": "a664bc3a2aa17b24897f32d074a2e795",
+      "world": "space"
+    },
+    {
+      "guid": "37d0b8a2-38d7-4f74-9dc1-ebcf8b98f35a",
+      "asset_guid": "6c419b69ac457e94b9ad6115a070a4c1",
+      "world": "space"
+    },
+    {
+      "guid": "3df04531-bc8d-4eb2-8a91-5e219ffb1e87",
+      "asset_guid": "80d9810b8e83e494ebdbe80835dd18bc",
+      "world": "space"
+    },
+    {
+      "guid": "3f7dffdc-8954-4d2c-b47a-01f07cac805a",
+      "asset_guid": "dd6ff39f5d1b1d14f9823cb061efb4d9",
+      "world": "space"
+    },
+    {
+      "guid": "4412d5d1-e8a8-4a44-b87b-33c9f6891886",
+      "asset_guid": "bf145aa34464fe84998ce5578b0f16b2",
+      "world": "space"
+    },
+    {
+      "guid": "4a933455-8175-4ff5-9509-af013618f7d6",
+      "asset_guid": "c570f13fc477bea49b8b46dc7fea19b0",
+      "world": "space"
+    },
+    {
+      "guid": "4b605f90-f9b6-48ac-8f38-d219bcf378fb",
+      "asset_guid": "e5009d678feaa7b45acacdaa3e95ff1f",
+      "world": "space"
+    },
+    {
+      "guid": "5fb8c217-75bd-4787-8ffa-503b50600570",
+      "asset_guid": "98df04f60a785fe4c9bed88b80f1a803",
+      "world": "space"
+    },
+    {
+      "guid": "78f4c40d-9bbb-4c87-a9ba-de79aa6cb7fb",
+      "asset_guid": "2e32f7453f7835c4eae37ec35904615d",
+      "world": "space"
+    },
+    {
+      "guid": "8d261518-dcad-4f72-9203-16f88473f1ec",
+      "asset_guid": "babe5e1524907ba4a95b093ee4822194",
+      "world": "space"
+    },
+    {
+      "guid": "9d92e98c-9311-4dea-a9e9-8ef932f425bc",
+      "asset_guid": "1d63dc347c906cb4db005a0a8c05745a",
+      "world": "space"
+    },
+    {
+      "guid": "b023f950-ae35-4a30-9093-dfaa9fd6f59b",
+      "asset_guid": "6f2838da6448f154882d2e1bb640da18",
+      "world": "space"
+    },
+    {
+      "guid": "b3508461-1d1a-47c1-a7f3-e03c2b28aeb8",
+      "asset_guid": "15ab436b7ab20dc459a01bd6bee23f61",
+      "world": "space"
+    },
+    {
+      "guid": "bec6bc51-3b8c-4e84-9736-77a8435c3d80",
+      "asset_guid": "16cfe9f72716dac449754b7490c27a90",
+      "world": "space"
+    },
+    {
+      "guid": "de3d0f41-67df-4c11-a1a8-fe48e9d29fed",
+      "asset_guid": "2b467bd7874429848bdd1e5252df1257",
+      "world": "space"
+    },
+    {
+      "guid": "f75640ad-1b78-4ff4-8290-a45604218686",
+      "asset_guid": "1c3d0c696278d15418e1f0463ceaf87d",
+      "world": "space"
+    },
+    {
+      "guid": "f8a06400-f73a-4479-892f-ae767cb1eba9",
+      "asset_guid": "ca88ca9fbd1b7b84d9db04a4547dad5f",
+      "world": "space"
+    },
+    {
+      "guid": "023fb82b-650d-47b6-bfcf-79083aaecd15",
+      "asset_guid": "8b1589068157ac447bef5a0dd145aeff",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "037b1f7c-871e-4c44-8c0f-451bb24805ac",
+      "asset_guid": "814182ece1f384b4a9e035374805c0a8",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "0483779b-8547-4dea-8c58-642cd8074e3c",
+      "asset_guid": "d16406f938106ad43b5aec57e0ecd54a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "070240f1-c7dc-42de-a557-889082b37048",
+      "asset_guid": "5c31396d91474b943990ea4298192db5",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "0a152a85-fe60-41a4-a660-4d5a927172d1",
+      "asset_guid": "50d5c6293948c5340ba5c22d10a48824",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "0ca9b2c4-2b87-4a6e-bd5f-42f71169d438",
+      "asset_guid": "ac6bc635abd4d8840ba7f27a6b434964",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "0d6fbaa9-e5f8-4cd4-bcb9-20dc7ef5af47",
+      "asset_guid": "6c279e26c51c84843b0374b32454121e",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "0e5adf87-1ca6-4c9b-96e0-b029d5b2e273",
+      "asset_guid": "4f87b32d262ef9e428214f8a35c0def9",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "11102a69-84bb-4f93-8a59-7cbc734149df",
+      "asset_guid": "aa2ab64959fbfdf4d82beddd6cb13930",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "13a6c85b-45a6-4a9c-ace4-feb185bbef25",
+      "asset_guid": "f262555d44fb2ee418d3b4e1e2db7706",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "19bf8e6a-27f9-4db9-9706-1b603438d28d",
+      "asset_guid": "16db6530e11ccc746a6fa378814b9445",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "1a7260e0-92a7-4d49-a918-4c9d8d3a7254",
+      "asset_guid": "5a7dec94a78f39c43beb67b496ab27db",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "1a99de91-2598-4876-bb2a-a83ac62981f4",
+      "asset_guid": "097ace9d039072741b667583d49e4b8c",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "1c90c1a8-4f32-4dd8-8879-0daac203235c",
+      "asset_guid": "4837ac9ef1b5adc4ea4295a18d3328cd",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "1d9cbfe6-2818-495e-b766-eacd7c9fa55b",
+      "asset_guid": "26e171dc74b1c664f88e00cd82742f2a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "21894030-9076-4f1b-a972-1a48ee2b8981",
+      "asset_guid": "bc0d9f83fda514d4eab09363662514b7",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "22426eb6-98b2-4f85-8b81-cfc83c63353a",
+      "asset_guid": "557ca130638690b4695dda8ea770f199",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "2d939d02-e26b-49ea-8c77-cf53586b761c",
+      "asset_guid": "e17c936158f5534408f997dc480dc595",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "2f1c9ed6-c4e1-4c68-8b89-5b094795842c",
+      "asset_guid": "8915b31fbf1317741924c82e13e2a0a7",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "31837b64-867d-4f61-b6eb-0a55d591c38c",
+      "asset_guid": "5b207c266f587e947bd78d9adcb72a9c",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "32a1f631-255f-47b8-8d85-c87f66d62304",
+      "asset_guid": "3757dfa5f817b454bb901060eaa70c4a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "33925ed3-f213-4d67-9f8e-956f3d2654b4",
+      "asset_guid": "fc59ed63ae106044ea50e184628cde69",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "35465f74-03ae-4f7c-8ba9-6ef8ac80d887",
+      "asset_guid": "878e41754e976b848953448e1e067604",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "35a8d4fd-fd4f-4604-a8b5-1a32004778e4",
+      "asset_guid": "a5012231fba844f499001795e8c532ca",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "384634ce-ca97-493c-834e-b715b20bb063",
+      "asset_guid": "746f09d92686f5d4ba0cb5cf9a89588f",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "3cdb94f4-3103-4195-9371-515f8754ec72",
+      "asset_guid": "1a1103b468753534ca67f6899933f15d",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "40420712-c9e5-4c39-afc9-e894803f14d2",
+      "asset_guid": "c88b6fbb4fa297d4ea77e18f258d9c95",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "448db6f3-073e-43ee-83b1-741b506701bd",
+      "asset_guid": "9d3f45f1f8b9aec43a575d90f1eb7603",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "463f46d9-7967-482b-bb31-33db9aaf0bb1",
+      "asset_guid": "9092e80e2b44687468c21f951bf321cc",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "48dd32bc-ea82-4bca-8d00-bac72ec927fe",
+      "asset_guid": "d33ee9c774b8b1d4c888249cf19b2607",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "4afd1c8d-b72c-4e9f-bd2a-6490878a3135",
+      "asset_guid": "795057d1ec4794245bad8e7689a5be19",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "522911f7-18ab-40c2-a749-1332e9aa7b96",
+      "asset_guid": "3ef3daedcff43c748b94d21c1e000d94",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "5b92e936-8adf-44be-8c57-b0f586ce36e9",
+      "asset_guid": "b5fec07ab66bb1f4cbdc103443d32f4e",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "5c209bce-a4d4-41da-9d41-551ace98cda8",
+      "asset_guid": "ae8a7b6e72b63c748b8e68156665bfb8",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "5d66f558-25be-484d-b2fa-b5dc92f0d737",
+      "asset_guid": "82c617f00f0b1b24e9f79dfc960c1453",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "5ec76117-06a0-4f93-86d6-68360cb4a028",
+      "asset_guid": "c0a76b5efdc7d1d498170928accd5394",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "60d15c00-bc1a-44ca-8e22-cbbf25e07a86",
+      "asset_guid": "bc198c83894aae641944afcfa1591689",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "61a20424-f196-46e9-9627-e109bc1cc0db",
+      "asset_guid": "5377d26d8744207468fb0d6d31b82697",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "6234d9a9-21df-4529-856d-de6658b17a5e",
+      "asset_guid": "023af0f7775137c4eae6b06ffafe4c11",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "649b0f55-7e0d-4a84-88cc-c784173e550b",
+      "asset_guid": "8bb70fd70978a0c428d587a663edc0a5",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "6946f2c9-f3e6-469d-a816-2d2783c2d5d2",
+      "asset_guid": "4d7ec393f4f50364aa424536c758a8f9",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "727df864-b5c2-4c6c-acfb-9ad70d00bc9c",
+      "asset_guid": "f1286a6fa14e67242b3201cd4c7c80d1",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7661de7c-25a0-4a10-9b9c-74f1a1150a42",
+      "asset_guid": "6634b964e3194184f866e2263c8c3d10",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7975661d-5c18-4069-a096-19d94d63f146",
+      "asset_guid": "c77e1c4a35fc6bb4d8200d8157287f13",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7b5a2e37-13d7-4e65-9d03-6aa2cf70e5b7",
+      "asset_guid": "12312f0cfe9cdb5448cb73e7dfa3d38a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7be4362c-75be-4dea-a8e6-ea732c435ade",
+      "asset_guid": "72dfd91423fb6a649a97ebef218253c9",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7d74b421-2c98-4baa-9ad1-c58e1c06d8fe",
+      "asset_guid": "93a6343ca380f324ba25bdf35e863ebc",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7f6237d3-f9c0-4d46-93df-a7d9a0f71de6",
+      "asset_guid": "63924788145dd4640a4afdaf6197df56",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "8825c38a-848c-4773-81c6-ba9353b936e4",
+      "asset_guid": "0529d52d672f15041832f2953d2887ca",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "8bc7eda2-c985-4c98-8c5d-09c833146ea4",
+      "asset_guid": "5c249a081a2d1214bb397963825193ad",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "8da0599e-1e6f-4ce5-9ef3-7824bbb372dc",
+      "asset_guid": "cc786c5dc515a1a4e84722ab89573617",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "8f90482c-8f59-4131-a7c0-473e1e064dbf",
+      "asset_guid": "834823469e869184fb3cb408b6d30351",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "9145d412-689c-4b77-804c-730265809854",
+      "asset_guid": "850b0f9bab8e4284b8d868c4b8a70a74",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "93b32745-83d3-4286-955e-2f720330ac14",
+      "asset_guid": "e69b3299e81e4c942b5838f99bcffe71",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "94717923-61cd-411a-8118-7f9e3b661db6",
+      "asset_guid": "f74dc388a74792c438b9b71dcfe06d69",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "96aecda8-cc54-47cb-8ce6-4fe5d6997c66",
+      "asset_guid": "aeab9a6a82eec9244a1364a7c08d04eb",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "97c34958-9193-4f2f-940a-d7af26e172a3",
+      "asset_guid": "557ca0af793efae4ab0e0ccc569fe52d",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "987068bf-2fbf-4a7a-b956-f3906affa24b",
+      "asset_guid": "39723f60d621c3243931b63f8f5109b8",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "98956d56-c713-427f-af40-71a2d610c648",
+      "asset_guid": "e9d628db5edcb5e42b2807c58491a3d1",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "a5fe530c-6a86-41ef-bc38-0e72cb517922",
+      "asset_guid": "4f2e53d663a0bb14e86a0014fe35c15c",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "aa6f341c-8161-4231-8ae7-00bc0452a45d",
+      "asset_guid": "317cb4724d32f0640a0c95bbbaa759c3",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ab33c653-8d08-4312-a45a-8a22316662cf",
+      "asset_guid": "401b180b1fd5d2244816f8c7f9c14c78",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ab5d09b7-8248-4b83-bb40-f7e74e945f58",
+      "asset_guid": "9ba48143666672a4398fcdfbdffa5aa7",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ae02ccd8-397e-41cc-8f3f-6aa49ab44240",
+      "asset_guid": "1d9adae2d47ad15479f0020a9e13e7fc",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ae817284-a7c1-4bb2-a9c3-f11c06cfee7c",
+      "asset_guid": "5e01106df3769934ba715415e8810470",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "af0c1e4e-fb12-4f70-8fcc-3ce6a47675c5",
+      "asset_guid": "d5025416733eb7148944db2ab6f2370e",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "b005ae08-a9a1-441c-955d-183edba2e5f2",
+      "asset_guid": "9594dd40086e328428933f9433f4fd9a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "b34ad83a-d850-4e63-a1ad-cd98e4e3f710",
+      "asset_guid": "81fdb9d8b5bd96c42bf588d18824a1c4",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "b466edcc-6b1f-40e5-a12f-4ba74cdba3e4",
+      "asset_guid": "9e58522e087f6b74693412c99780bde5",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "b5a3d5e9-a896-4107-92b6-7fa6d2aefb57",
+      "asset_guid": "6c76fd7ca95577942b8fc2daa9c469b9",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "b8fd9c41-e921-45b1-9948-75c344f5c322",
+      "asset_guid": "7dc63b790d3b5af4eb67234f28cd77ed",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "bcf890ba-bf13-48ef-a338-a0bc41f5e876",
+      "asset_guid": "e77169113a117d14cb94ebf522c9e82b",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "c0ad660b-4ad6-4ddd-9ab2-dabad7b23622",
+      "asset_guid": "839ef1a56acd82e4f90dd744a484d5da",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "c2cbe48b-4012-4637-b5ce-ea9ea098ce44",
+      "asset_guid": "15832aaf2d2a25d48b3de825b5dc9fa2",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "c50add0e-061e-4792-a179-6a993706067c",
+      "asset_guid": "851983948f303334abbb2e15d3fd6673",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "c7b734de-3955-49c3-9654-0d3a74690f2f",
+      "asset_guid": "f18c13037ca8ab844a86d0fb5b82f6c2",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "c9bd0d5b-8d4b-42ef-af33-f28aba7bb84f",
+      "asset_guid": "c77b36fd23e7e104988feb04e048a0f4",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "cd61c242-3fa3-4084-b881-8968a0fe091e",
+      "asset_guid": "e30c59e99937f8443a2fecf01ce2a3b6",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ce1731e0-aca6-453b-a2a0-b8a9d296764a",
+      "asset_guid": "9907bf92dbe633646b72cacab79f0f97",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "cfdf88a7-08c9-4e54-9e4c-54e3a5d60060",
+      "asset_guid": "c5c0efc7cfbdb8445bec8e1c3195b4a7",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "d153ac96-3630-44c4-ab90-dc29206a31de",
+      "asset_guid": "8125f2f78e505b643a48acf95d7e1fef",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "d4c82c66-267d-4d0a-aba0-9d244d47b896",
+      "asset_guid": "648347b4dca7c234798140534a0d5e21",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "d82af611-8e72-4e0f-9fef-3ce664ddf342",
+      "asset_guid": "f240b65675e9dff4bb30e305c114ae07",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "d9b183f4-174b-4e78-a550-3b410981fe1f",
+      "asset_guid": "5626212383465a2499354ae142d24506",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "d9d76b99-3a19-47b1-b1a3-6c36be78edd4",
+      "asset_guid": "39108366795faf54dbd88f73d2025db6",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "df71dcbf-8de3-41c5-899e-1122831ae2bc",
+      "asset_guid": "bf4f7e95c26f4b44fb520cc93bdbe94a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "dfc4fe93-0182-4658-9611-a20bfca615e5",
+      "asset_guid": "820df4907b6fd2a418eaef9c495714ab",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "dfc882ff-731d-45e9-9095-bfcb8b343ea3",
+      "asset_guid": "058355013f92ab744a6a4f65afe4e10a",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "e97d717e-d562-448c-9d60-aae2f4616987",
+      "asset_guid": "e03bea6d1329605488336e856dd359d9",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "eb00c0e0-27d0-44e1-80d9-677f4a6bae12",
+      "asset_guid": "c6e1de8663691024eb15a23449d1a2fa",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ec5132d3-67d1-4082-8ca6-c4792c44fcc2",
+      "asset_guid": "c8f2414058264354f94ad5acacc1bdbb",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "eccad1f5-dcf1-445f-8432-2a177628e547",
+      "asset_guid": "79ae79f1a0f48db409d05d0eda854cf1",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "f0f17d03-ac72-47df-9b05-4cc5536d9438",
+      "asset_guid": "c2d3391a281439741815d01bfe9b30f3",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "f3361c68-c10f-4fd8-9658-21b9132966be",
+      "asset_guid": "9fb8a3a9c47c5814da25054f78b33fde",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "f53c0e80-39c7-4d14-ac63-8a42ce71d99d",
+      "asset_guid": "3176cf2bf045fa64d9c103f09291b064",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "f7ac7ea4-9fc2-49de-9aa5-f08490ef18ad",
+      "asset_guid": "6e6698f991345d9458e9dc07f935211f",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "fb10c613-84ef-4fad-8446-a019e56ff76a",
+      "asset_guid": "d0f3a95d7dfc7294cb3ccebd68e180dd",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "fdebe3ba-eebb-4177-a32c-91de370c458c",
+      "asset_guid": "a61243eb5bae55c4e8c0ae1fa1e60e1c",
+      "world": "wobbly_island"
+    }
+  ],
+  "clothing": [
+    {
+      "guid": "000f98c8-1caf-4f89-a886-d7130eae7ccd",
+      "asset_guid": "d2564c0553a3fe44f9e74e18b159f207",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "01943f00-e10f-4c1d-b874-53be97975169",
+      "asset_guid": "a4985d602a6fff341a1996d2e49599a4",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "01ae6b3f-e20a-46a5-8781-2e4d468d2df1",
+      "asset_guid": "b58ff793ad5e6ed4b917d59d48f7c088",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "023b4a9e-9245-4ba9-a4a8-9ef8b47aa8b8",
+      "asset_guid": "59be2db5ab7dcf945bf376995ed2f51e",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "0384bd1e-3c39-45ec-9a66-967ca4dcea0a",
+      "asset_guid": "969a9eca8acec4846a1af577a1686505",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "06755f11-ec15-4857-b5f4-8275ae16d8e3",
+      "asset_guid": "078de8a4fb6abfd4eaeb63b66eaecf2e",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "0abbf40b-a6c1-4419-92ce-e0c6c5f91690",
+      "asset_guid": "ce1c1b38c9f888b4c8c28a5e563e5b76",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "151f24a5-8af7-40fc-b147-894e3434c49e",
+      "asset_guid": "75da54e46d0ae0c43a10c7600aa6591f",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "17fcd90d-7a3f-4634-9cb6-00eb1b7f0f68",
+      "asset_guid": "43eadb4f0b445eb46afee43336025e26",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "17fd8078-ba5b-4cd8-8e70-4e95459d4e96",
+      "asset_guid": "415a74db69131e241b7dd1e21fa0003a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "18c7e251-ec4c-486f-bebd-8205b6e928ef",
+      "asset_guid": "6f1e6e339e5570a48a35304c89aab983",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "1a8b5f5d-4820-4d0c-9141-f3e361cbe4cb",
+      "asset_guid": "5c27bfe7bd0f0cf46ae9da517b0d66d7",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "1f66b602-4386-4ed4-8588-6e12a2bf4e7f",
+      "asset_guid": "883937af827ff2141a7f2605f15a7646",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "25ee0ff1-c754-4c59-8882-28704a92d3f6",
+      "asset_guid": "00bae0da4384d2e4c810e3e668a06f1d",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "2ddb0cdb-2314-49c1-b258-858f3dbb778b",
+      "asset_guid": "e9d9baa3c78cc984ab30de1b7b7236ff",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3229fd45-f362-4971-9bcf-c66156ea1f06",
+      "asset_guid": "c6bf3a159a7ece94591fa758869f50bd",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "363ef753-021b-4fef-aba1-192e5e311f78",
+      "asset_guid": "cfec9e8fe3947b7498753941b4159365",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3ab83682-2aa6-4a40-b5d1-d5e9af7453bc",
+      "asset_guid": "56c9590e5ceac834c8e2c670eaa3619a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3ae8447c-57a5-467a-98f9-72f39a4da23b",
+      "asset_guid": "99142d7cfa79361408ea263c21982525",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3be5a26d-4225-4972-a2c1-d3fa98c0ad0b",
+      "asset_guid": "58c2d9ff9e848384b8716a28b6b8a797",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3e8b47c1-1e7e-4e5a-92f6-804d4a3c9cd4",
+      "asset_guid": "1471b1c093674804391539ca94f8a26c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3ebaf5bc-a82f-419d-b204-754d210b86fe",
+      "asset_guid": "a9f7a34c26cb92f469db67cd2ee715bf",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "3f36962c-b1f5-4649-9ac2-86dfaf9c1344",
+      "asset_guid": "1a0eec92e88a95846b3f6a721e34bde9",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "402ec031-e948-42b5-bb8e-73f7fcee064a",
+      "asset_guid": "d018548961ee7b0489c6095565ea0d91",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "422c90fc-6bce-4328-b980-ba0930873295",
+      "asset_guid": "e9d8e657908a8884e95730901f1cddfc",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "446c87ab-d647-4ccd-a173-cbd70e90f35f",
+      "asset_guid": "5b92c7cc92d7b6b4d98f765f85563c37",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "448de505-807d-426a-b20d-3fca9e81dfd8",
+      "asset_guid": "e9723a8c745e5f047b83e18b84380e51",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "468f33ef-ace1-4fdf-9ef3-fb16dae9c78e",
+      "asset_guid": "a3504b6e526d8ef4ea2488050c571213",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "473f4a59-e7ca-4a12-9088-1e6024bc5fb7",
+      "asset_guid": "86dfc94e31fef4f4daca9089913cd613",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "475b65af-831c-4041-821d-bc344d06ac00",
+      "asset_guid": "37e1326142779314d9e5fa533f3a9401",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "486dfa84-bbc8-4dbc-962f-c17949f8b72b",
+      "asset_guid": "80a3d68cc976c944cbc2ecd43adec6dd",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "4a2da75c-c025-43d8-8bf1-e8abce277273",
+      "asset_guid": "dd39a3dea88da084ab44e0bbac8503bd",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "4acc63c3-c0d0-4186-816d-55adef9da026",
+      "asset_guid": "72b5e35da4a352540b788d35308b917e",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "4b630443-1207-447c-b54d-d883c6112ee5",
+      "asset_guid": "6b4058c8074c1a7478a171af7fbe5fe1",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "4c1f00f9-2311-4de7-9cb0-f42ebaf6aabc",
+      "asset_guid": "a85eb56d8ca3eea41bbb1307ddfb50c4",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "503979ae-0b49-4bbc-8638-7fc754c5520a",
+      "asset_guid": "fec09c40c2c4c434185604d24013bf41",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "56e77fce-c83f-4d9d-abbf-518630a640b3",
+      "asset_guid": "b39de79caccf8d64d8a0403efd44e9a1",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "58ecbc25-eaf3-41a1-86e2-a5820a4d5315",
+      "asset_guid": "1ad7f7ce62c6261409d74997a76391aa",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "5b0b19b1-daa0-4724-a232-6dca671b95a3",
+      "asset_guid": "06005201690f56d4cbda098276535232",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "5bc1a033-b26e-40b2-b9f3-92a65f94e232",
+      "asset_guid": "35a3b3e844b2f18478fc980d9c108870",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "5c8c1f90-0a03-49bb-9348-71c622182967",
+      "asset_guid": "be34258b039e2e041ae300e52d8f8f49",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "5cd38c29-f9f7-4485-9c1f-f1d130f1ece7",
+      "asset_guid": "ece9f0f76f3385f40acda68e917b469d",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "5ed4adc4-20d1-4f58-b6ed-1aa383c3ec55",
+      "asset_guid": "597db452b9fb74845b14ad0e198fec54",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "5ef38709-521d-4e97-9a8f-4ab5921bebb9",
+      "asset_guid": "06792d5b7816bf6478bea18d6aef1aca",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "61c4c066-1b5c-4977-97df-5b2a96929dc5",
+      "asset_guid": "5b6c671b9746a6f429e9f6238844d804",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "620e6df9-1739-42f9-9b67-40e4767bfdd1",
+      "asset_guid": "c35479c901f593e4a9c781cd6eb34b15",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "624874ac-130b-4a68-8215-02e64c448e14",
+      "asset_guid": "2b80db0c4468e51429c4e9027c5e0620",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "629bdac2-0c86-49e7-80c7-f301d7e71f95",
+      "asset_guid": "fa058d509bb397b459e6eb83a36c3987",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "630cd7c4-c780-4ebc-ae65-b2ffe074a34e",
+      "asset_guid": "f84320e3350e9c243bd929cf6d93bf76",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "6356ab03-8d88-4c83-8855-9854f3ea15fd",
+      "asset_guid": "ccaf1c65a90cefa46949edf708bff402",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "64f07939-e6ee-4819-9254-7a81fd3c90a9",
+      "asset_guid": "33bb5debe37f1b340ae39eeaa7c17a18",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "667f2995-f90f-4713-9e62-08c193431910",
+      "asset_guid": "bc5b63111763faf409b0780e3ab690f7",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "668cd909-d04a-4f3b-a89f-546d2f8bc7b3",
+      "asset_guid": "ec92dae8920fe8741b63c87a38a9a096",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "6b4e5cab-3556-44fa-bae2-3af9d967501c",
+      "asset_guid": "798be8dc9942a9043af647cee3c3902c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "6dd84675-cd0b-4261-b6d1-c5085c719c71",
+      "asset_guid": "a24132ecfb7db9643a943fd13c3b864d",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "6e41b19d-1744-4010-b937-035d10bfa807",
+      "asset_guid": "a9b267934cab1b74f8c8d990abfa546e",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "740089ef-3e3d-42a3-ae33-b9090937b2e6",
+      "asset_guid": "8203fa925ff573648911aa7e1412a88b",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "75ed6f21-37b5-4928-88eb-cdce6004b0bb",
+      "asset_guid": "e896958ce6f83f7408bf6e4ce6fe37b2",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "77fab364-d019-47f7-8f09-fd035bc4b979",
+      "asset_guid": "3e8c49e43070d7d4c856bc4204ab2d7a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "78977e58-d518-4e3f-94c1-ee4532cbd237",
+      "asset_guid": "95e1d2e84867c774c9d7af7247e6c7a0",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "79878bb0-761e-4861-b73e-747596918a03",
+      "asset_guid": "b362e628daadc0a498859f3b0f25c441",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "7a6c3043-df14-48de-ac52-4038c233649c",
+      "asset_guid": "03d9dac786714df409bbeb366c9ac7a9",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "7a7818ef-c04a-4064-8c36-ce49b7f7490a",
+      "asset_guid": "b1025742daf5a774eac30f1ecadc1eb0",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "7c8bcc3f-106c-4ad8-9615-354188b89ecf",
+      "asset_guid": "5f05153116542b5439d6a680d2595795",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "7d0ef918-e913-4c44-b052-7a9d0040cb6c",
+      "asset_guid": "5567cbdb2ca36024693398a3bb55a0c8",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "7da43197-bb5c-4bf0-a5f9-5fd399f8adfd",
+      "asset_guid": "2353afc3ef98ff74697b7463a5030e82",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "81da4fef-986d-408f-a78c-54ab10795270",
+      "asset_guid": "4dab452d89c0f7d4dbfe38eebe006532",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "8739b6b4-c069-48f9-887a-b51451424e35",
+      "asset_guid": "42b25d8bf71363040b8d126c1644880c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "8a2ef6c0-bdad-46d7-82ab-46fc6a8e5f9b",
+      "asset_guid": "bd4183998bd2dce418c49d6026bfe817",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "8e0d2664-e4ed-43d0-8cf6-580de8098cc0",
+      "asset_guid": "1e4e19eca207a8547bc82bb956a17339",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "8f2402be-5b3d-48a8-ad96-55b5731e02b0",
+      "asset_guid": "2e7272dbe4cbbfb459655bc26f740d26",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "90136a99-35bd-4c99-a22b-d470be1a8e0c",
+      "asset_guid": "cb210478b30b85640b4e7fef0e225eef",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "9345fdae-a22d-4358-b36b-3e42f0cf43f4",
+      "asset_guid": "471b19b886eab514e938cda2afbf595b",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "93fabdff-1e7b-440a-b05d-db5c09a1811e",
+      "asset_guid": "1ff920601630e1e42b611e4523e77c3e",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "94146b30-3044-4c30-81ad-c285a8c0b9bf",
+      "asset_guid": "6cf58d5604c1ac54ca592ad5339ce8c4",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "951d42e5-8558-44b8-8892-1d37c3c4ba36",
+      "asset_guid": "3f30330f92564054f8c19f737139b40a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "97361725-3353-4c95-876c-fdee85624a21",
+      "asset_guid": "d7659bc8d56f8c24ba5561b5141a6c76",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "98f6125e-e614-46eb-9dfb-b6026d45694b",
+      "asset_guid": "a944cd713c9892c4f9e39eac63ee7d6a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "9ba443c7-5893-492f-9520-a862badd50fc",
+      "asset_guid": "51ac9b360824c794a88ef29c3d18660f",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "9c0c00c7-fdc3-44dd-9228-c144f4a36660",
+      "asset_guid": "ca63f5eff8094944b920ff53fecd2d57",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "9d7b9659-fb33-4527-ab11-42ea0ad03a37",
+      "asset_guid": "4ea777ac31c86184dbd372df8d6f379f",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "9f9852b2-94be-4f12-9473-ac306a427991",
+      "asset_guid": "5faef1dcb743f23488de728c2bf19df5",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "9fe8ba47-16a6-444a-8d3a-54c8d45644bb",
+      "asset_guid": "13d17b06a7628874b93c0224ed5ebc9f",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a21ce7a3-d412-4033-be7c-66e6ca7ed202",
+      "asset_guid": "c2d0aec4f4474064db2aa2af4108a461",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a3f30236-7cd1-41a4-aea7-b4f25518f67e",
+      "asset_guid": "d851f428b3cd8b140b44ecf6df2c64f2",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a4e88309-c576-4687-9d93-564ddb4ff6f5",
+      "asset_guid": "0d96f6586837a0543b28802af1b64c42",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a53e56bc-388d-4fce-9489-2e7e150a3e5e",
+      "asset_guid": "4767d75a4fbce5e41aba7c6a1887c38c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a5606886-2ee8-4bb1-9158-aa29537866ee",
+      "asset_guid": "f016e2379d32702418704b03b8a9e247",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a706532d-f0dc-4ea1-afb5-78ccb33984e2",
+      "asset_guid": "923778da7b066a445949e5b1534ce515",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a8d67e2a-a7cc-498b-9c50-01dc8fdab4b8",
+      "asset_guid": "f515147256aaae34591b2013fd40d97a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a96ba2e6-8480-4fa7-a439-68dee7adb5e5",
+      "asset_guid": "d55ecd3ac6de62d4dbf9b6fc20c0a49a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "a9d0f287-767f-43be-b681-2640eb89af44",
+      "asset_guid": "9c2b966225897454fa42cb740a46c09a",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "aac3902b-c33f-461a-907f-4ab05b6d5dcd",
+      "asset_guid": "aa673c86f1678d64bb191c54836b75f5",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "aff74358-5f28-4227-a16c-f1638a55830b",
+      "asset_guid": "413684ab67079cb4db6518f99bfefce5",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "affd5357-1153-49a0-acad-1b69200a7bef",
+      "asset_guid": "2f797e5f967d9b34cb602858ad96748e",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "b2446536-bfdc-4fb5-ae56-942a99b0d81e",
+      "asset_guid": "fcf248aff02a45c46a3ed1c64039bbd8",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "b47df7b3-52fe-4d52-ada6-960bb1c4015f",
+      "asset_guid": "95c723012d0e9b64eaa37e43519451f9",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "b5f98f80-604e-4694-bcfb-25eb11aeabda",
+      "asset_guid": "09f7fcfcfd42f1c4e91489b103b12fd5",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "b80ea818-9f9a-4133-88d3-50736012d3e0",
+      "asset_guid": "9dfc1e0b720db5b41b47bfba68680479",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "b8230f53-5bba-40e4-b629-3edc1aaa456e",
+      "asset_guid": "e8997150256071c4db48a0c60e0dc901",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "bb81e78b-5a96-4633-8b95-4d8c59922a86",
+      "asset_guid": "515c71eae82467447869fa5bfb9767da",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "bceebbe0-43e9-4379-976b-394ea6b52a51",
+      "asset_guid": "5596660ce972bc045bbe59396b4d9d5c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "be916995-f6d7-4868-85b4-0b52218c9c3e",
+      "asset_guid": "c4953464fb8aaff44afa73869b2ef7b2",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "bef0f859-10a0-4a40-80e7-90709a2532a9",
+      "asset_guid": "5a8aeaceaf7c16d42bfbeae9ad6e5334",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "c0adb6c6-94b9-4d66-a732-b16249f8253e",
+      "asset_guid": "29440a299316b8343b55c810fadcf58c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "c121d2b6-b5ef-4388-9397-57072fc4b2ae",
+      "asset_guid": "6c1771edafb440d46b713a1e7dee252b",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "c1643ec0-81ec-4934-a964-73a459095827",
+      "asset_guid": "f458213bdbe90fd49a1a5fe0e390ecdd",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "c3d1d6fd-15af-4b5d-8a67-80773b96c91b",
+      "asset_guid": "17f94e81c0fc59f44ae18f8fe0e60136",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "c74366b0-dad6-46a7-8bb9-3c15ece7a0d6",
+      "asset_guid": "c856317d11fe04a44a5ad69b84b6f956",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "c9c8bce2-64aa-49a9-92a6-b773544fc02c",
+      "asset_guid": "0c0c501a9abe3754abd09d090d26e327",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "ccd3e41f-8f90-48ac-acb9-f0f1c831b208",
+      "asset_guid": "2019699ec89537f41a2715dcc90c4cb6",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "d1f330fa-8c96-47e5-9070-58c22bff41d6",
+      "asset_guid": "452d9f4f3970b6447a516023758820c8",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "d29f5f80-e30e-4703-84e8-985e85ff7f3b",
+      "asset_guid": "462811490624b864798aad417adcace3",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "d2a03f25-3ea8-42ee-8830-40dbe8624a32",
+      "asset_guid": "e9f9ec962a5c6b74f96bc2092958dcd7",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "d35c5d5b-7f08-43f2-9688-c74c8c39a6c6",
+      "asset_guid": "768b1b3578fb41140a54d0860b19b0e5",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "d52a4849-630a-4442-9a29-8b5d7ea59ef4",
+      "asset_guid": "b64d6a994ede2fc48a624452764a91b1",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "d6cefc28-6651-4d6f-af31-d338942993db",
+      "asset_guid": "0ae9f41972c4f504f9ad8259c76e1da9",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "da705c9e-4263-4ccc-a215-4b8bb8979412",
+      "asset_guid": "11b98c35f46d8ef4bbf19b975414e7e6",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "dc74e06c-bddb-4d5a-888a-759755cb61c9",
+      "asset_guid": "04b5aa8e22aade34a84f3f926c94ca61",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "e0691e2f-4ee1-4033-86bd-0762610748fd",
+      "asset_guid": "6a3451086df3a2b4884a4f00b72b00d3",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "e1ea2c5d-1740-4cd8-b9af-c7b3149dedaa",
+      "asset_guid": "7c2658c40fc30e644b94c5c21eb3c253",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "e247d1cb-f745-4d96-9013-d2f3307007cc",
+      "asset_guid": "1439ed04ffd2d8e4790846ad269c9a89",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "e89fef1c-cf3e-4b73-aa40-dc5dc1aaa0d5",
+      "asset_guid": "bac7b5af0f4b03844b027ce3981b43d8",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "ea218c3d-ad76-4d0f-9645-034de05a3bd3",
+      "asset_guid": "53014e1247f688b40b0566c345b46978",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "eed5ce1e-6c22-4b13-83c3-e7c903f244e4",
+      "asset_guid": "853f15dcf25f5274d998f1183c25dee2",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f0e5fa4c-f7f5-4f83-a4f6-8033bd685098",
+      "asset_guid": "887d043f79a895641ad193b32953d88f",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f1edf669-3518-4ab9-836c-273f914ec6e3",
+      "asset_guid": "9cbb8a5103f9d0a41864664c8b7b8678",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f3befac3-5e4f-49e8-bce4-a559ff5d1326",
+      "asset_guid": "982dbb41abbfa64458f0ba2d5c7ae9de",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f3cbe50a-0a30-4abc-9c73-0bbb1ec27973",
+      "asset_guid": "4e078e2f11d2fb24fa056b0814970180",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f6f3be71-17ec-4f71-892b-1f8a3b6fda44",
+      "asset_guid": "d14176f8dad207441b5a13930444215f",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f7e5e4b6-bc8b-4c00-8511-6a1c0bc3693f",
+      "asset_guid": "14084c3884ccecc40a2ad2ce98256061",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "f8d159a9-783f-4fb4-b8d9-22fdd49fe4bc",
+      "asset_guid": "281e1165f0d0b8444abdeb177cbccc2c",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "fa21f663-94e4-44ba-9dd0-46187af29e3f",
+      "asset_guid": "f5f52ab9efc8c844185c67f0128ee79d",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "fb0892c7-b4c8-4303-aac8-ed4ac5afd97d",
+      "asset_guid": "df1846309926ad047af57960ff80fb50",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "fde0f34c-640e-4c79-b777-8a4c5459d667",
+      "asset_guid": "0e424927db286cc4cbb8da4d2e189299",
+      "selection_type": "Bottom"
+    },
+    {
+      "guid": "00ab63d5-5ddd-451f-8f88-0a90cbefa195",
+      "asset_guid": "0453080be802afc40b968f197049a579",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0101c053-4891-46dd-a729-6f5ef8da48ea",
+      "asset_guid": "77dc8ca89dee337408199d0503c08cc8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "01057ef7-c5b9-450d-9175-0946fbed9e86",
+      "asset_guid": "1ef927a155b4b4c408e1b9dc09170e76",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "017eb3f7-c2d2-4a5c-b794-c8816ca1b462",
+      "asset_guid": "1c25fe165d5f1214ca75f89739005fd5",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "01d0cfd4-2376-465f-bf05-a56077e474a5",
+      "asset_guid": "7dec3558c3ed4aa4992689f39074c354",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "01d74ef1-7970-4e21-b82a-397b2637b4ab",
+      "asset_guid": "c69489def4af57e4dacd975bcc5c2aa3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0332cef2-5ad5-42ee-ac5f-6c2932d703e6",
+      "asset_guid": "1a588d84616f9bb4cac6c8aaf052579f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "033ea7de-cc31-4adc-906d-518d06cdb7e0",
+      "asset_guid": "8d4a44d0545484c448aa9035305d897d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "035a4bed-e71b-43d5-aeee-e57380981759",
+      "asset_guid": "ce752d806be089442a88ed0ee1cd1598",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "035b2357-5a44-48ad-a585-9cdf1afd1222",
+      "asset_guid": "f860ae4be67681f4c8ef46fd4363d78c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0502a96a-7778-43ac-bb1e-1b12e6783e16",
+      "asset_guid": "e2b66266e36f6604f8fedd0c36dfa187",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0538bb06-8a7d-403e-9125-3c02cc0eb4bc",
+      "asset_guid": "ca897d2764ac06a4dbae6dd360889127",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "05f0d69a-f0f9-4ad9-998d-2b7cbb18322b",
+      "asset_guid": "4cebf987b6130b643ba9825824a4089e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "06e8cfd3-e289-443f-bb7c-ccfde4cd142a",
+      "asset_guid": "b036668f0662b75448686d120031148c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "070e547d-cd58-4009-889c-38ea21a04647",
+      "asset_guid": "8849fe96c9c719b44af3a115f30408e4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "07254857-799d-44bf-9cf8-a29f7cf0dce9",
+      "asset_guid": "d91e95605584c1b479592aaef21ed2c6",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "077e19dc-316e-4443-8689-b3833e71703a",
+      "asset_guid": "1ffa2aa4892c9cf44b714bb24fa5da5a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "07f2fc87-e800-4b76-83fa-89b0453f32d6",
+      "asset_guid": "98e31ad5fdcc79b469be847f214f3d18",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "080b8fac-b692-473c-bc5d-1a401988a417",
+      "asset_guid": "4e280a3f98d1db94e88769f317b39fcd",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0817ae3e-a84c-4739-8145-a726e0a9b3eb",
+      "asset_guid": "54e6fb389d795a443af976119056a1bc",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0819f96b-cd57-4e50-a094-3d9173f634fa",
+      "asset_guid": "c8150436a4f512c49a86eaeca2becc0b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "08f8f8a1-deda-4d2f-a67b-0f8604fada9a",
+      "asset_guid": "20ae11ab6a8ac934b8323e757f303ff2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0c3da42c-b3c4-4cf1-8c0d-7df802bf823b",
+      "asset_guid": "5ff6dd87208bd3e48ad80a2244587ce0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0cb63135-4072-4650-9936-f9486056fca9",
+      "asset_guid": "844ca89db3856ba498e9a3ca5c8da496",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0d33a81e-ab4b-4d22-9656-4290a2b5923f",
+      "asset_guid": "af25c959ba8c26d42b422e8caeb1f048",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0d914329-599e-4ccb-ab28-c061e521d091",
+      "asset_guid": "85464465c61a76042bc35c1e7c4f9174",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0dc0a686-2496-443c-badd-855c99f76989",
+      "asset_guid": "f0d7dfb8e19a8284f9a0625bce8b7672",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0f2bfaae-262f-44d9-9fa4-ab6ce5dea230",
+      "asset_guid": "cf204e6056760f947b70315a4eabb1b9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "0f3caa4e-ac80-4ff7-b2a7-2e96bad1a20e",
+      "asset_guid": "f835b18a3bfa57b4999bc8fb88a29797",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "12226ca7-cd14-4948-bb70-8af356b81623",
+      "asset_guid": "f37e07d32bfd9ab45b205117cb40962e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "128e4fe1-1ce5-4b33-992c-caab18e82724",
+      "asset_guid": "c8e32abb394e87346aa32cdb84e72a1b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "12fe72bd-ec69-46eb-b70e-27fad7a8c32b",
+      "asset_guid": "ced0c5795a0df9f4698c3a3addc1d951",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "131ba43a-0597-4a35-809b-9b1e1682c511",
+      "asset_guid": "82e81126c050c2c43be4c9f414c2e5d8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "15207060-acad-4940-b214-992e3ef6cdd6",
+      "asset_guid": "6f14f69b99a48bf41b681a264455eec4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "15e52248-6bb6-4de4-8e8d-3a8c73b7f9ab",
+      "asset_guid": "be03da55809ad6547ac0a8de7ae9d9f4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1862afd4-a461-4fe7-b2e4-60f7933c4ed2",
+      "asset_guid": "f6e7f3a435efb834ab82da46463e115d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1867c11a-880c-4953-a5e0-176c28a52264",
+      "asset_guid": "e4c6e614d02673a49afed8a2a78c1510",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "18d61501-f666-4b39-8e52-c6d91be23804",
+      "asset_guid": "b73f556f7ae854f45918ec570b474d07",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "18f644cf-c27f-4fd2-a77a-b60ec0361504",
+      "asset_guid": "b7edb1e4c2b771e48bf0bb81cdba9f6a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "19a1f1cd-ea39-402c-871a-dabf0771c04f",
+      "asset_guid": "9edce1652b78a014da69e2465df3ed27",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1a5f63ab-7a11-469d-adb4-4c0afb9b4635",
+      "asset_guid": "749f0df0264dbb94c83ec416283ec88a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1b3f6102-13fa-479f-ab82-073352c704b9",
+      "asset_guid": "dda3ca26549408641a5c78ce419fe284",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1d1a5f8b-ba70-4761-9204-ed1113f55dbe",
+      "asset_guid": "c9083c35470acfd4abe0065e06895498",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1d8441a9-a8f9-4f82-8eac-cac8186a393a",
+      "asset_guid": "706bf8e4fef96e4409ff5a232f9dd0a5",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1e587651-37ac-46c5-b8b1-1cfb29c648a8",
+      "asset_guid": "694dd3520f71b7642b44e23b1bb6060c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1eaba964-b3e3-40fd-9862-18d4094ed7e6",
+      "asset_guid": "1ee99af57b6771848a817ab3b1a676ee",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1eb06b25-6bff-4f86-8348-6b270135024c",
+      "asset_guid": "39d69f5fc6db09e4fbd9963f0c433123",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "1ed884f5-28d6-4c87-a725-3fdbbf58dc01",
+      "asset_guid": "dd4b458fddb487b4980a205dc0f44674",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2013b1e9-efef-4ea8-89d8-3bf23aa161c5",
+      "asset_guid": "bcd36314c6fea3b4fa3da825d9b62b7b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "20468709-48c2-4f95-8dce-b95201921b3e",
+      "asset_guid": "14a46ea5b21982840a5e3ef4e4a315ff",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "21b9dd7b-4f47-4d8f-9a10-155a6722738c",
+      "asset_guid": "f4fc9cabaf5867443b2622fbb7e7cf47",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "22c98377-6ff0-48ba-ab65-efde27f517ae",
+      "asset_guid": "79b3248f7b2862d4c9760b7ec3aba414",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "22da8d04-47d1-4b24-95b9-e4d9d459a2b9",
+      "asset_guid": "2f6805804a5d27747a6a39f26d143c60",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "230fc924-70e2-497e-b7cf-f694ae3aee26",
+      "asset_guid": "92a28751bfc10674b866d12022acde13",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "23cdb342-ce31-4b55-b51c-24de91e0c5b8",
+      "asset_guid": "53cb92e6d50e61b46af3b3a5f6c28c07",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "249bbe42-0a5c-49fe-81b0-12203c2e95ec",
+      "asset_guid": "fb3840d63b43d444f9c348294ca73b3b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "24f890c9-fd46-4994-b4f9-a7ab54fe4b0e",
+      "asset_guid": "4b8db1187f923444ca04a51a4bad1097",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "250c3b72-c46b-49cb-8452-482888844b67",
+      "asset_guid": "ddde0dfc0607bd74b85d1c1d833fd3ad",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2538bc06-8733-4409-904b-cf791dbf721a",
+      "asset_guid": "4561fc2f1b2bc5b4393e661a1fc81621",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "261c6070-b1cd-432e-af5b-a8947519c198",
+      "asset_guid": "cca61a00728604d4689687f0e0654b60",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2882167e-f133-4e31-a3af-3cf852404fdc",
+      "asset_guid": "559a2232227b6d74ab75e508baa13768",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2890f86b-8d55-4ad0-a401-86bedd3d46af",
+      "asset_guid": "4901e852283602a4d8da1ff972069263",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "28d2133e-0378-4887-8f28-aed60ddaab7c",
+      "asset_guid": "722a30abf78af464593d1bc418e8d26a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "29cc0236-9e36-4d3d-89d0-9cdb50397509",
+      "asset_guid": "9f2f6a03cd8ec6a469a44c3573873696",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2b8399c2-6dc7-4d8b-b69e-44ce5f8bcce8",
+      "asset_guid": "48419d9eaea8f2f4f9a593a6296f33ee",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2cf0f5f8-21ba-4e5c-8de7-c30306e32b72",
+      "asset_guid": "db4f94297218be9418f7b2ca2b5dcd3b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2cffd308-6fd5-4a82-827f-41461cb222e0",
+      "asset_guid": "1a3a11eed9e364247bc45333ec8c2d80",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2d728fb6-4b78-4b51-9bd2-6bd5f9ff216c",
+      "asset_guid": "711a5cf817de35a46af3a1b831d3c616",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2e8f102a-6f7c-467d-9626-23e51783d226",
+      "asset_guid": "d7eea928adb92fd4694534f5bcaf3d89",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2e94c667-0b02-43f9-bb50-369c518b7b0c",
+      "asset_guid": "51b77ae7af916b94089ddda5c57f914a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2ef4e2c2-cf71-4175-92ee-7bf8e5f133f5",
+      "asset_guid": "c1364858c5f1b8d42a6330516e17f642",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2f1ca160-95f5-4da6-9e02-53acba56380f",
+      "asset_guid": "fa7a5d1c7031d3647a88b771d3e6a3c9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2fa3022e-179f-46b9-8069-1f9e7f467194",
+      "asset_guid": "32d73ba356b54f242a5d35edf597d64c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "2fd71162-96fa-4e0c-adcc-af0b3690c354",
+      "asset_guid": "a4b517d1a66820b43afd9b58bf6661b5",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "32398f2e-0869-43ce-8da8-a2082dec6516",
+      "asset_guid": "f552105ac3b19b1458de7f575a50a4a4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "32599795-3eb3-4540-bf45-864c677cf972",
+      "asset_guid": "61ab16f4bffb68042936166ee2b03012",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "32b9b37d-b152-4b3a-8d6d-d8838d49520c",
+      "asset_guid": "6c57fab14680d7a4587be5e02fa333a9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3314e92b-e7a1-400a-b981-d25532f35795",
+      "asset_guid": "ff3c95c8c7730b145938511785cc2af5",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "33cbfe0f-cc5f-4710-959b-14dda848f746",
+      "asset_guid": "51038dcf872b9d44f81aa430251e8761",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "34287524-85f4-4b93-89a4-20f9c93a0f48",
+      "asset_guid": "6742c72d4de3c144e873937af32d1cd7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "344aa94e-e30a-4eff-b3ca-a553d732e0d8",
+      "asset_guid": "432600b71dc36ac42b5cfa7473780acb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "358ed767-b26c-4650-9b40-96f238b280f8",
+      "asset_guid": "f85fa4cc0c2a96248a9c4cc47d618935",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "37a81a17-550a-4969-bda8-1161cb179fac",
+      "asset_guid": "8c50244411dc3474485b02fd4f9b12fc",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3812dbc9-519b-4d31-ba3e-f295a0e5ac52",
+      "asset_guid": "af9d5777300544a4fa3a1a78b72b0853",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "383594e6-bf6e-40da-9087-92536841d3f6",
+      "asset_guid": "9ac34121ea456c147b8ce732241da260",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "393606a1-986d-45cc-9dd0-8c49a4f0d714",
+      "asset_guid": "061d73d9c99a48e4189ce36ee266ad38",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "39a7a25f-faf6-4883-b0c1-80798515418f",
+      "asset_guid": "c3315dd281350de46867ad7e5fa2fc1c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3a2250cd-c245-48a0-87e2-9313c1b4069c",
+      "asset_guid": "c834558a17867ad41bbd12f31e4502ec",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3a935291-60ed-45a1-8cb8-24641f445894",
+      "asset_guid": "d1096d5dad3090146b5930fdab54d71c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3b880d0d-7dde-4b6e-9c43-f717d4a31ca8",
+      "asset_guid": "6abd55b0b4c8edb43937f60a012b14ad",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3b94ecbe-f6c4-43bb-91d1-1948b7d991fe",
+      "asset_guid": "b0d1649416cbc134c9fe1b9e8d4dab1f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3baddd7e-7d39-4df1-b71d-3a14d8a4b685",
+      "asset_guid": "81ea15ab5529c2046a096c45384cca0a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3bcfa619-5039-46f2-ad07-430cf92a71d3",
+      "asset_guid": "a0a003269d0401e449eb91ffdebb657c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3bd818b2-c29d-48e4-97cf-35ea8d0abf1d",
+      "asset_guid": "33822fd9526402242b93a711144155b3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3c13e639-8e61-4847-8f82-2f24bc476d30",
+      "asset_guid": "9ae37aaab11cc384ab1af83097c0b561",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "3dbda22c-eb23-4c51-bf9c-2b522b498d23",
+      "asset_guid": "fd3c1516d9f9f1142a5c063c4d6ff83f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "406f02ca-584b-4098-afa3-a7899a41524e",
+      "asset_guid": "f965da21d443efa4294fe718d1138d3c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "40b6f463-6ea2-4431-ac52-9b0a9e6f7f1f",
+      "asset_guid": "b833fdf7a990c59419522690a040d3a9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "41148daf-961a-4c76-91eb-0a61d9298bbd",
+      "asset_guid": "911b0e88545492d4f9658fc7a6fa0c08",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "431ac7c5-a617-467b-ad8d-a9f6adcb6c9a",
+      "asset_guid": "7955c30cc29ccaf4c8b52e1729c1b905",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4398a417-171c-46a9-a3d2-2c2a2fa81224",
+      "asset_guid": "a3f1b7c8a589cac4baf92c743e87cd3b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4443b03e-f62a-477d-af87-f1160287d120",
+      "asset_guid": "fcb28dbead4ddff47a42875f5231c4b0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "44b5d42f-f032-4bf7-942d-ead530c53929",
+      "asset_guid": "b9b2ba1bf7425574f8b4a06bea1ad449",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4624b1ca-45ed-484f-a839-5d109506378a",
+      "asset_guid": "45e3ffdb9c42f354097d3be661df1246",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "46bbfa9f-3fc1-4530-9e0d-6c718b59ddc0",
+      "asset_guid": "fb136cf018bcd184aa6e4e8adb63db79",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "47507746-821d-4223-82e8-555a0ff69fec",
+      "asset_guid": "cb3df394995e46140b885e2c7c47ffff",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4b73e6b6-f6ec-471a-93b7-02e035904bc7",
+      "asset_guid": "9245d2488a5f73d4aaebfe75aeed55ab",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4c3096d9-90e0-4c73-9f2c-4c69281d248f",
+      "asset_guid": "455cdced29ef20646a5248dfcfed5bac",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4db18de0-dc21-44f1-9b3f-5f13387157a9",
+      "asset_guid": "871456b05dcc1e642a91c9ce3cfd546a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4f5c3e30-bb0c-471d-b9e3-719e8f581349",
+      "asset_guid": "54eb523e8ec775448893bf52d4fe0c2d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4f675aff-fe53-41f8-a11f-316b231bf337",
+      "asset_guid": "b8964197ab2c8004495826c0e2f539a7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "4f7bb2de-042c-4713-a8cf-0696136151a6",
+      "asset_guid": "6474f6ba7c1b5044692d97a054e47af7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "50891587-1481-4570-8ff8-a9ff33ca3854",
+      "asset_guid": "1e5aa3289cd95784cadea39a7f1dbd35",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5170849f-89d2-449b-9a9b-6921fa0d40a5",
+      "asset_guid": "73d7aa0ad99956540acc689716b20d2c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "52fefaf5-c37d-45f4-9ea9-c6e23edc2aa2",
+      "asset_guid": "a4280fc2ff358de4aa7ae268e2f457c6",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "53aec026-6538-4b93-bc51-ab8bd571b2c8",
+      "asset_guid": "787bf8864a298d4419ede7b433921606",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5405b825-a02f-493d-85d3-d62412301ad7",
+      "asset_guid": "76302143f1a044141a6ddf18966e98e9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "54d8f8a6-ff13-4fe3-bb89-3927f3659baf",
+      "asset_guid": "4a131af1724cadd46bf62866bf518811",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "55bd2e02-a069-4ec4-935d-41eab61cc070",
+      "asset_guid": "3917232a02b19fc4ca29ea57d8b337c3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "57edcc6f-2438-4330-8d23-9bb2a46bac07",
+      "asset_guid": "425a00bcc640a994b922c051ff904710",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "58992b70-7b26-43fa-a386-7f9fab119ff3",
+      "asset_guid": "58135ce3bccecdb44b3c2b02f997f71a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "58efaab5-21a0-421d-8558-83dbfb15db15",
+      "asset_guid": "cad2e666bafa46646b7f65786c2c6a85",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "59bf82f5-b1b3-4697-ae47-79b118602de6",
+      "asset_guid": "75548d253bd378045b39b210fea1dd74",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "59f12407-1540-4466-b588-ccba92fe00b1",
+      "asset_guid": "e505648d335ebe5408df4aa950d48580",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5a54ef0c-8eb4-4aeb-9877-c514d17cbc5c",
+      "asset_guid": "e26fd8709e3208742b2a9910fe5d0bd3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5b00725a-4a02-4816-9155-0180f6b0a065",
+      "asset_guid": "ac8e001007e37fb44a46ff4efd8034c0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5b410818-b8d8-41f0-a746-8d9ed29c0d40",
+      "asset_guid": "a6367528651c84341b6e92e95ad2c41d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5c9aa97f-f413-40d5-abec-eaa5a427df68",
+      "asset_guid": "489b494ec6efbe940a5db01ec72de1bb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5e96d383-08d2-4582-aab2-c756527bc8c5",
+      "asset_guid": "ad904a84f6538a443bf8c06665cbdc32",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "5fe13b47-b225-4a5d-9a50-062b97b657a5",
+      "asset_guid": "34d9c6e94e68f624f96828319e0eddd6",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "61266bf2-9de2-482d-9018-65db6750168c",
+      "asset_guid": "2e876a51f140848458975528f05ca347",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "61a50e22-1725-428e-b3d3-2f1cbb4f3b3d",
+      "asset_guid": "7910bcc97f98bf04bb1898d1fb094adb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "62eeca9b-166f-4b65-9dd0-978aadb81992",
+      "asset_guid": "c7e682d7da6051449978255c0e4ae52c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "64436e21-1173-4214-97c1-5c26e69e2f35",
+      "asset_guid": "cab2af4d3ba5c9c4b8aa34f6f2d2cd1b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "645a8179-6214-4cc9-98b1-477d520f761c",
+      "asset_guid": "34ec924d3af74824fb17d2504635c961",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6484c332-f037-4810-b226-0b1ef8d4b310",
+      "asset_guid": "e282a0babed98094aad4bd7453c16ce8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6492541a-74ed-427e-818d-4aa11ba83759",
+      "asset_guid": "670c82e7ed3c08b4ca53ab3fde275efb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "655fddd1-77ee-46ea-918e-eb6d28c56b41",
+      "asset_guid": "1f33ebe825eaa5e4899bd30a85f8f461",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "663b187f-94e8-4b74-bd16-70849445c0a4",
+      "asset_guid": "d7c7f42fbf7b7fb469c94ecf7d7ffb8d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "68a66eef-7aaf-4085-9daa-1f58f59eabfa",
+      "asset_guid": "275150640afd12d458a61840ac9300f2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "68def5b9-ab96-4173-a826-caec0f437df2",
+      "asset_guid": "f94b5c09eaad7ca459b2d4b06933eeb7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6a77b8fd-cc7b-4685-9933-8bee7dffa562",
+      "asset_guid": "51253766fdfa15a4ca511f62029e171e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6abf1d08-92de-45eb-85b5-bec90b7ccf73",
+      "asset_guid": "b497b36858d5a124e9530677cd9a06b9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6cb35e93-ebdc-48e5-8130-258e6f0d979a",
+      "asset_guid": "f3b72deb6a97727479266066bdc52940",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6daf65c4-1cef-401c-9356-f1cfe098a47e",
+      "asset_guid": "3f2754cd0a82ef34196809e33d59d1f1",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6ee182da-3b93-45a7-bcc4-6233f58bd584",
+      "asset_guid": "30953a48ec5dd9542a0dd5aa29d3242c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "6f9bbd29-aecb-4f9e-a24b-2123de60401e",
+      "asset_guid": "2fce80923826ce0419ff5d0581f8fd33",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7025dd20-accf-4d99-bb1c-cb4037c863b9",
+      "asset_guid": "e8c91eb74fae0c042a4508da013f222b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7041e97d-e40b-4fb5-918e-239ddac96084",
+      "asset_guid": "c4846dd43b63edc499d1625b95de962b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "70a5101a-8bd6-4f42-86e1-e88d38def2ad",
+      "asset_guid": "7568ec397885c4f4db91371370da6c8b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "70cb2d40-3ee0-40d3-af46-f65e1b4e4271",
+      "asset_guid": "1bbf6e6e3da2be947b966c65388b1086",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "71b11f51-979c-42d6-b2d0-28914ab44e2a",
+      "asset_guid": "4f09dbf25980a424b9972e806f9ff43e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "72605ad4-4f63-4c60-94b1-4cc4b3c9af21",
+      "asset_guid": "807cd0a679994ab43acc68d7fb1742e9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "72a5045f-5dd9-4a42-9643-adbceff03a9a",
+      "asset_guid": "b14c2af3c5ca9e54891c48f6d74487a4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "72ce9b67-e908-4da5-b1d3-5ea9c5f5a886",
+      "asset_guid": "86de51058851de24d9897597be91d6f1",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "733dd7b9-6ece-4aad-baec-dfadf44d2f68",
+      "asset_guid": "606e83d72c2b5804fab910d0b84aaa70",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "75e93bd8-71f6-4f71-87c7-d8b72b0e4d81",
+      "asset_guid": "7ecc14fab4cff6240b0eaf2be0cd55f1",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "76459e91-0f88-4556-8823-9cee2256e719",
+      "asset_guid": "45b6cf678be550b41823197f5b70342c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "790d5f9b-ad22-41fc-bb60-88c30cbb7871",
+      "asset_guid": "869b7d2e3d749134abc9e9210f746e7b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7ab2c22d-3916-4f6d-908e-3b1926d73ce8",
+      "asset_guid": "78ea81066ce6f0f40bd9996b88f9a6a0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7ab914a3-4bb4-4070-be68-6aabb25bea6c",
+      "asset_guid": "549a9096957de564ab812d2cb578439a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7c363cb3-4d8d-478a-b3d7-b60ce20a0091",
+      "asset_guid": "c11877d5db381714394ae8ef5c57997f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7c6b991e-28b2-41f2-9303-521b992eccd8",
+      "asset_guid": "78a9ea5a9a74dcb40a407e3496b4c4e8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7cc4aebb-6506-4f9d-8455-e293873bb6c3",
+      "asset_guid": "42ed01c760fc46a4895ce61c69823cf3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7cc7fa85-23ce-4bb3-a1d7-a367b93b9c04",
+      "asset_guid": "9078ef199ec0618409941bccc5f6f6ef",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7cc80bb5-896c-45fa-91e0-f880d8fb1e70",
+      "asset_guid": "28c109438bce1464387c5650813b82b4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7da9aafd-0e81-4fb4-9ced-59d4796b9131",
+      "asset_guid": "24650ef34d36bb84cbf00c01f6ddadaf",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7f028934-faea-4c72-bdd2-a0cbafe3e96b",
+      "asset_guid": "bb493ba03a8df464f8074d64a750cdf6",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7fb4f3ed-b3d2-42e7-9682-7bdb9ff2bd75",
+      "asset_guid": "8b78787a4008857429f2dcbf79fa13cf",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "7fb61e2d-2bdc-4211-ac2c-054891be340f",
+      "asset_guid": "e20e27a8f8af5b540bae909e724cb15e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "81205618-43f0-4665-9f81-804d6d90d892",
+      "asset_guid": "16d4374e6378ce746aecffa6d5774666",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8187ae2e-1a0b-45ac-9db8-17d85fa3baad",
+      "asset_guid": "c6fe3fe69f9bded4b8bcbaf2d48a9cf5",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8244897b-9d7d-416e-a341-11f112b26fc4",
+      "asset_guid": "83b9e3c7e3efb244f814d515f52d0fb1",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "83c2e159-5eb0-4a58-9447-19a44915c334",
+      "asset_guid": "c1cf34d7f932e2a4592e0eabadbc9782",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "84194ec3-acf1-461c-a6a8-3896f2f5c094",
+      "asset_guid": "4a79f4eefa1486e48924d675bbde18f7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "841a0a1b-aaf8-4044-8363-f94e221c523a",
+      "asset_guid": "024de95617477cc4591c97efe5e5d652",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8492d23e-5c47-48ab-a322-c5c07f7f7c39",
+      "asset_guid": "31d4015895719714e87d4adbf6b1db27",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "858910a3-b0b4-4e3d-a04b-70fd0cdd1a1d",
+      "asset_guid": "79907e8dc6fdbc34099443053d371bb4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "87e31904-0685-4c58-91ce-b658596738f9",
+      "asset_guid": "bc8a7ed319a0bf2438ad2dfc909a6938",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "88bcee79-4355-478b-9151-38b74bc29de8",
+      "asset_guid": "f2a3ce5ca0512fb4a942a05be618275e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "88c94dd0-daa1-41a6-acad-7b615b9301eb",
+      "asset_guid": "3b89e522ef2644b47958cd07b936871f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "89545d11-d794-40a2-8ca3-89c2fc52cc12",
+      "asset_guid": "122a5acef0944de498dcd4e1a0ee8f65",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8a477c0e-0185-4599-a42e-cfeb413330ee",
+      "asset_guid": "df87c4d4a87b6514696918893ffa684d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8a4c3da8-c9a6-45fa-8f6a-b80901fe4d10",
+      "asset_guid": "383faff66eb7f60438f48f7ef2fcec1c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8aecc425-8dec-4eea-adb7-bec5f0afcc16",
+      "asset_guid": "2637d41ab482a1e4fb3e115cb739356f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8b2570fe-8f2c-4235-8ddf-8c76ab1cb56a",
+      "asset_guid": "22644687808c9a44ca6b88a164463dc4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8b9686d6-ed3e-405e-a803-71a1eaa223d5",
+      "asset_guid": "8133c23b82bc1ff458b999ca28b280fa",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8c95e01a-a892-41f1-8dd8-f58086c9d713",
+      "asset_guid": "42786b43c80395a4fbb102d25300eba7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "8fd08470-c846-405c-8eec-e23fc0cc73ee",
+      "asset_guid": "4f734b7d76034124fabc1968c76a4824",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9009fe1a-bf18-4900-97a7-16f47fd1815f",
+      "asset_guid": "a74ad5cde84f361459e301d977cc4c81",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "915140d1-bfc4-4ed9-bd94-41004284ee77",
+      "asset_guid": "eb56531a91858ac4ea3b89ec9ec7090a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "918d8b03-4796-4a8c-9dc4-b68fff49735f",
+      "asset_guid": "518b3b1062c858f4398f8ac9cfa279fa",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "91d4a7fa-6d0e-4ba6-9750-937be0449620",
+      "asset_guid": "d1597e3f7d217a0468301e994aac005b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9216c111-8704-4023-b35e-e34608bf2ced",
+      "asset_guid": "d35071eef20b6ba4f905dbe1f7ab677e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "93dde801-20cc-46e8-9d49-9fb84c640c57",
+      "asset_guid": "3e26631c48ad3d74b82eb51e373df3d2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "945b22d6-96dd-47b5-a9dc-ad5bae94e84d",
+      "asset_guid": "87df7946a5287814dbd91e322f4230a0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9466d03e-5440-487c-a2c6-4656427a26e0",
+      "asset_guid": "6649e675219d2024cb4d3909fea5688f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "954f0f4b-2eb3-4e16-9e79-9983da8295b1",
+      "asset_guid": "8a0c20c6b70676c44901d9b793b3f632",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "95b4a821-4e7e-4ce3-b235-94183e9c37f8",
+      "asset_guid": "14a4c01c44f278542803681eb84fc448",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9a0f1d05-6c83-4a73-8966-e18e6769b675",
+      "asset_guid": "5376357e739e14d4d9622fd950f9165f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9a8019dc-d81e-496c-9b43-251d83b8ff8e",
+      "asset_guid": "b12080ced3558a6438729f00d7e0c26b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9ba51645-e1ea-47d0-9eb7-bc0a39d67711",
+      "asset_guid": "9c19dc2a61a539648b665043cfd09d9d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9beba6c6-6678-4bcc-bff0-38bea0495b40",
+      "asset_guid": "694cbcda0f1329a4a85ccad34d938de3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9dc80004-bd85-4ab6-aea3-91fcd5269b41",
+      "asset_guid": "f87b1ab70a0b63a4e90437b9e5243677",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9dd5b643-1a02-458c-8078-97fc32f5bbfb",
+      "asset_guid": "66941128e72548b469697f559e6ae4eb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9dd8c08f-4802-4747-a021-3ddf09468c1f",
+      "asset_guid": "f72114dc794e0f14bae6767f5fe2025f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9f368927-200a-4ab5-84f5-43c3df05ec7d",
+      "asset_guid": "ca5c02b8622390e40aeb2cafe44e33f0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "9fd67f5e-efdf-436b-ac46-3778307d7fa1",
+      "asset_guid": "c27dc0755e8d4d7498b51ee513fc2b5c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a05fd77a-0f19-49a9-89e3-9487ff39f195",
+      "asset_guid": "6a8caf0bc3a8ccf4ab25883a068b789c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a15b0761-f8ea-456f-a000-dcc507796676",
+      "asset_guid": "c7a52b00110deb54196c9b671350fc47",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a1c25d89-9ac4-4fa8-a54e-0c5b6ec8cd05",
+      "asset_guid": "8a8e8020553a643409564be1588b9b50",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a4cc1ea7-5472-4815-8a0b-1004c3f3dab3",
+      "asset_guid": "97e2dc98fcfaabf428f7b7c92e2a99e5",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a566c675-05f2-412a-900d-792f9285615f",
+      "asset_guid": "34d32a0a58c793849b8d6a174f61f321",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a639632c-cbd2-4e94-9e9d-afa5959efbf8",
+      "asset_guid": "6c8c5ae570154db45b0a74595dfa6c4a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a64f228e-cc3c-4c92-be41-fddeecb43472",
+      "asset_guid": "dd724404ada739d4694b76fb83fe60d3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a66ac29a-e01f-407c-9908-104afe964005",
+      "asset_guid": "89159244f3dc68b40a40522a1e262bb0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a697532a-f86f-4b09-bdde-58a0c9e8fee8",
+      "asset_guid": "79aaf8b81a735fb4db0805903b74151b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a7658928-b447-45ff-a775-40eb603668a5",
+      "asset_guid": "9de246d801bba2843ad1013e22165993",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a8430847-e605-430e-892e-5b26e2443f57",
+      "asset_guid": "33a4c17cefc73674fa701c29d63d347e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a85b7873-724c-430a-8e55-c9290caa6bdc",
+      "asset_guid": "eb280e57a37fefa45ab04ecaddea90e2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a94bd317-c46a-4d54-a980-bf908f0182a2",
+      "asset_guid": "3aa5b52d1c05bf347a276922b82b3741",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "a9855b4d-860d-4d72-82d7-d3d4a7ab5f2c",
+      "asset_guid": "465bfcac0846d604b93c36019ff663a7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "aa836be8-e694-4fcd-ad5e-7467b1ae521c",
+      "asset_guid": "a01ab0eb9912d454882d16888af2636f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "aac4ddf5-0c96-493c-80af-659a565f5223",
+      "asset_guid": "273fd79d583630d4a9e33ff77b6a2082",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "aadc23d9-f426-4ad4-bb0b-3047a2f200a3",
+      "asset_guid": "4fdd85889539c394298c4eac25ed8cbe",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ab083962-03d3-4c5c-9786-43cf00eef7a0",
+      "asset_guid": "868cacd0e3a19ce439a9deb63e352df8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "acd2fee0-4942-4823-a63c-6f09ed0f8d5f",
+      "asset_guid": "e4595a4765e0dd84ab4cce2069d6dba4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "aceef8dc-c5d9-463e-9aa3-a4df5232d564",
+      "asset_guid": "809f2f900a8ae044ebcbbc573604ff32",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ad7588b1-3c8e-433a-9a2d-f3871df6be91",
+      "asset_guid": "0f8dec6ac406d5344881f9a6017b93a9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ade59293-2ad4-4f50-8e03-959727c9245f",
+      "asset_guid": "7265d7f6e0526a347adcb36c266a78e2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "af0753ed-ae7a-45ab-b7de-0b7e62eddedb",
+      "asset_guid": "c0c4f3a3fa39a0947b201769d1deacc2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b0814385-5262-42fe-a8de-0696a6b71731",
+      "asset_guid": "575ac6e9075130440a17300f8e7b1964",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b08e6fbd-636c-4f51-897c-2920aa7b1b57",
+      "asset_guid": "be91e8e095d53bf4fa6433a3a83e9196",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b2d9017a-bdeb-4858-b0ad-600cf9038a93",
+      "asset_guid": "84cbd3745aca6574e9d9417aa28870b3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b3200dce-7bd8-4fd4-9fd8-ffc85f9da113",
+      "asset_guid": "980892a2d00c12140b5ed0e78942228c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b3a9b152-ed55-43c4-a00a-ce6d7e1c7456",
+      "asset_guid": "315955a5868ae924d960f9d7852e2a6b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b3b3a0bf-3f02-4155-b95c-dc297bbc42b7",
+      "asset_guid": "b8e5b445de3499a41b15ad23e0ef5bbf",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b3f06c94-dd1b-4d1d-b915-7b93fb15438e",
+      "asset_guid": "92f63f03dfb3495418c0255ad448eaeb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b406dbb9-c46d-491f-8fc2-bc4dd3a8117a",
+      "asset_guid": "d9ff61a87c2d0b546838c40f2d3fd103",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b42904bf-f754-4620-8ba0-e39b6cce97ce",
+      "asset_guid": "f47171ef0cebc264b8e6c6799df9756d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b497995d-27dd-44b8-9e73-41d7845c72c9",
+      "asset_guid": "b8e6fe661a5e726409a0e9abd65d51d7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b697fd51-9430-45e4-b648-1a0d6cee4cc7",
+      "asset_guid": "9fd327d4f18110645866c684783a5edf",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b6b6fd41-e71b-4abd-97b7-42f1539c5f7c",
+      "asset_guid": "0f66f7523019a2f46bd7726d4bb704f6",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b6cb3c23-e985-4414-8eb3-deae0111c929",
+      "asset_guid": "8ded90f1a97d23a488cd1fe9e48f74ab",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b8bf0df3-850f-4f45-abbb-8d8d21225fb3",
+      "asset_guid": "4c9ce25ce3531f24b9676816ec575320",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "b930ad1c-337d-40bb-ba4c-63a29fa6a3a6",
+      "asset_guid": "ff6f22f5362f67b45b2a9f345d92ac42",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ba3303cb-899b-4d52-82ea-7ce7acffaac6",
+      "asset_guid": "061887ea91176094ab635bb15a2fe539",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ba55dc0b-faba-41dd-9093-3224fe41a27c",
+      "asset_guid": "3faaee3922172374f97781242554888b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "bdcc13de-d0f6-403b-b420-9da08c6d857e",
+      "asset_guid": "6e78aa4431693e545aa234df786e6d71",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "bf1bd885-f6a4-4e21-9ee6-09bc15a59ed7",
+      "asset_guid": "86b90791f4ab325449e43bd249c84e7c",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "bf6242e5-0a87-4de0-9c63-8e005ec7a70c",
+      "asset_guid": "0a231258753d17e4b9b1bcee54de4300",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "bfbe0cdb-9e23-41be-a47f-90bc6772b3e1",
+      "asset_guid": "22d37cb539054264bbda90dc569c153b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c0162acc-9474-428a-a9d3-a26cc2ff8926",
+      "asset_guid": "cc499072f24f27a4ebf2709f0872cd27",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c04740d1-6b87-4bb2-9825-95db20d0476d",
+      "asset_guid": "1fc8d068359c4d14e9ca92c114090987",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c070b597-349e-4a84-9f07-ab72c7854e4e",
+      "asset_guid": "534458fdef2af0c48818ff51cd42dbe7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c324aae2-9271-4c63-8851-d474042aead9",
+      "asset_guid": "0c859b9aaf882ea48a10d74b5c7d1a00",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c38681b7-ec95-4ea9-974d-eaafe22b323a",
+      "asset_guid": "33be88ec88348ca49893da951a6efd1f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c47ac67a-ac4c-4554-b9e2-ed425c8c9700",
+      "asset_guid": "c622e76f489d8bf4b814d63dbc8185b3",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c4aa7c01-db3d-446f-96b2-973566079000",
+      "asset_guid": "d0d79a40721c61b4faac6a3001954a19",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c4aec2bf-8e10-47f3-988f-ede12656ec83",
+      "asset_guid": "cc51d681065814d4d966526b1db2e101",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c52e9497-62cf-4d24-b4fe-25f63031efa6",
+      "asset_guid": "65d417495f2f46042a295437c8bcb0fe",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c937b0cb-ba72-48fb-be69-0ebeb527faab",
+      "asset_guid": "75f9fd8885dd2fa45839defed0991109",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "c9595e89-d373-4ea8-9678-7a07c85de675",
+      "asset_guid": "0649976f799ceba4daed5dc81a618435",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ca5b6270-4859-4b22-bd6e-73b50bbe5e9b",
+      "asset_guid": "c28613fd60068504b9ba3438852f0330",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ca829d22-b8c2-4318-95a0-94dab13a1469",
+      "asset_guid": "abb88fb7ce647134699a95de86e6a820",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ca89a332-ba96-4ffd-bf52-686ba59f6574",
+      "asset_guid": "b413c6e1e1a8f914b8344fb7a7f7a28f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "cae8a1af-1bf6-473b-adc7-adc405389519",
+      "asset_guid": "f2228fda8871f1a4781a985ccde518b7",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "cbb71dff-47c9-4e89-8c52-18f8abf2e515",
+      "asset_guid": "b2b747f0b43e36a4f8491123b697a233",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "cdf800ca-08cf-4849-80cf-c6dab9e6c3c0",
+      "asset_guid": "a304c4109fc277d4797e745626087b77",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "cee249e9-fe13-4139-a413-049809ddd328",
+      "asset_guid": "2eaf86bdf81f9724c8096f3841a6fa05",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d13d764f-bc95-4558-9eb5-4c00c816af41",
+      "asset_guid": "7edfea33583074e4eb0a1583a4b83a29",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d3697884-89ef-4019-b0bf-fd463adc88d8",
+      "asset_guid": "f37693892d2a17a43ac2ec6588b08187",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d4522cc4-8f83-4055-ad2d-284c1a57981d",
+      "asset_guid": "e9251526717240c409a12443e6562d7e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d475faef-f4e7-4864-b327-5edd558d51dd",
+      "asset_guid": "4bfb7bd9cdb6b45459bb817cdf8e1a42",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d525b824-962a-4669-be03-96447025d376",
+      "asset_guid": "1ee5de578e3fd4943bb3a014d9c957cc",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d54d19d5-f958-46e9-be73-c39b7d15ef45",
+      "asset_guid": "4a9f49e0d384274468a2d1a8c7379296",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d701ba15-3fe3-45fa-a548-94092dbcfb19",
+      "asset_guid": "c893badda508a6c4d891fa555f36a7cf",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d73e8a4f-ea14-401f-a86c-a3822553e12e",
+      "asset_guid": "9cb4aedd2a33ec84c9e96e9e09e02a37",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d7d341be-6950-479b-b036-7b1e879270f3",
+      "asset_guid": "d18eac613195e4242958ebcd602f7053",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d81c6333-bc72-46b2-8c00-cb81f29d1137",
+      "asset_guid": "a75100664e69e694ca36cc459e6ddd1d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d85aa3ce-a3f3-4445-8bff-015e0365c12d",
+      "asset_guid": "64ef3fc3f26d60249832ac9a5e996e85",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "d9301bb7-15ce-40d8-8004-0b4edf96a192",
+      "asset_guid": "86cfd4bee19d49145ab60e675ccf9afb",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "da889cce-cb38-4ded-89e1-4ef6c5c91fe3",
+      "asset_guid": "13572531c7babc148805ca10ab1effb6",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dbd22277-9a31-46bf-93ea-7a681b1c41de",
+      "asset_guid": "1698c4e07013be44c9d852b01470b28b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dbd564cf-0718-4769-8c6b-517fffdd5be0",
+      "asset_guid": "48c65bb8f57076540819de1b334b30ac",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dc10680e-ba67-431d-bae8-45ff0d677187",
+      "asset_guid": "2d3d009f553774e41acb511ec739895d",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dcbb1dd7-1dd6-4934-b600-de11eb9b5cad",
+      "asset_guid": "81b969ae35bc36442ad8b0d6ae3206e8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dd35fd46-49dd-477e-9152-8c83048b24c4",
+      "asset_guid": "814d4a71d1be3cd4c8a11bfe563eeaa8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dfa657de-9198-44b7-b964-e6b232ce34ec",
+      "asset_guid": "f1d3fddaea5548445aea9a44011228be",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "dfd4187e-e35d-4e2b-8397-5f70ef75554a",
+      "asset_guid": "95a9c56444867a942a2ba36d42c870db",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e1b1f7f5-f9df-4770-b775-21cd41e78e37",
+      "asset_guid": "e28901122c2daf941aad9db6c411bd03",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e1ca79e5-3e94-42a5-b0bb-cd308da96635",
+      "asset_guid": "81ef1c47b26c84247a27672a4b0e2e11",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e29e49c8-2a40-4bf1-801f-afcff89ed321",
+      "asset_guid": "f06aaec773fc6074fbd98a82ed695fed",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e38ba795-8855-4c16-8acc-48d29b6c431b",
+      "asset_guid": "39b14cf11a7dd9c4fbe07827c9fb1bf8",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e3987d65-26a8-4306-82e5-d758d0212574",
+      "asset_guid": "5f94f09e7e7a57145a962e37bdc99b29",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e3fb17ff-d839-429d-beae-43dc44cd454d",
+      "asset_guid": "0a606a2bbad36074d8bf2b25f33b11f9",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e432f913-fd56-454e-895e-dc30841442e0",
+      "asset_guid": "66e3914f0237b0d418859b402cd33e44",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e49ac082-2057-46f5-8b3a-d87323b5a1cc",
+      "asset_guid": "31052d89069bc5b47b745f343fec3cd2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e6eb8294-7541-4b3c-ad62-bd4316a8b1d7",
+      "asset_guid": "9c3682900c5257441a7605d8760424ef",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e73051fd-e879-44c9-a8b8-f5a6d392836e",
+      "asset_guid": "7d9796f18703c8b4f8531e1711980b3b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e775a3e3-8c98-4171-aab2-29670557ce21",
+      "asset_guid": "20791d241d60b4e47a9ff84759177679",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "e93efbde-af71-4684-b749-7e84d38b92d7",
+      "asset_guid": "78fbe93139b73b54da5be5521372e780",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ebfeb218-889e-493b-aaa3-ffe6eaae96b9",
+      "asset_guid": "efb6326b62828a6419762036cc49db1e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ede5213a-fb6d-4c2d-85fd-939f12c7796e",
+      "asset_guid": "23ecef02ce61a634590aca2c40871a7e",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ee758388-6cd2-4c3a-a038-b3f6763f0a02",
+      "asset_guid": "e10d1374ab9acc94981709c973d5f853",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ee76ad25-1789-4dda-8f4e-8f5895fc999d",
+      "asset_guid": "743b7d9ada5035a44ac83e8fc92cff6a",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "f1ee7afd-b976-4602-8c71-71b4a53d6ba0",
+      "asset_guid": "6f5d5efbe42528046a09b30d2847f917",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "f3355c59-f910-438a-8a8d-6afbc1c7ac00",
+      "asset_guid": "db9cf911406ad63489c53fc0d8a24677",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "f51c3e8a-f4c5-45dc-bc22-98bea3cda20d",
+      "asset_guid": "b9a688d711a97484583a0d926bfc268f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "f5402745-2fd5-4d8e-8d24-72c84810df88",
+      "asset_guid": "0014896363856694c807fb55c12c8be2",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "f777d15f-e383-44ac-b6fb-2bbe8a07bd5b",
+      "asset_guid": "88785fe47c4a26b479a317b9f2536bc4",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "f7f81af2-09bd-4a42-9dc5-f32afd4babdf",
+      "asset_guid": "62bd349fa6b8ddb43b919092d0cb8d72",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "fa43ef6e-b0ad-4f16-b887-7eec81a330ea",
+      "asset_guid": "585020a240583b943ad85177e8d6a2f0",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "fa56e06e-d168-4bc9-9526-d9cdacfb2c82",
+      "asset_guid": "0eaf104354c9d024a9db94ea6cb5b483",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "fb6549b1-65a3-4588-b7a1-f43bbab378ca",
+      "asset_guid": "115fd32c58656124797034ce393a9845",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "fb754ad2-1315-4af4-b80e-44195b1a67f2",
+      "asset_guid": "8b614dd883d827346aa0d8e2253e2396",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "fd077e81-d17a-4e2c-b7ff-5c2f6f815304",
+      "asset_guid": "43e3b92b17bb55d48b65a3a6f1994970",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ff4a1444-8b17-425c-a17a-4636e528f3ce",
+      "asset_guid": "037184c4af8451049a8688d6704811ee",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ff56717c-bc8d-4f8e-9f96-585854cf0ce6",
+      "asset_guid": "3f7d2ebc97d97d74f931b1a9cee40dae",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ffb084d8-b2ab-4671-ad31-c8e0edd400ea",
+      "asset_guid": "58c91649fdf652d4e9fe6e0f474b6027",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ffc7d5b9-4f6b-4110-a492-c485e198c7ee",
+      "asset_guid": "4f6668b546727fc44a87399f7c24a34b",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "ffcd31c9-8e66-4da3-b5f3-ae2de2308209",
+      "asset_guid": "9989bc02f5d37ee4e8ad431f085fb52f",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "fffda398-3aed-4af8-ab8c-1efac31cc4c3",
+      "asset_guid": "05cf323083b5e9e469268eede5d0bb16",
+      "selection_type": "Hat"
+    },
+    {
+      "guid": "03e9d621-d06f-4a37-a5a8-fa304abe777f",
+      "asset_guid": "8670467b46113724b80b03346f0179b0",
+      "selection_type": "Outfit"
+    },
+    {
+      "guid": "54371e35-0182-468a-861c-ec49882dfa8a",
+      "asset_guid": "95f3ef20b4ef79d4f9d9c7e573512309",
+      "selection_type": "Outfit"
+    },
+    {
+      "guid": "01f6bdb3-578f-40d0-880a-9f3d3bdc9142",
+      "asset_guid": "f3b375275c0b53543ae5131b29f5d721",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "02609df1-335b-4d8a-894b-4743c268266e",
+      "asset_guid": "1dbb9a307ac86dc4ba2a78bc0979ce41",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "02b91540-b04d-48d7-9db9-37d91554988a",
+      "asset_guid": "536c4e61aadc99040bcadc90611e4858",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "05da697e-c274-45e5-af67-2812a7a8856d",
+      "asset_guid": "f250fb9a4d2c7a147969c2a846019a38",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "063c11e6-a22c-4f69-9f35-e487228692d2",
+      "asset_guid": "283bc8a4f27615e4ab5bf169ef3c430b",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "08af3fec-0ec8-45d2-92d2-bf1319c8e85a",
+      "asset_guid": "c35dc1deb8bd321418eca3b89c93a0f2",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "09515b6e-94a8-4e2c-b56c-f9c57f762ecd",
+      "asset_guid": "fe15da4647f4ed34e824b0056351f677",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "0e8aeda5-ea13-46b5-a426-5e32064d89b4",
+      "asset_guid": "3a418d6d9a3fbc54c96c436ed85db732",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "0f31a4b5-968e-42dd-bd27-07b3746bfb48",
+      "asset_guid": "b764c5274e38e4847bc97ce9e843fdb6",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "10ea44d5-a3d1-4e94-ad0d-4b495d323794",
+      "asset_guid": "3a13d54b03c216e46bdedb7cdbfab29c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "122f7e79-5bbd-46d6-ab19-aa200a85c18e",
+      "asset_guid": "351e672886ba9cd408ed210ccded85a0",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "13eb8f50-89d3-45a0-8c52-4f10bdad33e3",
+      "asset_guid": "c16eb3cce173c4043aa01c585c29f473",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1429470c-27e1-4e15-ad91-128fa1a78c7e",
+      "asset_guid": "34396e93930e8ec439f4e1fafe18a4a7",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "14326b33-d4d6-466e-b2ab-15083ca1d033",
+      "asset_guid": "06b46c8ca99eedc48b1612d2f680310a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "15f53fd1-6e0e-432d-85e1-cb6896e8b7b1",
+      "asset_guid": "e99c8fb3212a800448ca917a77798650",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "19a7a991-674f-4bcd-b442-0d80af8fc518",
+      "asset_guid": "d4761fead6944ee4bb9bb9594093cab4",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1a078614-e78a-43b8-8ba4-e0036ec74278",
+      "asset_guid": "42690502a4a03364189bef0f9ba74947",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1a769083-01b9-4801-a2a9-25f409f29a16",
+      "asset_guid": "88528cc368ee79747be3ca0d44c88dc5",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1ae155f1-23b0-4280-a8a2-86bb0164e51c",
+      "asset_guid": "2a8b7f324881ad44dbc3be72d7989afb",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1b753851-7949-4949-9b8e-565ab536ea45",
+      "asset_guid": "d1537da987c72cd4b9b777322de0a46b",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1c4091ba-be25-4ff6-b045-179e9e8e4cb2",
+      "asset_guid": "080fe47cb72a8c64aa561ee1c9512ff1",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1c485599-7561-40cd-982b-beb0eead1fe6",
+      "asset_guid": "8f3b7a08ecf14ad4aa9b6c49a0c2a8f9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1e01e8b1-3687-4da2-9d5f-a7a19d20cf1b",
+      "asset_guid": "f109ef5198068f542883f3be2f6b9e48",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1e17b7c8-4d58-4892-b9a9-23fa33476b75",
+      "asset_guid": "4bc5a4b9cf89e464790d833d4ea7b85a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "1f2ca796-cc68-42f4-b023-3a3c8ad12bd6",
+      "asset_guid": "945a39b1b4fdbf645a8fc7487f494c53",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "22f49273-38a0-45ef-949c-bdbe7f4b1fd9",
+      "asset_guid": "982ba3a6c26332040a31ec24de8b7f46",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "23ac1f73-e5cb-4012-abbe-a89b320df396",
+      "asset_guid": "23fa05e88e8c6ae4d8d8ff3a4d6e9044",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "24cf62cc-3fb9-43ef-b6f0-17e308c52daa",
+      "asset_guid": "897e5a7e740e7da4aaaff4a0cb06517d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "254f733e-3609-4a3a-b16d-12c8f0c83f46",
+      "asset_guid": "9d63a910a1c652240842820664690b26",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2814777b-aff9-4c8e-8c31-a8aff7f57e69",
+      "asset_guid": "ce353ebd018dac54a9db0526e7341395",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2a11cac4-c269-47cc-82ba-bb84808bd97f",
+      "asset_guid": "e6cc09cb4b2ceff46b0614b01ebebe8c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2b8bcd50-54e5-420b-a0dc-d39a13f31f65",
+      "asset_guid": "f2b1831f2823ed640bc3ffbbc29922c7",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2c6a1f53-b327-4791-8886-7c6e03962cce",
+      "asset_guid": "d4bb4e73ce75d5844adf25fe7f5aa0af",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2c7544de-9b35-4ce1-82d2-b0e49dfa0db4",
+      "asset_guid": "33ca04b0e42ad1f448ecc92b4a695cf5",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2cdd2475-f347-4b6b-bcf3-afe18750fb55",
+      "asset_guid": "f9a90929683a5b540ba6a21eb0bed4f1",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2e81f0a3-8136-4577-b3c9-0be0c65b0169",
+      "asset_guid": "5100d26a850fdae48ae616b6d88ef9c9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "2fac4dea-cf2f-4eec-9e22-c37b2fc2db2f",
+      "asset_guid": "6d4258d41e25f2d439e76f150f7ccfc7",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "303383e0-5b43-44fe-8e7d-b92cb8d000c1",
+      "asset_guid": "17348a8d33a182941ae16030816ab31b",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3124fa82-b9e0-4b86-8e4f-4c300fcc0abd",
+      "asset_guid": "0e4a7bb6b36ce9a42bdcd99c848f417e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "31998f59-9abb-415f-a6f6-6b7c8ce7796f",
+      "asset_guid": "0634b8e3fb379d546bbd023b34d70b97",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "328b6c3e-fff0-44e9-a7cd-f301592d3a9d",
+      "asset_guid": "fe475876b3a43aa46b246d4f0ed881f0",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "337540fc-c317-4a7c-8790-6328984a0369",
+      "asset_guid": "1aac3b40462936a429d6226d70159b1d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "347a14c6-f21c-4109-80e1-52086a2cf02e",
+      "asset_guid": "d4365fb9bf51d6e449a7eb0c761c25c9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "35b97cdb-7567-4356-b217-7340ec67f232",
+      "asset_guid": "a87fda7d6bccbee428476331b40ecc71",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "36c1c7b8-96a6-4245-a3ab-f5b0557c1b4f",
+      "asset_guid": "68685e02799c51e4bab821b3e948656a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "36fe1d6e-e386-4678-9b80-56b795a4a86c",
+      "asset_guid": "e9af1235118231144b5e2db69abbd5cf",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "371cb117-03eb-4367-a5d0-9e4993511127",
+      "asset_guid": "a6b74b5c99ed86b48974eb180290a619",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "37a8d222-e1cb-4a0e-94e0-63cb234e8023",
+      "asset_guid": "f0bb54e61e5187744a1e023d49e85954",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "37da2018-c6f6-4cfa-b7c9-e0bc45607f97",
+      "asset_guid": "9018f5dfa026ba249b261ffc2a3349c9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3a078e16-e328-4a88-bc37-3dc939674e02",
+      "asset_guid": "8059e835b22e4ce4bb2aa06ea48645af",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3a31488d-8b85-4153-a9ce-97165d82e5e0",
+      "asset_guid": "c6b930078f424be46ba654875af2b23f",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3a4df268-dfd2-4d34-a698-c17d01abc1d0",
+      "asset_guid": "c79f80720b3afd644b8179de6ba76836",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3ae6430c-45c8-43eb-93b7-eee07218f8a4",
+      "asset_guid": "80008c661cf641c4aae0daaf72230eaa",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3bae8180-c77e-4ed3-806c-aad4ae72ab31",
+      "asset_guid": "c8a2cbf5795d54e4c97d08f1ef44d181",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3cd5462d-4496-471f-8f4a-c87e4c7178f9",
+      "asset_guid": "ccea3b047e247ba4f8ef11cb46f31250",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3dc8507b-3373-4458-ab6e-288f3033ac38",
+      "asset_guid": "6981c4ea84b9f1b4cb27bd1e7d2d2b3d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3f2e8414-976b-417d-9db4-440ad5776330",
+      "asset_guid": "3b1aa33b24827a046ac15710f82fbf73",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "3f6c1645-b31a-4d52-b88a-9bc92fd6ce6f",
+      "asset_guid": "6bf54b7c7c091ec45aa0c5d77ef1b909",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "40061f3b-f871-4526-ab93-b6d611d5901c",
+      "asset_guid": "a7c2686d5cae3b04e906318405076c67",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "431d4b4a-c6a4-4c06-9c5a-e6f10afe77a1",
+      "asset_guid": "c79c1e547786fe44790615c1a7da2e27",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "43d5856c-08e6-4e6c-8e16-ef217520270f",
+      "asset_guid": "e4600fa30045cfb49a2b306377bb30b2",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "43e85333-b7aa-4f74-af6a-a8331eb0d97d",
+      "asset_guid": "97122a24b05c9dc4dbfdd923ff47d952",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4443231d-bb61-458a-be9b-282dd8deb21a",
+      "asset_guid": "71fdc683b07816144ae594cb74b8ecb8",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "46511401-1e34-46e2-aa82-52234500e403",
+      "asset_guid": "0db81271692c3aa4cb793c2574136805",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "468f7867-3ebb-4042-b820-a2f073f0402c",
+      "asset_guid": "333f581a5577e0c4cbf26d0026dcbb9a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "46b5073a-424a-484a-990b-5b1bd0dc8bda",
+      "asset_guid": "3e5f301a88a448447afd09fda6b1a412",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "473889be-98aa-4c71-a71f-86b76bc44f26",
+      "asset_guid": "626129273bdceed44abbcb2596be0777",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "48409c58-6f66-4285-a136-caf0cf28e1f2",
+      "asset_guid": "40a7b017dd6831d4cbd1db7329d2c339",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "49753c50-4ac4-4d69-8020-b52ae8cdb31b",
+      "asset_guid": "4ae0a189e425e9047bd1377d83956141",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4b1621d8-4e66-4d15-8379-3725c2c48fbc",
+      "asset_guid": "e106c2f10d444c641beac1b4b5f71763",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4becbd0a-f879-4fc7-a0cc-5fd2c5821937",
+      "asset_guid": "0bab674f1ae39bf4fb4f86d1e793c149",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4c4581da-ade8-498d-ab55-07ebd1ffde73",
+      "asset_guid": "d3c27081f3d4f3b4c8efcf9fa8385057",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4c752f57-f91f-4cb9-8926-b4929e277402",
+      "asset_guid": "1f802fa6217474645afbc19dfa629f24",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4d0bcfb2-5c2e-48d9-8320-298b0eb71e08",
+      "asset_guid": "52c03f9e9c99ceb44b6fefa75c5979bc",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4e11d509-6c6f-414b-8d36-09eff4ef6068",
+      "asset_guid": "49e6a18ad5337bc4f9f651b7b6400d9d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "4f33a2f9-40ba-40ec-b5a2-16b825641ddc",
+      "asset_guid": "7db59e5f09267b04d9fe571f187201b6",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "512e5cd9-1fa5-4f45-80c2-59cafbd4fca1",
+      "asset_guid": "81b9ef0bdce988b4c93b9a3fdffa2959",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "51a8dc4a-b7da-43bb-8d8b-56be2880f703",
+      "asset_guid": "71dcdd2de3d97804f80f432cd0d46ffa",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "51ca1d3a-21fe-4272-9a99-648c0c3d6429",
+      "asset_guid": "933600d57e6739b489de72db1d270853",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "53c2b820-6cbe-4a7c-8ccd-4450a0986a55",
+      "asset_guid": "3598c51d296709a4ab7ebdd2730102db",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "561b99f8-26f4-45d8-9c09-798e7142fab9",
+      "asset_guid": "2903817794645144fa4aad4c17d145cc",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "570a95e3-bbe0-46b0-9fe1-6e6b2b125296",
+      "asset_guid": "d370a770aab3bed4bb89ed85f3f9e411",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "585e7ec7-ccb0-476a-9ad6-8c5becd59901",
+      "asset_guid": "85f71a4f531fc294184a5d4130591903",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "5973edaa-b6b0-42fc-a2f9-d0eea08a0402",
+      "asset_guid": "7899fab2dc247a3469ee56f12899dad8",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "5bbc8aef-e486-4577-b182-e96196602f34",
+      "asset_guid": "0ad5b8bd89fc338498c6b5b2789cc922",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "60893600-ee1a-4623-bab4-bd67d0c2bb81",
+      "asset_guid": "618003600475af3409833236f3638e4c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "60b1d92a-1f76-4ac6-ab49-a9b0e4d3642b",
+      "asset_guid": "95f51f01b3349df41992b4ea181977b9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "60f1ce47-ff28-4656-a8a8-ae648149bdb3",
+      "asset_guid": "4eb60fb936952f14e93769fab9f4b2ce",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "63c46e7d-7ffa-417f-8372-36ceb077a04f",
+      "asset_guid": "87385dbcd36031946b1b80464b28c4b9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "63ff57b9-39bd-4a39-9d43-d8fd61c303e4",
+      "asset_guid": "9a7c9527951a6b247ba198d8dda85b47",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6420c4d9-1f08-471a-b408-97b185ae4346",
+      "asset_guid": "46c253c7df8cf4540ac8714b4b755e1a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "64772df5-c313-443b-ad20-fd1f85b4e155",
+      "asset_guid": "aaa197362f8530344af82559b97e0438",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6675b214-9c77-491f-bea6-83ff36823a35",
+      "asset_guid": "8b9f0f3b1c0cfa3438fc7c81d4d2171d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6797d78d-7e53-4893-a75e-4420a6d53fde",
+      "asset_guid": "e0c6e7138fdf102429b8164930e6a666",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6880f2f0-7012-449d-a67f-aaec8cfbb98c",
+      "asset_guid": "9c288c876d595c94eb86d68a8d4ed515",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6984b75d-83b7-4dc4-9c4b-64197c9565fd",
+      "asset_guid": "db36a14ab319bcb4193354ce2dc307ee",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "69fb7ea8-173d-485b-837f-19b1c4ad0f56",
+      "asset_guid": "5cda4ca94fdc9be4cbde9a0b36c8e070",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6c3eaec3-a51d-4c86-8c2d-cd5ec4b91f3b",
+      "asset_guid": "787d6234349a49e49b6e121fe31c907a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6d3786e4-5f79-48d9-b05f-748f26d6965f",
+      "asset_guid": "8419adb1033722d438102a4aa52c09d3",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "6d4bf2ca-4219-40d8-bd73-a8ada7eaaccd",
+      "asset_guid": "ae3e45975f63e12449c1f8d0e4fae6de",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "72ca7e04-2b69-4502-891e-7fd8328ccf17",
+      "asset_guid": "a6245e6eb34715342b9dbf39b67eacd3",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "74376f61-65fd-4e54-9d48-6581a9900e0c",
+      "asset_guid": "83179562d0910bb4e8988b2457d666b4",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "7472a6d7-314f-4e32-870e-f509f5873d17",
+      "asset_guid": "1ce2baffe2f3cdd4f8b5bb8e9cf38aaf",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "75917953-8143-4aaf-8f8a-76e3a8648c2b",
+      "asset_guid": "498ddceb954d2f5498bbf4f82b2894c1",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "771c1d0e-1ff6-4b05-b36f-e86fa73681d7",
+      "asset_guid": "d3b5435d38922064c92bf20868cf7117",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "78918b84-c804-445a-a291-19f625c5d071",
+      "asset_guid": "2c00f15da1d5b4d4392031158dfb3e5d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "78a58435-50ab-4948-87c8-61bd79935909",
+      "asset_guid": "77e5d310065e2a444a3104b4bb88fcd9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "7967ec10-8f40-47e7-9370-dc495e8544a4",
+      "asset_guid": "96662a5817c39394bb2e51ebd9d32e7c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "7cb50551-ffc7-403e-93af-ca2ce98f5cbc",
+      "asset_guid": "6befe220bfcca1546a82092b6adee460",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "7e9827f6-9325-4fd9-b112-fd8d42ada238",
+      "asset_guid": "b597f15615fd6ca4094fae3aa4935a30",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8325d4c4-81d2-4a31-940f-6dab1d01ef62",
+      "asset_guid": "65a1e35910b55f148a361e727b88483a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "833fc3ee-98b0-48d7-b870-f327cc86c9dc",
+      "asset_guid": "55c235cc5cf454046b7f3d8d8f625016",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "83571112-bac9-48f6-9e40-67d50afe4911",
+      "asset_guid": "d09014b739be15d43a321f500fa25c1c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "84eafdbc-5479-47b6-9007-a1531950d252",
+      "asset_guid": "5a234e64913ab7c4b8af16026acdb14d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "85fe87ee-e84f-4288-829d-838e16e85d13",
+      "asset_guid": "39cce13fa11d00242af20932ec24f8bb",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "864a0b73-b9bd-4738-a8f2-fb3b5ef4a379",
+      "asset_guid": "6545120b519590d458a5c98f368a906d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8849b870-d41a-4047-95b9-473342542f62",
+      "asset_guid": "67b13e83a3c99964dad51f4b72d2d5a0",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8944aa8e-cb5d-4d4a-b858-a441fe878243",
+      "asset_guid": "56314275df60b9949942a376a706495f",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8b916f68-afab-402a-8042-ebf7fa234a93",
+      "asset_guid": "36db2991f8d0f284e8cdf6268a085dda",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8bf3f19b-3d00-463a-9a94-58e412848365",
+      "asset_guid": "9433b072db36bf1438a13c840c88ca5c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8e7419e7-948a-4207-955b-083156f78a53",
+      "asset_guid": "ea35539330dbd2e49ac6e79a28afcb6e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "8eb26976-a2f7-4782-b66a-8e99d89f1951",
+      "asset_guid": "c67730c903d0ae3469c447b8e9260f8f",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9110be61-c69f-4307-8dbc-3e9447795ffa",
+      "asset_guid": "f6d49895f9598514aa0087e3342a3316",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "918de819-32b8-4144-a55c-321e3be7924c",
+      "asset_guid": "ee4440c390a343e49a7e02520e5119bf",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "925075aa-821b-47d2-bffa-a6ef87daef6a",
+      "asset_guid": "8a20de883a8f7e14eae18bc393a02f96",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9379c092-14e0-480d-9f4b-23bda01bac57",
+      "asset_guid": "3371c4fba09559c4ba0a4751e79d6b7e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "93c93632-4595-4cb4-940b-95cebef0d833",
+      "asset_guid": "550331ba65344c4488a1afe86746f06d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "93ea09ce-bd34-4d2f-a8ae-b96efae41e4e",
+      "asset_guid": "6a4870bf88f529f4dab53dac2e23badd",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "94005600-7b45-4b9c-a8bc-595b69d24ba9",
+      "asset_guid": "2a569b29c3ab1b341b419eb3ea224b8a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "940839f4-d518-4394-a9b3-09fcfa3eeef5",
+      "asset_guid": "169fb59f727a51e49a6e7e704b5677ca",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "950f29c9-c201-492a-a19f-cd3a934f4a24",
+      "asset_guid": "82f6d52c9a617d94e99ddb38739ee3e0",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "961828fd-f1b0-43cb-b173-3606aba9a81e",
+      "asset_guid": "9d040ce454217f9429bf25ee6f460dc2",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9684bb35-8ca0-451a-82d0-af9c9777901c",
+      "asset_guid": "84aa2b23442ad9e43963ff308fef4670",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "98eba11b-4e94-4f58-9586-8c76c851eca3",
+      "asset_guid": "902157e5b4c67a748aaa9bb344ad12bb",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "99a2a398-8862-4ab3-8584-3071ff727ec4",
+      "asset_guid": "e386ce1f6f102f6438f3c647c103ac4f",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9b0bd146-ee44-43de-a8a7-b261746a9086",
+      "asset_guid": "47e2885e220bb234f8f8a6af9a59f486",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9b7fc404-3df6-4e17-9588-f3da45c6229c",
+      "asset_guid": "588c1cb18e7a6ce4b87bd789dfa83e0c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9c44705f-9e15-4403-9f3d-ef8ff521b62e",
+      "asset_guid": "08385b24a3f638d4190456b47006746e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9ce6a019-8306-494e-95dd-f3d54caad942",
+      "asset_guid": "7b309ddb1e012514ab29c04488ffe271",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "9e3eb62a-0074-4c21-bb77-9b4805be3bc7",
+      "asset_guid": "2e2e4a2d0380b394097afe1de16fe9ef",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "a441f056-cb2e-442c-83d1-b24457a6a9b0",
+      "asset_guid": "17c8d396a3a98854196f50eb5eac3ebe",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "a5485d96-4ca2-4660-9627-408aa19ad8ec",
+      "asset_guid": "c296dfe6a69d5024a9320d3d2da2451c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "a81255c0-f7bb-4a06-81eb-429e1469a961",
+      "asset_guid": "bd482d41bfe47ba4fa7dbeb4552685ce",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "a834af97-fe32-4593-b081-07de6bb5395b",
+      "asset_guid": "cd5b565e12f84c54e9844fb62d72443e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "a8d8d073-60c4-4359-a858-2278c0857efb",
+      "asset_guid": "4e7d3e21547c00d499c267303519954c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ab393c28-bf1f-49ed-91dc-bd1ebcb26f44",
+      "asset_guid": "cf962ea41258fcf48935ead852607c76",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ac10c1b1-28c4-4231-935a-d3995d9e8e1b",
+      "asset_guid": "1358fec818ef1294ab44dd1e2581152c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ac5bc864-cf61-4f5d-b8d6-149003b44fad",
+      "asset_guid": "ae728525b5d4b744d9c1f2b2904f6bbc",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "aca4e255-ab38-4bd6-9af2-1691e0b20526",
+      "asset_guid": "be3775471ab8bf94eb615e3f76d56f59",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "adf2d5a1-8c25-44ac-a158-e483e500a598",
+      "asset_guid": "0ecc89a2a33a6384d9ce55ed60bb681d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "af91c49f-ae31-417d-aa60-0ccd13f60d12",
+      "asset_guid": "8a1182f1c03a03a4691a6ec4b0314997",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b062f2a7-c79b-4ee2-a303-cec07d93d97f",
+      "asset_guid": "e54e6c83294f2dc49b10d670bd15598c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b0d54d6f-e771-40ab-bbed-b102d0459718",
+      "asset_guid": "46ccd358d80d68347893c54f8c7f8575",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b3e861ed-2589-48a6-8ef4-e764d90263f1",
+      "asset_guid": "06cf8632141b61d4cb6c064ac2da55f4",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b4318f15-8b73-463b-a6fc-bb5e4b1bc429",
+      "asset_guid": "9d876222e8f0c2844b88b31d11b9ff20",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b4da054d-e6b8-4844-beea-813fa8c7e8e9",
+      "asset_guid": "191563fc6a541f34181fc1d1828b54a7",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b62904d7-eb56-4e6e-a49f-3ea0bef9b688",
+      "asset_guid": "c3324612a846546468c1eda3561ee3c9",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b7f5f122-22d8-4d10-b0bb-950bd33e9f2f",
+      "asset_guid": "6d8c0830d59d77845ac513e07dd629eb",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b88bf7fc-8229-49b9-bfc5-c5b1d066e6af",
+      "asset_guid": "2196fbde4731a284db221e11640ad3ef",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "b9392daa-b3ed-4cae-ad44-af1a659e6495",
+      "asset_guid": "8a6356f89752f4a46b57b9db19d27525",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "bebf5dbc-24c7-44f8-92ff-38e9482a8789",
+      "asset_guid": "091e94d5acab4aa4080b8b9ad5b9fdcb",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "beca930a-6719-4c84-8894-36e077d38dcf",
+      "asset_guid": "35d73c93d2f24cc4ebd52ab151b645a1",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "bf1f9093-43cf-4231-a757-89943298d903",
+      "asset_guid": "155dcfd153cde894caf306488e3c19c8",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c089fe79-0302-4d0b-9e21-275e7bbd3cd0",
+      "asset_guid": "91b427ecebbb9934a84d0a6edfd173ab",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c1da1146-b0e6-4576-a0d0-d70d9883ab77",
+      "asset_guid": "391d91cf5e1b8a642b2c3a9b0c045bef",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c1f9f822-3b23-45b0-a7e6-84f550104dd0",
+      "asset_guid": "b440b622cbeff3742b2d539886191641",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c206fd43-fe05-487a-a94b-b62304217bf8",
+      "asset_guid": "17670b9359632024d90a142fc815ef17",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c34d252d-081e-4014-b165-5d5d9069d01e",
+      "asset_guid": "ff859f2d7342d8f4f902169d0d71bdca",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c422f655-b8ca-416d-936c-87dccd53728b",
+      "asset_guid": "ccc6539dbd131624f893581f1f8192b4",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c4344ae9-585e-45bf-8a26-ae7b7940d1ff",
+      "asset_guid": "d7c83c065bd43bf499bb4cce216a4c28",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "c6bd2438-5040-4214-a0ad-99d4698ef1fa",
+      "asset_guid": "72ba49c4df361434dae330c57cca1725",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "cd2abcd1-f82e-4fd6-a2d5-427055970038",
+      "asset_guid": "b9b50137653232547bf2745c0ad69d39",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "cd747d62-228c-43d7-b762-b27a3af51fd9",
+      "asset_guid": "03727171694422543854039f773bf13c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "cfb8ccd3-506d-49eb-ad32-e317252ef3d4",
+      "asset_guid": "3a991465655a5d4459c6fc49d3b0ac6a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d475e024-e2ad-43e9-9a76-801591756128",
+      "asset_guid": "ea6f110784c976b4b94e9ecc9cb6e795",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d4c27d6e-171d-466d-9622-75a9cb87d0ac",
+      "asset_guid": "43ff6e6d28cbb544484e082095590d5b",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d780d052-c518-4ba1-ab48-698c705f8569",
+      "asset_guid": "3e037c1de796e0644a5db6c25339af55",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d82264ad-dbba-45ba-b676-24df04b49dc8",
+      "asset_guid": "334d5c377ab0a1c47988ab751dda4bf7",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d8a0e99a-f33d-48e6-a43d-0e09873daee0",
+      "asset_guid": "328e96b1e27633c4995d1f25c69e6303",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d8a3a865-5be0-4a73-a797-ab49864f8145",
+      "asset_guid": "e41fc3c99d8be844e879c6bad451a3c2",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "d9e31c17-c1f6-4f46-ae6d-90f53bb48b6e",
+      "asset_guid": "4ff4a3401a4e72343a1d92aa4c9fb66d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "db3a5530-0d97-4708-a23e-c552dd4ba0de",
+      "asset_guid": "883d4a1f64be86b4f8b7e7bfa34eaf04",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "dc69775f-6852-42e1-985a-67fbd6cd5def",
+      "asset_guid": "de9f93b3eac84ff4bb53d4c4e8f07908",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "dd5497a6-b744-4078-b144-4d1a1d058f21",
+      "asset_guid": "99545ca7fcd2fff47855ae2a30cacdea",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "df44a799-b057-462a-a420-96e29f8a13ae",
+      "asset_guid": "2276c7a9b92ed714eb4aaeb52c240a2c",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e1a173d3-a102-4c5a-ab7e-6142be92e6c9",
+      "asset_guid": "fc5c2faecb903e241a4b19d6e3a30ba1",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e52cd886-a787-47d6-bcd4-1429ca81fa3e",
+      "asset_guid": "ac64adf8a721ec449920373df3fdd64d",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e5a9845e-20e2-4bcf-9d35-263997b9c9e6",
+      "asset_guid": "47de6410064998e4cad48393d92bc3a0",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e6ebb9b7-ccfb-4e53-8aa7-77b2eaa17edb",
+      "asset_guid": "3eea8a30bc9ded84a9f15edf1805130a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e7429970-7558-444e-adac-637ec610c9dc",
+      "asset_guid": "77a4882a91a8a8145b21a1b9033a45e8",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e9179d71-f8ab-4243-ab69-ef2777f8151b",
+      "asset_guid": "e7b69ea9171e43c49a4e62f0843a6a31",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "e9f526a3-dbdc-455e-bdad-7b0945674a4d",
+      "asset_guid": "327636e8c867bf942b02c29fa745f5c1",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ea438663-ddf8-415c-83d2-f4afc04f6913",
+      "asset_guid": "d21b5c817d8586842b2e916c3b87db23",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "eaf974cb-d395-4bb6-843c-7d505ff14538",
+      "asset_guid": "cce59b4cd85220244ac12a770342d56a",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ecf91bf3-9db2-4831-9c71-369e03cc0eb4",
+      "asset_guid": "a67a9388ef5cab34aad7e1dbb9516909",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "edb73c0d-0af3-4076-9073-07f57275ec6a",
+      "asset_guid": "2cf8c6a61b7f83a4c8d1d5e61f6bdb99",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ee3dc04f-4664-49bd-a907-ecb643301857",
+      "asset_guid": "3d9dd8fbc8ea35b4b85b9d1ce30481d6",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ef4b68f6-4737-4dbc-9894-3722c3056e36",
+      "asset_guid": "540f7d7086dcf1b4997725f612f47595",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f00104f0-1b5c-4b30-b415-4b5758c6f056",
+      "asset_guid": "8bfac50ee67fbe248aea2ac1895d9648",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f12949d8-12ee-44ac-88a5-7c12fcf85f1a",
+      "asset_guid": "0b331d3479dd4b7489e3f78eb2138d1b",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f20fa70b-831d-4270-ae3b-9dcc7b4f449b",
+      "asset_guid": "36069af0bcd027b4ebcf5e6cc6394200",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f21f087c-a3ab-4f90-b125-5c8e798fd4b0",
+      "asset_guid": "db6888ab2f8e59e409123f26a9efc1e0",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f4393eb3-9ebc-48f0-93d1-1225be70385a",
+      "asset_guid": "9677f295e872394408cd6fd8574a93cf",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f461411e-f761-4b77-9a9b-882ab3897fc5",
+      "asset_guid": "01011401ff0a8654b8c4965eacbec5b3",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f52b51ee-d8b7-4c02-8d4f-4a97c03acce9",
+      "asset_guid": "a238bbda0c3baaf43b1441b5fa48c13e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f843f7de-2e09-4fd6-a76f-8015734c08a6",
+      "asset_guid": "4147bf3f0d7878043a2fbb453fa1ef28",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "f863c5f7-9ec8-4f73-8a06-4e03a38b4ac6",
+      "asset_guid": "2c26c2722e7f61d46a0f9b171c93cccd",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "fbac2ea0-5d25-4cf2-b9b6-0a56b1b2427b",
+      "asset_guid": "2203f640c26779841a98cb0ea0685d79",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "fc4050dc-e550-4c34-8e84-5f6ac85dd398",
+      "asset_guid": "4087ad77ad83bb9498d7cdcc2f2ab107",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "fd31ea30-cee4-48da-acb0-0181ee69074e",
+      "asset_guid": "6741cf353dfcfbf4183eae0e8f97530e",
+      "selection_type": "Top"
+    },
+    {
+      "guid": "ff16635c-dd3d-4053-b4ed-ab82eed88c4d",
+      "asset_guid": "324ef74ce6789ae4495672ece68ab685",
+      "selection_type": "Top"
+    }
+  ],
+  "pets": [
+    {
+      "guid": "7b990312-163e-428e-a4be-531ea50f4458",
+      "name": "Pet_Asteroid Worm",
+      "asset_guid": "7a4246fb568e2524694fbccabe242c4a",
+      "world": "space"
+    },
+    {
+      "guid": "2028b13e-8725-444b-804c-d0201e4db5ff",
+      "name": "Pet_Box Robot",
+      "asset_guid": "1cc53be8cf50b514c8e373e7b69145ce",
+      "world": "space"
+    },
+    {
+      "guid": "f7167669-a432-46b3-a117-ea315de99d47",
+      "name": "Pet_Copter Bot",
+      "asset_guid": "3cc0d6d84511f664ebbc4e6b1cf1def4",
+      "world": "space"
+    },
+    {
+      "guid": "2a875da0-11bc-4659-8873-8ea101adfc75",
+      "name": "Pet_MechaPiranha",
+      "asset_guid": "4e42059078e8a694b8e07eb426ca3fd8",
+      "world": "space"
+    },
+    {
+      "guid": "f8b22ee1-f950-4d92-9a29-b60fd79a338b",
+      "name": "Pet_Robot Butler",
+      "asset_guid": "7c4178679634eea429ec678b4cc5a792",
+      "world": "space"
+    },
+    {
+      "guid": "9fea066a-c0de-4d39-a56f-e3638d252673",
+      "name": "Pet_Void Crystal",
+      "asset_guid": "36317e48fad67d045938fc28b81f8695",
+      "world": "space"
+    },
+    {
+      "guid": "15d5e1e1-2286-49ce-bb7e-294ab6a42180",
+      "name": "Pet_Bee",
+      "asset_guid": "2cd2f469910aeda4db4611f2e2f688ca",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "59f3977e-68d1-440d-80dc-0247daf4c455",
+      "name": "Pet_BigCat",
+      "asset_guid": "4fea16de9d445a545bb29ed25f51dd37",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7119672b-645c-4d5e-a356-c63b6be2223d",
+      "name": "Pet_Burger",
+      "asset_guid": "a06764d7b74071b4ab46a66a5d3713cd",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ed940c83-6fd9-4bad-8cac-1c5360d50281",
+      "name": "Pet_Cat",
+      "asset_guid": "40ae562a140bfd943a5e9eb196702d0f",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "864bc312-4ad2-4061-abc0-dfd38d2e80e1",
+      "name": "Pet_Chicken",
+      "asset_guid": "419a3bc9376dd154cb1f59bb4769de69",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "5eed5bd8-f198-474d-9bb6-94fd9071bbeb",
+      "name": "Pet_Crab",
+      "asset_guid": "9c227a64942c5d64b96bff6cb8afa1ae",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "1c0e9c5d-44f6-42cd-abb6-b15e84ca9473",
+      "name": "Pet_Dino",
+      "asset_guid": "99d349da37a74f84cb14e0180cd7c916",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "275ff6ac-dd0e-4c7f-8074-07a99c4e5985",
+      "name": "Pet_Dog",
+      "asset_guid": "8731418f19963c842803df43f82ee28f",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "99380cb5-5d47-4f7b-af69-d0ad77b2720b",
+      "name": "Pet_DoktorAuge",
+      "asset_guid": "acc9cac39a55bbe46a0961877d8ec1a7",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ead116d5-8b4a-4fbf-8150-00b93f7af5ac",
+      "name": "Pet_FancyChicken",
+      "asset_guid": "7dc71bbfb3ec79946bffbdef100ebaa9",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "fc79489f-58c8-4ecd-a9fe-ea674c969c0b",
+      "name": "Pet_Fish",
+      "asset_guid": "b0a428233aa905c428a9c3afe515ad85",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "82e43be3-9a02-4bb6-8cea-5b9f4e8ae012",
+      "name": "Pet_Fish_Tang",
+      "asset_guid": "d3338ddec5dca024fb0f54e46e97a621",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "456a045e-09ca-4e19-aebf-a5fe50298f53",
+      "name": "Pet_Frog",
+      "asset_guid": "071d35d403b686c4e95034553af7593f",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "67a3e2d5-8cd1-417e-beed-70442ed79da3",
+      "name": "Pet_Gemmy",
+      "asset_guid": "051cb2b1d80687e40aa370f45366a5ad",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "8fa92079-f006-4997-aba3-7fad5a838d1b",
+      "name": "Pet_Ghost",
+      "asset_guid": "8aff9924ab9f60b4fbec9aa817908995",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "192e2a3f-bb41-40a6-946a-9d22ad267a37",
+      "name": "Pet_Gnome",
+      "asset_guid": "9088f234d3c6f45468a7d7f5dfcb3212",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "ec9b1242-5454-48f2-a4cd-8746e5770d40",
+      "name": "Pet_Golfball",
+      "asset_guid": "efb598b9320d71f4c94dfb092c7a6465",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "6da3f52d-4b16-4e32-b0b2-5a1ee8104f2a",
+      "name": "Pet_HedgeHog",
+      "asset_guid": "4e4702796de824b448e0b071230b0f6d",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "9c84f9db-bdf4-4491-9025-5740a03d208f",
+      "name": "Pet_Ninja",
+      "asset_guid": "0f1139abd2829a84e8272d690ca40204",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "270e8ce6-32b9-45ab-9100-444182c43706",
+      "name": "Pet_OutletMonster",
+      "asset_guid": "4c0c3019ae0f63442bec5ffbb955d8db",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "7242f3ec-b32a-427b-870c-40b8d4e35790",
+      "name": "Pet_Parrot",
+      "asset_guid": "af4eaf18e6c8f9445b640f79d86694aa",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "e81c553f-258a-4ee8-975d-0637171cd441",
+      "name": "Pet_Penguin",
+      "asset_guid": "7287ee83862b9ae49aa481dfe23a109b",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "2d518e0b-c8b9-4597-a0e3-f36cd810a13d",
+      "name": "Pet_Rabbit",
+      "asset_guid": "7844bab6477e99a4eb109c6d9d04d7c1",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "16112018-f4e2-4f1e-85a0-1c52abe7ecfc",
+      "name": "Pet_Snail",
+      "asset_guid": "b2915d0013f45b4468d4e5261423cbb7",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "eacb546e-955a-4b9d-9c92-7c5096ba1f80",
+      "name": "Pet_Snake",
+      "asset_guid": "870d7d6eeb832cf46b47ffb810ca0bc0",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "5e9d9d0a-dd85-4333-a65a-db983b80163b",
+      "name": "Pet_Starfish",
+      "asset_guid": "0c8dc6ef25d07ab4aa9fac6d70cb103f",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "4daf7f55-20e1-431d-adba-eb72c8bd7dab",
+      "name": "Pet_TopHat",
+      "asset_guid": "60f5268ce6ca6cc408d3cee32a23c102",
+      "world": "wobbly_island"
+    },
+    {
+      "guid": "a5aa1c42-9b2a-46e2-b070-a04d269524fa",
+      "name": "Pet_ToxicWasteMonster",
+      "asset_guid": "25bd52fadabb8264ead4ff7a3cea19d3",
+      "world": "wobbly_island"
+    }
+  ],
+  "default_clothing_asset_guids": [
+    "2cf8c6a61b7f83a4c8d1d5e61f6bdb99",
+    "39b14cf11a7dd9c4fbe07827c9fb1bf8",
+    "9c2b966225897454fa42cb740a46c09a"
+  ]
+}
