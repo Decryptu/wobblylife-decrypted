@@ -3,155 +3,497 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Wobbly Life Decrypted: Archipelago 0.6.8+ multiworld randomizer, BepInEx 5 x64 client mod, PopTracker pack, interactive setup clipboard, and YAML job board." />
   <title>Wobbly Life Decrypted — Archipelago Player Hub</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <span class="badge">Archipelago 0.6.8+ • BepInEx 5 x64</span>
-      <h1>Wobbly Life Decrypted</h1>
-      <p class="subtitle">
-        Multiworld randomizer for <em>Wobbly Life</em> with isolated Archipelago saves, optional Space expansion,
-        in-game chat &amp; <code>!hint</code> overlay, DeathLink, and PopTracker auto-tracking.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="#yaml">YAML Generator</a>
-        <a class="btn" href="#setup">Setup Checklist</a>
-        <a class="btn" href="#logic">Catalog &amp; Logic</a>
-        <a class="btn" href="https://github.com/Decryptu/wobblylife-decrypted/releases" target="_blank" rel="noopener">Releases</a>
-      </div>
+  <!-- Sticky Wobbly Town Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="./assets/logo.svg" alt="Wobbly wearing a propeller hat" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-title">Wobbly Life</span>
+          <span class="brand-sub">DECRYPTED</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#setup">Setup Guide</a>
+        <a href="#yaml">YAML Job Board</a>
+        <a href="#guide">World &amp; Logic</a>
+        <a class="nav-release" href="https://github.com/Decryptu/wobblylife-decrypted/releases" target="_blank" rel="noopener">v1.1.0 Releases</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section id="setup" class="card">
-      <h2>Setup Checklist</h2>
-      <p class="muted">Progress is saved locally in your browser. Your vanilla Wobbly Life saves are never overwritten.</p>
-      <ul class="checklist" id="checklist">
-        <li><label><input type="checkbox" data-step="bepinex" /> Install <strong>BepInEx 5 x64</strong> into your Steam <em>Wobbly Life</em> directory.</label></li>
-        <li><label><input type="checkbox" data-step="plugin" /> Extract <code>WobblyLifeDecrypted</code> into <code>BepInEx/plugins/WobblyLifeDecrypted/</code>.</label></li>
-        <li><label><input type="checkbox" data-step="apworld" /> Copy <code>wobbly_life.apworld</code> into Archipelago <code>custom_worlds/</code> (0.6.8+).</label></li>
-        <li><label><input type="checkbox" data-step="yaml" /> Generate your player YAML below and roll your multiworld seed.</label></li>
-        <li><label><input type="checkbox" data-step="connect" /> Launch <em>Wobbly Life</em>, press <code>F8</code> on the Main Menu, connect, and play on the isolated AP save.</label></li>
-      </ul>
-    </section>
+  <!-- Wobbly Island Title Screen Hero -->
+  <section id="top" class="hero" aria-label="Wobbly Life Decrypted Title Screen">
+    <div class="cloud cloud-1" aria-hidden="true"></div>
+    <div class="cloud cloud-2" aria-hidden="true"></div>
+    <div class="cloud cloud-3" aria-hidden="true"></div>
 
-    <section id="yaml" class="card">
-      <h2>YAML Generator</h2>
-      <div class="presets">
-        <button type="button" class="btn small" data-preset="casual">Wobbly Island Casual</button>
-        <button type="button" class="btn small" data-preset="space">Full Wobbly + Space</button>
-        <button type="button" class="btn small" data-preset="museum">Museum Curator</button>
-      </div>
-
-      <div class="grid">
-        <div class="form-col">
-          <label>Player Slot Name <input id="slotName" type="text" value="WobblyPlayer" /></label>
-          <label>Goal
-            <select id="goal">
-              <option value="present_hunt">Present Hunt</option>
-              <option value="museum_curator">Museum Curator</option>
-              <option value="job_master">Job Master</option>
-              <option value="mansion_owner">Mansion Owner</option>
-              <option value="void_boss">Void Boss (Space)</option>
-              <option value="all_rounder">All-Rounder</option>
-            </select>
-          </label>
-          <label class="inline"><input id="includeSpace" type="checkbox" /> Include Space Content (+Space License)</label>
-          <label>Present Checks
-            <select id="presentsMode">
-              <option value="off">Off</option>
-              <option value="milestones" selected>Milestones (10%–100%)</option>
-              <option value="all">All Individual Presents (120 / 171)</option>
-            </select>
-          </label>
-          <label>Museum Checks
-            <select id="museumMode">
-              <option value="off">Off</option>
-              <option value="collections_only" selected>Collections Only (13 / 16)</option>
-              <option value="artifacts_and_collections">Artifacts + Collections (68 / 83)</option>
-            </select>
-          </label>
-          <label>Job Checks
-            <select id="jobsMode">
-              <option value="off">Off</option>
-              <option value="unique_jobs" selected>Unique Jobs (27 / 36)</option>
-              <option value="all_dispensors">All Job Kiosks (48 / 58)</option>
-            </select>
-          </label>
-          <label class="inline"><input id="includeMissions" type="checkbox" checked /> Include Quests &amp; Secret Missions</label>
-          <label>House Checks
-            <select id="housesMode">
-              <option value="off">Off</option>
-              <option value="affordable" selected>Affordable (&lt;= $2,000)</option>
-              <option value="all">All Houses (incl. Mansions)</option>
-            </select>
-          </label>
-          <label class="inline"><input id="includeFishing" type="checkbox" /> Include Fishing Areas</label>
-          <label class="inline"><input id="includeSecrets" type="checkbox" checked /> Include Counter Secrets (Snowmen, Toxic Barrels, Candy Canes)</label>
-          <label class="inline"><input id="includeShops" type="checkbox" checked /> Include Shop Milestones</label>
-          <label>Present Goal Count <input id="presentGoalCount" type="number" min="10" max="171" value="40" /></label>
-          <label>Museum Collections Goal <input id="museumGoalCollections" type="number" min="1" max="16" value="6" /></label>
-          <label>Unique Jobs Goal <input id="jobGoalCount" type="number" min="5" max="36" value="15" /></label>
-          <label>Starting Cash ($) <input id="startingCash" type="number" min="0" max="2000" step="50" value="200" /></label>
-          <label>Trap Percentage (%) <input id="trapPercentage" type="number" min="0" max="30" value="0" /></label>
-          <label class="inline"><input id="gateVehicles" type="checkbox" /> Gate Vehicle Categories by License</label>
-          <label class="inline"><input id="energyLink" type="checkbox" /> Enable EnergyLink (Shared Cash Pool)</label>
-          <label class="inline"><input id="deathLink" type="checkbox" /> Enable DeathLink</label>
-          <label>DeathLink Mode
-            <select id="deathLinkMode">
-              <option value="respawn" selected>Respawn (Kill)</option>
-              <option value="knockout">Knockout (Ragdoll)</option>
-            </select>
-          </label>
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="hero-pills">
+          <span class="pill pill-yellow">Archipelago 0.6.8+</span>
+          <span class="pill pill-green">BepInEx 5 x64</span>
+          <span class="pill pill-red">Vanilla Saves Safe</span>
         </div>
 
-        <div class="preview-col">
-          <pre id="yamlPreview"></pre>
-          <div class="actions">
-            <button type="button" class="btn primary" id="downloadBtn">Download .yaml</button>
-            <button type="button" class="btn" id="copyBtn">Copy YAML</button>
+        <h1 class="game-title">
+          <span class="title-line-1">WOBBLY LIFE</span>
+          <span class="title-line-2">DECRYPTED</span>
+        </h1>
+
+        <p class="hero-lede">
+          Turn Wobbly Island (and Space!) into an Archipelago multiworld randomizer.
+          Hunt <strong>171 presents</strong>, finish jobs, build museum collections, dodge ragdoll traps, and track every check with an in-game <strong>3D waypoint compass</strong> — without ever touching your vanilla saves.
+        </p>
+
+        <!-- Wobbly Main Menu Button Stack -->
+        <div class="menu-stack">
+          <a class="wbtn wbtn-green" href="#setup">
+            <span class="wbtn-icon" aria-hidden="true">▶</span>
+            <span>Start Setup Clipboard</span>
+          </a>
+          <a class="wbtn wbtn-yellow" href="#yaml">
+            <span class="wbtn-icon" aria-hidden="true">📋</span>
+            <span>Open YAML Job Board</span>
+          </a>
+          <a class="wbtn wbtn-blue" href="#guide">
+            <span class="wbtn-icon" aria-hidden="true">🗺️</span>
+            <span>Island &amp; Space Logic</span>
+          </a>
+          <a class="wbtn wbtn-red" href="https://github.com/Decryptu/wobblylife-decrypted/releases" target="_blank" rel="noopener">
+            <span class="wbtn-icon" aria-hidden="true">📦</span>
+            <span>Download v1.1.0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Playful Wobbly Citizen ID Card -->
+      <div class="hero-right">
+        <button type="button" class="citizen-card" id="boopCard" aria-label="Boop the Wobbly mascot">
+          <div class="citizen-header">
+            <span>WOBBLY ISLAND ID</span>
+            <span class="citizen-stamp">VERIFIED</span>
           </div>
-          <p class="muted" id="copyStatus"></p>
+          <div class="citizen-body">
+            <div class="mascot-ring">
+              <img src="./assets/logo.svg" alt="Goofy yellow Wobbly head wearing a propeller hat" width="132" height="132" />
+            </div>
+            <div class="citizen-name">Wobbly Player</div>
+            <div class="citizen-quip" id="citizenQuip">Press F8 in-game to connect!</div>
+          </div>
+          <div class="citizen-stats">
+            <div><strong>171</strong><span>Presents</span></div>
+            <div><strong>58</strong><span>Job Kiosks</span></div>
+            <div><strong>33</strong><span>Houses</span></div>
+          </div>
+          <div class="citizen-footer">Click to wobble!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sunny Wobbly Island Rolling Hills Divider -->
+    <svg class="hills-divider" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,74 C240,18 480,104 740,56 C1020,4 1240,86 1440,44 L1440,110 L0,110 Z" fill="#68D457" />
+      <path d="M0,88 C280,44 560,112 880,68 C1160,30 1320,84 1440,66 L1440,110 L0,110 Z" fill="#55C646" />
+      <path d="M0,102 C360,76 720,116 1080,88 C1260,74 1360,94 1440,92 L1440,110 L0,110 Z" fill="#FFFDF5" />
+    </svg>
+  </section>
+
+  <main class="container main-content">
+    <!-- SECTION 1: INTERACTIVE SETUP CLIPBOARD -->
+    <section id="setup" class="clipboard-section" aria-labelledby="setup-heading">
+      <div class="clipboard-clip" aria-hidden="true">
+        <div class="clip-hole"></div>
+      </div>
+
+      <div class="clipboard-paper">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-green">Step-by-Step Guide</span>
+            <h2 id="setup-heading">Wobbly Island Setup Clipboard</h2>
+            <p class="section-desc">
+              Pick how you are playing below — your checklist updates automatically and saves in this browser.
+              Archipelago saves live in <code>&lt;SteamId&gt;_Archipelago/&lt;slotKey&gt;/</code> so vanilla saves are never overwritten.
+            </p>
+          </div>
+          <div class="progress-box" aria-live="polite">
+            <div class="progress-label">
+              <span>Checklist Progress</span>
+              <strong id="setupProgressText">0 / 0</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="setupProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role & Options Decision Bar -->
+        <div class="wizard-controls">
+          <fieldset class="role-picker">
+            <legend>How are you playing?</legend>
+            <div class="role-grid">
+              <label class="role-card">
+                <input type="radio" name="setupRole" value="join" checked />
+                <span class="role-card-inner">
+                  <strong>Joining a Multiworld</strong>
+                  <small>A friend hosts the seed and gives you the room address.</small>
+                </span>
+              </label>
+              <label class="role-card">
+                <input type="radio" name="setupRole" value="host" />
+                <span class="role-card-inner">
+                  <strong>Hosting a Multiworld</strong>
+                  <small>You install <code>wobbly_life.apworld</code>, roll the seed, and host.</small>
+                </span>
+              </label>
+              <label class="role-card">
+                <input type="radio" name="setupRole" value="solo" />
+                <span class="role-card-inner">
+                  <strong>Playing Solo</strong>
+                  <small>Generate your own single-player seed and host locally.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="toggle-chip">
+            <input type="checkbox" id="setupUseTracker" />
+            <span>Also setting up <strong>PopTracker</strong> map auto-tracking</span>
+          </label>
+        </div>
+
+        <ol class="setup-steps" id="setupStepsList"></ol>
+
+        <div class="clipboard-actions">
+          <button type="button" class="wbtn wbtn-small wbtn-outline" id="resetChecklistBtn">Reset Checkmarks</button>
+          <a class="wbtn wbtn-small wbtn-yellow" href="#yaml">Jump to YAML Job Board →</a>
         </div>
       </div>
     </section>
 
-    <section id="logic" class="card">
-      <h2>Catalog &amp; Region Logic Reference</h2>
-      <div class="grid">
+    <!-- SECTION 2: YAML JOB BOARD -->
+    <section id="yaml" class="job-board" aria-labelledby="yaml-heading">
+      <div class="board-header">
         <div>
-          <h3>Verified World Catalog</h3>
-          <ul class="checklist">
-            <li><strong>171</strong> Hidden Presents (120 Wobbly Island + 51 Space)</li>
-            <li><strong>16</strong> Museum Collections (<strong>67</strong> unique artifacts)</li>
-            <li><strong>58</strong> Job Kiosks (48 Wobbly Island + 10 Space)</li>
-            <li><strong>94</strong> Playable Missions &amp; Secrets</li>
-            <li><strong>33</strong> Buyable Houses &amp; Mansions (with 3D compass coordinates)</li>
-            <li><strong>117</strong> Vehicles, <strong>671</strong> Clothing Pieces, <strong>34</strong> Pets</li>
-          </ul>
+          <span class="eyebrow eyebrow-yellow">Wobbly Job Board</span>
+          <h2 id="yaml-heading">Archipelago YAML Generator</h2>
+          <p class="board-desc">Stamp a preset or customize your pools, goal counts, EnergyLink, and DeathLink — then download your ready-to-roll <code>.yaml</code>.</p>
         </div>
+        <div class="check-meter" aria-live="polite">
+          <span class="meter-label">Estimated Checks</span>
+          <strong class="meter-value" id="estimatedChecks">~124</strong>
+          <span class="meter-sub" id="estimatedScope">Wobbly Island</span>
+        </div>
+      </div>
+
+      <!-- Preset Stamps -->
+      <div class="preset-bar" role="group" aria-label="YAML Presets">
+        <span class="preset-label">Quick Presets:</span>
+        <button type="button" class="stamp-btn" data-preset="casual">🌴 Island Casual</button>
+        <button type="button" class="stamp-btn" data-preset="space">🚀 Full Wobbly + Space</button>
+        <button type="button" class="stamp-btn" data-preset="museum">🦕 Museum Curator</button>
+        <button type="button" class="stamp-btn" data-preset="allrounder">🏆 All-Rounder</button>
+      </div>
+
+      <div class="board-grid">
+        <!-- Left: Pinned Paper Form -->
+        <div class="paper-slip">
+          <div class="pin pin-red" aria-hidden="true"></div>
+
+          <div class="form-group">
+            <h3>1. Player &amp; Goal</h3>
+            <div class="field-row">
+              <label class="field">
+                <span>Player Slot Name</span>
+                <input id="slotName" type="text" value="WobblyPlayer" maxlength="32" />
+              </label>
+              <label class="field">
+                <span>Victory Goal</span>
+                <select id="goal">
+                  <option value="present_hunt">Present Hunt</option>
+                  <option value="museum_curator">Museum Curator</option>
+                  <option value="job_master">Job Master</option>
+                  <option value="mansion_owner">Mansion Owner</option>
+                  <option value="void_boss">Void Boss (Space)</option>
+                  <option value="all_rounder">All-Rounder</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="switch-row">
+              <input id="includeSpace" type="checkbox" />
+              <span><strong>Include Space Content</strong> <small>(+Space License, Space presents, jobs, quests &amp; Void Boss)</small></span>
+            </label>
+
+            <div class="field-row field-row-3">
+              <label class="field">
+                <span>Present Goal</span>
+                <input id="presentGoalCount" type="number" min="10" max="171" value="40" />
+              </label>
+              <label class="field">
+                <span>Museum Goal</span>
+                <input id="museumGoalCollections" type="number" min="1" max="16" value="6" />
+              </label>
+              <label class="field">
+                <span>Jobs Goal</span>
+                <input id="jobGoalCount" type="number" min="5" max="36" value="15" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>2. Location Check Pools</h3>
+            <div class="field-row">
+              <label class="field">
+                <span>Present Checks</span>
+                <select id="presentsMode">
+                  <option value="off">Off</option>
+                  <option value="milestones" selected>Milestones (10%–100%)</option>
+                  <option value="all">All Individual Presents (120 / 171)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Museum Checks</span>
+                <select id="museumMode">
+                  <option value="off">Off</option>
+                  <option value="collections_only" selected>Collections Only (13 / 16)</option>
+                  <option value="artifacts_and_collections">Artifacts + Collections (68 / 83)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Job Checks</span>
+                <select id="jobsMode">
+                  <option value="off">Off</option>
+                  <option value="unique_jobs" selected>Unique Jobs (37 / 47)</option>
+                  <option value="all_dispensors">All Job Kiosks (48 / 58)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>House Checks</span>
+                <select id="housesMode">
+                  <option value="off">Off</option>
+                  <option value="affordable" selected>Affordable (&lt;= $2,000)</option>
+                  <option value="all">All Houses (incl. Mansions)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="checks-grid">
+              <label class="switch-row">
+                <input id="includeMissions" type="checkbox" checked />
+                <span>Quests &amp; Secret Missions</span>
+              </label>
+              <label class="switch-row">
+                <input id="includeSecrets" type="checkbox" checked />
+                <span>Counter Secrets (Snowmen, Barrels, Canes)</span>
+              </label>
+              <label class="switch-row">
+                <input id="includeShops" type="checkbox" checked />
+                <span>Shop Purchase Milestones</span>
+              </label>
+              <label class="switch-row">
+                <input id="includeFishing" type="checkbox" />
+                <span>Fishing Book Areas</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3>3. QoL, Economy &amp; Chaos</h3>
+            <div class="field-row">
+              <label class="field">
+                <span>Starting Cash ($)</span>
+                <input id="startingCash" type="number" min="0" max="2000" step="50" value="200" />
+              </label>
+              <label class="field">
+                <span>Trap Percentage (%)</span>
+                <input id="trapPercentage" type="number" min="0" max="30" value="0" />
+              </label>
+            </div>
+
+            <div class="checks-grid">
+              <label class="switch-row">
+                <input id="gateVehicles" type="checkbox" />
+                <span>Gate Telephone Box Vehicles by License</span>
+              </label>
+              <label class="switch-row">
+                <input id="energyLink" type="checkbox" />
+                <span>EnergyLink Shared Cash Pool ($1 = 100 MJ)</span>
+              </label>
+              <label class="switch-row">
+                <input id="deathLink" type="checkbox" />
+                <span>Enable DeathLink</span>
+              </label>
+            </div>
+
+            <label class="field" id="deathLinkModeWrap">
+              <span>DeathLink Mode</span>
+              <select id="deathLinkMode">
+                <option value="respawn" selected>Respawn (Kill)</option>
+                <option value="knockout">Knockout (Ragdoll)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right: YAML Receipt Slip -->
+        <div class="yaml-slip">
+          <div class="pin pin-blue" aria-hidden="true"></div>
+          <div class="yaml-slip-head">
+            <span class="yaml-filename" id="yamlFilename">WobblyPlayer_WobblyLife.yaml</span>
+            <span class="yaml-badge">AP 0.6.8+</span>
+          </div>
+          <pre id="yamlPreview" aria-label="Generated YAML preview"></pre>
+          <div class="yaml-actions">
+            <button type="button" class="wbtn wbtn-green" id="downloadBtn">⬇ Download .yaml</button>
+            <button type="button" class="wbtn wbtn-yellow" id="copyBtn">📋 Copy YAML</button>
+          </div>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ISLAND & SPACE FIELD GUIDE -->
+    <section id="guide" class="guide-section" aria-labelledby="guide-heading">
+      <div class="section-head">
         <div>
-          <h3>Region Access Rules</h3>
-          <ul class="checklist">
-            <li><strong>Wobbly Island:</strong> Open from start (jobs, early presents, early quests, affordable houses).</li>
-            <li><strong>Aerial &amp; Heights:</strong> Any of Jetpack, Propeller Hat, Parachute, Cloud Pack, Helicopter, or Plane.</li>
-            <li><strong>Underground &amp; Secrets:</strong> Headlamp, Jetpack, or Propeller Hat.</li>
-            <li><strong>Space:</strong> Requires <code>Space License</code> (enforced at rocket transition).</li>
-            <li><strong>Deep Space &amp; Void:</strong> <code>Space License</code> + <code>Spaceship License</code> + Robot Flight or Alien Gravity Suit.</li>
-          </ul>
+          <span class="eyebrow eyebrow-blue">World Atlas &amp; Rules</span>
+          <h2 id="guide-heading">Catalog &amp; Region Logic</h2>
+          <p class="section-desc">Every check is extracted directly from Wobbly Life's verified Unity GUIDs. Switch between Wobbly Island and the Space Sector to inspect logic rules.</p>
+        </div>
+        <div class="world-tabs" role="tablist" aria-label="World filter">
+          <button type="button" class="world-tab is-active" role="tab" aria-selected="true" data-world="island">🌴 Wobbly Island</button>
+          <button type="button" class="world-tab" role="tab" aria-selected="false" data-world="space">🚀 Space Sector</button>
+        </div>
+      </div>
+
+      <!-- Catalog Counter Strip -->
+      <div class="catalog-strip">
+        <div class="stat-tile tile-red"><strong>171</strong><span>Hidden Presents</span><small>120 Island + 51 Space</small></div>
+        <div class="stat-tile tile-yellow"><strong>16</strong><span>Museum Sets</span><small>67 unique artifacts</small></div>
+        <div class="stat-tile tile-green"><strong>58</strong><span>Job Kiosks</span><small>47 unique job families</small></div>
+        <div class="stat-tile tile-blue"><strong>94</strong><span>Missions &amp; Quests</span><small>77 playable checks</small></div>
+        <div class="stat-tile tile-purple"><strong>33</strong><span>Buyable Houses</span><small>incl. 4 Mansions</small></div>
+        <div class="stat-tile tile-teal"><strong>822</strong><span>Unlockables</span><small>671 clothes · 117 vehicles · 34 pets</small></div>
+      </div>
+
+      <!-- Island Regions Panel -->
+      <div class="region-panel" id="panel-island">
+        <div class="region-card">
+          <div class="region-title">
+            <span class="region-dot dot-green"></span>
+            <h3>Wobbly Island (Open Start)</h3>
+          </div>
+          <p>Accessible from minute one: town jobs, early hidden presents, starter quests, shop milestones, fishing areas, and affordable houses (&lt;= $2,000).</p>
+          <div class="req-badges"><span class="req-pill req-free">No Items Required</span></div>
+        </div>
+
+        <div class="region-card">
+          <div class="region-title">
+            <span class="region-dot dot-blue"></span>
+            <h3>Aerial &amp; Heights</h3>
+          </div>
+          <p>High-altitude presents (<code>y &gt;= 120</code>), Observatory, Weather Station, Air Rescue, and UFO quests.</p>
+          <div class="req-badges">
+            <span class="req-label">Any 1 of:</span>
+            <span class="req-pill">Jetpack</span>
+            <span class="req-pill">Propeller Hat</span>
+            <span class="req-pill">Parachute</span>
+            <span class="req-pill">Cloud Pack</span>
+            <span class="req-pill">Helicopter License</span>
+            <span class="req-pill">Plane License</span>
+          </div>
+        </div>
+
+        <div class="region-card">
+          <div class="region-title">
+            <span class="region-dot dot-amber"></span>
+            <h3>Underground &amp; Secrets</h3>
+          </div>
+          <p>Subterranean presents (<code>y &lt;= -15</code>), Sewers, Haunted Cave, Ancient Trials, Jelly Man Basement, and 50 Toxic Waste Barrels.</p>
+          <div class="req-badges">
+            <span class="req-label">Any 1 of:</span>
+            <span class="req-pill">Headlamp</span>
+            <span class="req-pill">Jetpack</span>
+            <span class="req-pill">Propeller Hat</span>
+          </div>
+        </div>
+
+        <div class="region-card">
+          <div class="region-title">
+            <span class="region-dot dot-red"></span>
+            <h3>Real Estate &amp; Mansions</h3>
+          </div>
+          <p>Luxury homes over $2,000, Island Mansions, and Country Manor for the <code>mansion_owner</code> goal.</p>
+          <div class="req-badges">
+            <span class="req-label">Requires:</span>
+            <span class="req-pill">Any Aerial Item</span>
+            <span class="req-or">or</span>
+            <span class="req-pill">Speedboat License</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Space Regions Panel -->
+      <div class="region-panel panel-space" id="panel-space" hidden>
+        <div class="region-card space-card">
+          <div class="region-title">
+            <span class="region-dot dot-cyan"></span>
+            <h3>Space — Station &amp; Jobs</h3>
+          </div>
+          <p>Enforced directly at the rocket transition! Includes Space Station jobs, Space Museum collections, Space fishing, and starter Space presents.</p>
+          <div class="req-badges">
+            <span class="req-label">Requires:</span>
+            <span class="req-pill req-space">Space License</span>
+          </div>
+        </div>
+
+        <div class="region-card space-card">
+          <div class="region-title">
+            <span class="region-dot dot-magenta"></span>
+            <h3>Space — Deep Space &amp; Void</h3>
+          </div>
+          <p>Asteroid Mining, Lost Space Station, Robot Factory, Space Bug Nest, Space Mansion, and the <strong>Space Void Plant Boss</strong> goal.</p>
+          <div class="req-badges">
+            <span class="req-label">Requires:</span>
+            <span class="req-pill req-space">Space License</span>
+            <span class="req-plus">+</span>
+            <span class="req-pill req-space">Spaceship License</span>
+            <span class="req-plus">+</span>
+            <span class="req-pill req-space">Robot Flight or Alien Gravity Suit</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      Wobbly Life Decrypted • Open-source Archipelago randomizer • Vanilla saves stay strictly isolated.
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/favicon.svg" alt="" width="24" height="24" />
+        <strong>Wobbly Life Decrypted</strong>
+      </div>
+      <p>Open-source Archipelago randomizer &amp; BepInEx 5 x64 mod · Not affiliated with RubberBandGames · Vanilla saves stay strictly isolated.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Decryptu/wobblylife-decrypted" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Decryptu/wobblylife-decrypted/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://archipelago.gg" target="_blank" rel="noopener">Archipelago</a>
+      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
