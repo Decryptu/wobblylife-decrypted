@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace WobblyLifeDecrypted.Core
 {
@@ -14,6 +15,32 @@ namespace WobblyLifeDecrypted.Core
         private readonly System.Random _rng = new System.Random();
 
         internal static bool SuppressOutgoingDeathLink { get; private set; }
+
+        // Verified BuyableHouse GUIDs from data/world_catalog.json
+        private static readonly Dictionary<long, (string SceneName, Guid HouseGuid, bool IsMansion)> HouseDeeds =
+            new Dictionary<long, (string, Guid, bool)>
+            {
+                [IdSpace.DeedCozyApartment] = ("WobblyIsland", new Guid("b772e6c4-e169-491e-befa-484d4f1f62e7"), false),
+                [IdSpace.DeedMountainCabin] = ("WobblyIsland", new Guid("5cdd6eff-5406-402b-b7e0-a26bb62199e3"), false),
+                [IdSpace.DeedBeachHouse] = ("WobblyIsland", new Guid("9d0dfc43-668d-45b8-9cad-1954167cb5b8"), false),
+                [IdSpace.DeedIslandMansion] = ("WobblyIsland", new Guid("45150353-0ad8-4ae5-a4a1-286cbf943eae"), true),
+                [IdSpace.DeedSpaceHotelSuite] = ("Space", new Guid("b33e9efe-9315-48f8-8e26-4ad287968a47"), false),
+                [IdSpace.DeedSpaceMansion] = ("Space", new Guid("a7fbdc13-0591-4012-b60c-163c52fb0d31"), true),
+            };
+
+        // Verified PetAssetReference GUIDs from data/world_catalog.json
+        private static readonly Dictionary<long, Guid> PetUnlocks = new Dictionary<long, Guid>
+        {
+            [IdSpace.PetGhost] = new Guid("8fa92079-f006-4997-aba3-7fad5a838d1b"),
+            [IdSpace.PetFrog] = new Guid("456a045e-09ca-4e19-aebf-a5fe50298f53"),
+            [IdSpace.PetDino] = new Guid("1c0e9c5d-44f6-42cd-abb6-b15e84ca9473"),
+            [IdSpace.PetBee] = new Guid("15d5e1e1-2286-49ce-bb7e-294ab6a42180"),
+            [IdSpace.PetNinja] = new Guid("9c84f9db-bdf4-4491-9025-5740a03d208f"),
+            [IdSpace.PetToxicWasteMonster] = new Guid("a5aa1c42-9b2a-46e2-b070-a04d269524fa"),
+            [IdSpace.PetRobotButler] = new Guid("f8b22ee1-f950-4d92-9a29-b60fd79a338b"),
+            [IdSpace.PetCopterBot] = new Guid("f7167669-a432-46b3-a117-ea315de99d47"),
+            [IdSpace.PetVoidCrystal] = new Guid("9fea066a-c0de-4d39-a56f-e3638d252673"),
+        };
 
         public ItemGrantService(ApSessionManager session)
         {
@@ -101,13 +128,25 @@ namespace WobblyLifeDecrypted.Core
 
         private void ApplyItem(PlayerController controller, ReceivedItemEvent ev, bool isNew)
         {
+            if (HouseDeeds.TryGetValue(ev.ItemId, out var deed))
+            {
+                GrantHouseDeed(controller, deed.SceneName, deed.HouseGuid, deed.IsMansion);
+                return;
+            }
+
+            if (PetUnlocks.TryGetValue(ev.ItemId, out var petGuid))
+            {
+                GrantPet(controller, petGuid);
+                return;
+            }
+
             switch (ev.ItemId)
             {
                 case IdSpace.SpaceLicense:
                     ApSaveContext.State.HasSpaceLicense = true;
                     break;
 
-                // Traversal abilities (tracked persistently in UnlockedAbilities for AccessGatePatches)
+                // Traversal abilities & vehicle licenses (enforced in AccessGatePatches)
                 case IdSpace.Jetpack:
                 case IdSpace.PropellerHat:
                 case IdSpace.Parachute:
@@ -120,9 +159,6 @@ namespace WobblyLifeDecrypted.Core
                 case IdSpace.RobotFlightSuit:
                 case IdSpace.AlienGravitySuit:
                 case IdSpace.MiningDrillSuit:
-                    ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
-                    break;
-
                 case IdSpace.HelicopterLicense:
                 case IdSpace.PlaneLicense:
                 case IdSpace.SpeedboatLicense:
@@ -132,13 +168,7 @@ namespace WobblyLifeDecrypted.Core
                     ApSaveContext.State.UnlockedAbilities.Add(ev.ItemName);
                     break;
 
-                case IdSpace.DeedIslandMansion:
-                case IdSpace.DeedSpaceMansion:
-                    ApSaveContext.State.OwnsMansion = true;
-                    _session.EvaluateGoalProgress();
-                    break;
-
-                // Consumable currency & traps only apply for strictly new item indices
+                // Consumable currency, random unlocks, & traps only apply for strictly new indices
                 case IdSpace.Cash100:
                     if (isNew) GrantMoney(controller, 100);
                     break;
@@ -157,17 +187,87 @@ namespace WobblyLifeDecrypted.Core
                 case IdSpace.SpaceCredits500:
                     if (isNew) GrantSpaceCredits(controller, 500);
                     break;
+                case IdSpace.RandomOutfitPiece:
+                    if (isNew) GrantRandomClothing(controller);
+                    break;
+                case IdSpace.RandomVehicleUnlock:
+                    if (isNew) GrantMoney(controller, 350);
+                    break;
 
                 case IdSpace.TrapRagdoll:
+                case IdSpace.TrapTinyWobbly:
+                case IdSpace.TrapGravityFlip:
                     if (isNew) ApplyRagdollTrap(controller);
                     break;
                 case IdSpace.TrapTaxAudit:
                     if (isNew) ApplyTaxAuditTrap(controller);
                     break;
-                case IdSpace.TrapTinyWobbly:
-                case IdSpace.TrapGravityFlip:
-                    if (isNew) ApplyRagdollTrap(controller);
-                    break;
+            }
+        }
+
+        private void GrantHouseDeed(PlayerController controller, string sceneName, Guid houseGuid, bool isMansion)
+        {
+            if (isMansion)
+            {
+                ApSaveContext.State.OwnsMansion = true;
+                _session.EvaluateGoalProgress();
+            }
+
+            var unlocker = controller.GetPlayerControllerUnlocker();
+            var activeScene = SceneManager.GetActiveScene();
+            if (unlocker != null && string.Equals(activeScene.name, sceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                unlocker.UnlockHouse(activeScene, houseGuid);
+                return;
+            }
+
+            // Persist into HousesData for the target scene even if received while in another world
+            var housesData = SaveGameManager.Instance.GetLastSelectedPlayerPersistentData()?.HousesData;
+            if (housesData?.worldHouses != null)
+            {
+                var worldEntry = housesData.worldHouses.Find(x => x.GetSceneName() == sceneName);
+                if (worldEntry == null)
+                {
+                    worldEntry = new PlayerWorldHousesData(sceneName);
+                    housesData.worldHouses.Add(worldEntry);
+                }
+                worldEntry.AddHouse(houseGuid);
+            }
+        }
+
+        private static void GrantPet(PlayerController controller, Guid petGuid)
+        {
+            if (!UnitySingleton<PetManager>.InstanceExists)
+            {
+                return;
+            }
+
+            var petRef = UnitySingleton<PetManager>.Instance.GetPetPrefab(petGuid);
+            var unlocker = controller.GetPlayerControllerUnlocker();
+            if (petRef != null && unlocker != null)
+            {
+                unlocker.UnlockPet(petRef.prefab);
+            }
+        }
+
+        private void GrantRandomClothing(PlayerController controller)
+        {
+            if (!UnitySingleton<ClothingManager>.InstanceExists)
+            {
+                return;
+            }
+
+            var unlocker = controller.GetPlayerControllerUnlocker();
+            var all = UnitySingleton<ClothingManager>.Instance.GetAllClothingReferences();
+            if (unlocker == null || all == null || all.Length == 0)
+            {
+                return;
+            }
+
+            var chosen = all[_rng.Next(all.Length)];
+            if (chosen != null)
+            {
+                unlocker.UnlockClothing(this, chosen);
             }
         }
 

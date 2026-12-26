@@ -1,23 +1,29 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using WobblyLifeDecrypted.Core;
 
 namespace WobblyLifeDecrypted.UI
 {
     /// <summary>
-    /// Lightweight IMGUI Archipelago panel (toggleable via F7) and toast feed.
+    /// Toggleable IMGUI Archipelago panel (F7) with Connection/Chat, Check Tracker, QoL Warps, and Toast Feed.
     /// </summary>
     public sealed class ArchipelagoOverlay : MonoBehaviour
     {
         private bool _showWindow = true;
-        private Rect _windowRect = new Rect(20, 20, 420, 440);
+        private int _activeTab;
+        private Rect _windowRect = new Rect(20, 20, 450, 470);
         private Vector2 _chatScroll = Vector2.zero;
+        private Vector2 _trackerScroll = Vector2.zero;
+        private string _trackerFilter = "";
 
         private string _hostInput = "localhost";
         private string _portInput = "38281";
         private string _slotInput = "WobblyPlayer";
         private string _passwordInput = "";
         private string _chatInput = "";
+
+        private static readonly string[] TabLabels = { "Connect & Chat", "Check Tracker", "QoL Warps" };
 
         private void Start()
         {
@@ -57,11 +63,30 @@ namespace WobblyLifeDecrypted.UI
             GUILayout.Label($"Status: {session.StatusMessage}");
             if (ApSaveContext.IsActive)
             {
-                GUILayout.Label($"Isolated Save: {ApSaveContext.SlotKey} | Checks: {session.CheckedCount}/{session.TotalLocations} | Goal: {session.SlotConfig.Goal}");
+                GUILayout.Label($"Save: {ApSaveContext.SlotKey} | Checks: {session.CheckedCount}/{session.TotalLocations} | Goal: {session.SlotConfig.Goal}");
             }
 
+            _activeTab = GUILayout.Toolbar(_activeTab, TabLabels);
             GUILayout.Space(6);
 
+            switch (_activeTab)
+            {
+                case 0:
+                    DrawConnectAndChatTab(session);
+                    break;
+                case 1:
+                    DrawTrackerTab(session);
+                    break;
+                case 2:
+                    DrawQolTab(session);
+                    break;
+            }
+
+            GUI.DragWindow(new Rect(0, 0, 10000, 24));
+        }
+
+        private void DrawConnectAndChatTab(ApSessionManager session)
+        {
             if (!session.IsConnected)
             {
                 GUILayout.BeginHorizontal();
@@ -98,7 +123,7 @@ namespace WobblyLifeDecrypted.UI
                 }
             }
 
-            GUILayout.Space(8);
+            GUILayout.Space(6);
             GUILayout.Label("Room Chat & !hint:");
 
             _chatScroll = GUILayout.BeginScrollView(_chatScroll, GUILayout.Height(180));
@@ -122,8 +147,70 @@ namespace WobblyLifeDecrypted.UI
                 }
                 GUILayout.EndHorizontal();
             }
+        }
 
-            GUI.DragWindow(new Rect(0, 0, 10000, 24));
+        private void DrawTrackerTab(ApSessionManager session)
+        {
+            if (!session.IsConnected)
+            {
+                GUILayout.Label("Connect to an Archipelago room to view remaining checks.");
+                return;
+            }
+
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("Filter:", GUILayout.Width(45));
+            _trackerFilter = GUILayout.TextField(_trackerFilter);
+            GUILayout.EndHorizontal();
+
+            var uncheckedLocs = session.SlotConfig.LocationsById.Values
+                .Where(l => !ApSaveContext.State.CheckedLocationIds.Contains(l.LocationId))
+                .Where(l => string.IsNullOrWhiteSpace(_trackerFilter)
+                    || l.Name.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0
+                    || l.Kind.IndexOf(_trackerFilter, StringComparison.OrdinalIgnoreCase) >= 0)
+                .OrderBy(l => l.World)
+                .ThenBy(l => l.Kind)
+                .ThenBy(l => l.Name)
+                .Take(100)
+                .ToList();
+
+            GUILayout.Label($"Remaining (showing {uncheckedLocs.Count} of {session.TotalLocations - session.CheckedCount}):");
+            _trackerScroll = GUILayout.BeginScrollView(_trackerScroll, GUILayout.Height(300));
+            foreach (var loc in uncheckedLocs)
+            {
+                GUILayout.Label($"[{loc.World}] {loc.Name}");
+            }
+            GUILayout.EndScrollView();
+        }
+
+        private void DrawQolTab(ApSessionManager session)
+        {
+            GUILayout.Label("Fast-Travel & Recovery (uses vanilla Respawn system):");
+
+            bool ready = ItemGrantService.IsGameplayReady(out var controller, out _);
+            GUI.enabled = ready;
+
+            if (GUILayout.Button("Warp to Nearest Bus Stop"))
+            {
+                controller.ClientRequestRespawn(-1);
+            }
+            if (GUILayout.Button("Warp to Owned House"))
+            {
+                controller.ClientRequestRespawn(-2);
+            }
+            if (GUILayout.Button("Warp to Island Start Spawn"))
+            {
+                controller.ClientRequestRespawn(-3);
+            }
+
+            GUI.enabled = true;
+            GUILayout.Space(10);
+
+            if (ApSaveContext.IsActive)
+            {
+                GUILayout.Label($"Space License: {(ApSaveContext.State.HasSpaceLicense ? "Unlocked" : "Locked")}");
+                GUILayout.Label($"Unlocked Abilities ({ApSaveContext.State.UnlockedAbilities.Count}):");
+                GUILayout.Label(string.Join(", ", ApSaveContext.State.UnlockedAbilities.OrderBy(x => x)));
+            }
         }
 
         private void DrawToasts()
