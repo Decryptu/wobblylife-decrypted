@@ -1,41 +1,16 @@
 (function () {
-  const STORAGE_KEY = "wobblylife_decrypted_hub_v2";
-
+  const STORAGE_KEY = "wobblylife_decrypted_hub_v3";
   const el = (id) => document.getElementById(id);
 
   // =========================================================================
-  // 1. Playful Wobbly Citizen ID Boop Easter Egg
-  // =========================================================================
-  const QUIPS = [
-    "Press F8 in-game to connect!",
-    "Vanilla saves are 100% isolated!",
-    "Warning: Ragdoll Traps may occur.",
-    "Certified Helicopter Crasher",
-    "171 presents are hiding out there...",
-    "Don't forget your Space License!"
-  ];
-  let quipIndex = 0;
-  const boopCard = el("boopCard");
-  const citizenQuip = el("citizenQuip");
-  if (boopCard && citizenQuip) {
-    boopCard.addEventListener("click", () => {
-      boopCard.classList.remove("is-wobbling");
-      void boopCard.offsetWidth;
-      boopCard.classList.add("is-wobbling");
-      quipIndex = (quipIndex + 1) % QUIPS.length;
-      citizenQuip.textContent = QUIPS[quipIndex];
-    });
-  }
-
-  // =========================================================================
-  // 2. Interactive Setup Clipboard (Role-aware + Persistent)
+  // 1. Setup Checklist (Role Folder Tabs + Persistence)
   // =========================================================================
   const ALL_STEPS = [
     {
       id: "bepinex",
       roles: ["join", "host", "solo"],
       title: "Install BepInEx 5 x64 into your Steam Wobbly Life folder",
-      note: "Extract BepInEx 5.x (x64) next to Wobbly Life.exe and launch once to generate BepInEx/plugins/."
+      note: "Extract BepInEx 5.x (x64) next to Wobbly Life.exe and launch once to create BepInEx/plugins/."
     },
     {
       id: "plugin",
@@ -52,26 +27,26 @@
     {
       id: "yaml",
       roles: ["join", "host", "solo"],
-      title: "Generate your player .yaml on the Job Board below",
+      title: "Generate your player .yaml in YAML Options below",
       note: "Send it to your host (or place it in Archipelago/Players/ if you are generating the seed)."
     },
     {
       id: "roll",
       roles: ["host", "solo"],
-      title: "Generate & host the Archipelago room",
+      title: "Generate and host the Archipelago room",
       note: "Run Generate in Archipelago Launcher, then host locally or upload the output .zip to archipelago.gg."
     },
     {
       id: "tracker",
       roles: ["tracker"],
       title: "Load wobbly_life_tracker-1.1.0.zip in PopTracker (Optional)",
-      note: "Drop the zip into PopTracker/packs/, open the pack, and connect its AP icon to your room for live map auto-tracking."
+      note: "Place in PopTracker/packs/, open the pack, and click the AP icon to auto-track items and map pins."
     },
     {
       id: "connect",
       roles: ["join", "host", "solo"],
       title: "Launch Wobbly Life, press F8 on the Main Menu, and connect",
-      note: "Enter Host, Port, Slot Name, and Password. Your isolated AP save activates automatically before you load into Wobbly Island!"
+      note: "Enter Host, Port, Slot Name, and Password. Your isolated AP save activates automatically before gameplay loads."
     }
   ];
 
@@ -95,20 +70,26 @@
   }
 
   const setupState = loadState();
-  const roleInputs = Array.from(document.querySelectorAll('input[name="setupRole"]'));
+  const roleTabs = Array.from(document.querySelectorAll("[data-role]"));
   const trackerToggle = el("setupUseTracker");
   const stepsList = el("setupStepsList");
   const progressText = el("setupProgressText");
   const progressFill = el("setupProgressFill");
 
-  roleInputs.forEach((input) => {
-    input.checked = input.value === setupState.role;
-    input.addEventListener("change", () => {
-      if (input.checked) {
-        setupState.role = input.value;
-        saveState(setupState);
-        renderSetupSteps();
-      }
+  function syncRoleTabs() {
+    roleTabs.forEach((tab) => {
+      const active = tab.dataset.role === setupState.role;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  roleTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setupState.role = tab.dataset.role;
+      saveState(setupState);
+      syncRoleTabs();
+      renderSetupSteps();
     });
   });
 
@@ -136,7 +117,7 @@
 
       const li = document.createElement("li");
       const label = document.createElement("label");
-      label.className = "setup-step" + (isDone ? " is-done" : "");
+      label.className = "step-item" + (isDone ? " is-done" : "");
 
       const cb = document.createElement("input");
       cb.type = "checkbox";
@@ -152,8 +133,6 @@
       num.textContent = isDone ? "✓" : String(idx + 1);
 
       const body = document.createElement("span");
-      body.className = "step-body";
-
       const title = document.createElement("span");
       title.className = "step-title";
       title.textContent = step.title;
@@ -186,7 +165,7 @@
   }
 
   // =========================================================================
-  // 3. YAML Job Board Generator & Live Check Estimator
+  // 2. YAML Options Generator & Exact Check Estimator
   // =========================================================================
   const fields = [
     "slotName", "goal", "includeSpace", "presentsMode", "museumMode",
@@ -260,9 +239,15 @@
     return lines.join("\n") + "\n";
   }
 
+  function showNotif(msg) {
+    const box = el("copyStatus");
+    if (!box) return;
+    box.textContent = msg;
+    box.hidden = false;
+  }
+
   function renderYaml() {
-    const yaml = buildYaml();
-    el("yamlPreview").textContent = yaml;
+    el("yamlPreview").textContent = buildYaml();
 
     const safeSlot = (el("slotName").value || "WobblyPlayer").trim().replace(/[^a-zA-Z0-9_-]/g, "_") || "WobblyPlayer";
     const fnameEl = el("yamlFilename");
@@ -272,7 +257,7 @@
     const estEl = el("estimatedChecks");
     const scopeEl = el("estimatedScope");
     if (estEl) estEl.textContent = String(est.total);
-    if (scopeEl) scopeEl.textContent = est.space ? "Wobbly Island + Space" : "Wobbly Island";
+    if (scopeEl) scopeEl.textContent = est.space ? "Island + Space Checks" : "Wobbly Island Checks";
 
     const dlWrap = el("deathLinkModeWrap");
     if (dlWrap) dlWrap.style.opacity = el("deathLink").checked ? "1" : "0.55";
@@ -317,10 +302,12 @@
     }
   };
 
-  document.querySelectorAll("[data-preset]").forEach((btn) => {
+  const presetTabs = Array.from(document.querySelectorAll("[data-preset]"));
+  presetTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = presets[btn.dataset.preset];
       if (!p) return;
+      presetTabs.forEach((b) => b.classList.toggle("is-active", b === btn));
       Object.entries(p).forEach(([k, v]) => {
         const node = el(k);
         if (!node) return;
@@ -328,16 +315,16 @@
         else node.value = String(v);
       });
       renderYaml();
-      el("copyStatus").textContent = `Loaded preset: ${btn.textContent.trim()}`;
+      showNotif(`Loaded preset: ${btn.textContent.trim()}`);
     });
   });
 
   el("copyBtn").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(buildYaml());
-      el("copyStatus").textContent = "Copied YAML to clipboard!";
+      showNotif("Copied YAML to clipboard!");
     } catch (_) {
-      el("copyStatus").textContent = "Select the preview above to copy manually.";
+      showNotif("Select the preview above to copy manually.");
     }
   });
 
@@ -350,15 +337,16 @@
     a.download = `${slot}_WobblyLife.yaml`;
     a.click();
     URL.revokeObjectURL(url);
-    el("copyStatus").textContent = `Downloaded ${slot}_WobblyLife.yaml!`;
+    showNotif(`Downloaded ${slot}_WobblyLife.yaml`);
   });
 
   // =========================================================================
-  // 4. World Atlas Tabs (Wobbly Island vs Space Sector)
+  // 3. World Logic Tabs (Wobbly Island vs Space Sector)
   // =========================================================================
-  const worldTabs = Array.from(document.querySelectorAll(".world-tab"));
+  const worldTabs = Array.from(document.querySelectorAll("[data-world]"));
   const panelIsland = el("panel-island");
   const panelSpace = el("panel-space");
+  const logicPanel = el("logicPanel");
 
   worldTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -370,9 +358,11 @@
       });
       if (panelIsland) panelIsland.hidden = isSpace;
       if (panelSpace) panelSpace.hidden = !isSpace;
+      if (logicPanel) logicPanel.classList.toggle("is-space", isSpace);
     });
   });
 
+  syncRoleTabs();
   renderSetupSteps();
   renderYaml();
 })();
