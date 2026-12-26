@@ -11,6 +11,7 @@ namespace WobblyLifeDecrypted.UI
     public sealed class ArchipelagoOverlay : MonoBehaviour
     {
         private bool _showWindow = true;
+        private bool _showCompass = true;
         private int _activeTab;
         private Rect _windowRect = new Rect(20, 20, 450, 470);
         private Vector2 _chatScroll = Vector2.zero;
@@ -44,6 +45,10 @@ namespace WobblyLifeDecrypted.UI
         private void OnGUI()
         {
             DrawToasts();
+            if (_showCompass)
+            {
+                DrawCompassBanner();
+            }
 
             if (_showWindow)
             {
@@ -203,7 +208,9 @@ namespace WobblyLifeDecrypted.UI
             }
 
             GUI.enabled = true;
-            GUILayout.Space(10);
+            GUILayout.Space(8);
+            _showCompass = GUILayout.Toggle(_showCompass, " Show Nearest-Check Compass HUD");
+            GUILayout.Space(8);
 
             if (ApSaveContext.IsActive)
             {
@@ -240,6 +247,29 @@ namespace WobblyLifeDecrypted.UI
 
                 y += 32f;
             }
+        }
+
+        private static void DrawCompassBanner()
+        {
+            string banner = Plugin.Instance?.Compass?.CachedBanner;
+            if (string.IsNullOrEmpty(banner))
+            {
+                return;
+            }
+
+            float width = 520f;
+            float x = (Screen.width - width) * 0.5f;
+            var rect = new Rect(x, 12f, width, 28f);
+
+            var prevBg = GUI.backgroundColor;
+            GUI.backgroundColor = new Color(0.06f, 0.1f, 0.16f, 0.85f);
+            GUI.Box(rect, GUIContent.none);
+            GUI.backgroundColor = prevBg;
+
+            var prev = GUI.color;
+            GUI.color = new Color(0.7f, 0.92f, 1f);
+            GUI.Label(new Rect(x + 12f, 16f, width - 24f, 22f), banner);
+            GUI.color = prev;
         }
     }
 }

@@ -16,6 +16,12 @@ namespace WobblyLifeDecrypted.Core
         private readonly ApSessionManager _session;
         private readonly System.Random _rng = new System.Random();
 
+        private float _tinyTrapEndTime;
+        private PlayerCharacter _tinyTrapCharacter;
+        private float _gravityTrapEndTime;
+        private bool _gravityTrapActive;
+        private Vector3 _savedGravity = new Vector3(0f, -9.81f, 0f);
+
         internal static bool SuppressOutgoingDeathLink { get; private set; }
         internal static bool IsGrantingApItem { get; private set; }
 
@@ -96,6 +102,8 @@ namespace WobblyLifeDecrypted.Core
 
         public void Tick()
         {
+            TickActiveTraps();
+
             if (!_session.IsConnected || !ApSaveContext.IsActive)
             {
                 return;
@@ -248,9 +256,13 @@ namespace WobblyLifeDecrypted.Core
                     break;
 
                 case IdSpace.TrapRagdoll:
-                case IdSpace.TrapTinyWobbly:
-                case IdSpace.TrapGravityFlip:
                     if (isNew) ApplyRagdollTrap(controller);
+                    break;
+                case IdSpace.TrapTinyWobbly:
+                    if (isNew) ApplyTinyWobblyTrap(controller);
+                    break;
+                case IdSpace.TrapGravityFlip:
+                    if (isNew) ApplyGravityFlipTrap();
                     break;
                 case IdSpace.TrapTaxAudit:
                     if (isNew) ApplyTaxAuditTrap(controller);
@@ -454,6 +466,64 @@ namespace WobblyLifeDecrypted.Core
             var character = controller.GetPlayerCharacter();
             var ragdoll = character?.GetRagdollController();
             ragdoll?.Knockout();
+        }
+
+        private void ApplyTinyWobblyTrap(PlayerController controller)
+        {
+            var character = controller.GetPlayerCharacter();
+            if (character == null)
+            {
+                return;
+            }
+            _tinyTrapCharacter = character;
+            character.transform.localScale = Vector3.one * 0.45f;
+            _tinyTrapEndTime = Time.unscaledTime + 15f;
+            _session.PushToast("Tiny Wobbly Trap! (15s)", new Color(1f, 0.5f, 0.45f));
+        }
+
+        private void ApplyGravityFlipTrap()
+        {
+            if (!_gravityTrapActive)
+            {
+                _savedGravity = Physics.gravity;
+                _gravityTrapActive = true;
+            }
+            Physics.gravity = new Vector3(0f, -2.5f, 0f);
+            _gravityTrapEndTime = Time.unscaledTime + 12f;
+            _session.PushToast("Low-Gravity Trap! (12s)", new Color(1f, 0.5f, 0.45f));
+        }
+
+        private void TickActiveTraps()
+        {
+            float now = Time.unscaledTime;
+            if (_tinyTrapCharacter != null && now >= _tinyTrapEndTime)
+            {
+                if (_tinyTrapCharacter)
+                {
+                    _tinyTrapCharacter.transform.localScale = Vector3.one;
+                }
+                _tinyTrapCharacter = null;
+            }
+
+            if (_gravityTrapActive && now >= _gravityTrapEndTime)
+            {
+                Physics.gravity = _savedGravity;
+                _gravityTrapActive = false;
+            }
+        }
+
+        public void RestoreTraps()
+        {
+            if (_tinyTrapCharacter != null && _tinyTrapCharacter)
+            {
+                _tinyTrapCharacter.transform.localScale = Vector3.one;
+                _tinyTrapCharacter = null;
+            }
+            if (_gravityTrapActive)
+            {
+                Physics.gravity = _savedGravity;
+                _gravityTrapActive = false;
+            }
         }
 
         private static void ApplyTaxAuditTrap(PlayerController controller)

@@ -33,5 +33,17 @@ namespace WobblyLifeDecrypted.Patches
         {
             private static bool Prefix() => !ShouldSuppressVanillaReward();
         }
+
+        [HarmonyPatch(typeof(Present), "UnlockPresent_Rewards")]
+        private static class SuppressPresentDirectRewardsPatch
+        {
+            private static bool Prefix() => !ShouldSuppressVanillaReward();
+        }
+
+        [HarmonyPatch(typeof(PresentRewardDataScriptableObject), nameof(PresentRewardDataScriptableObject.CheckUnlock))]
+        private static class SuppressPresentMilestoneRewardsPatch
+        {
+            private static bool Prefix() => !ShouldSuppressVanillaReward();
+        }
     }
 }

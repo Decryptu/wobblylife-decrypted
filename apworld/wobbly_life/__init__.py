@@ -161,6 +161,7 @@ class WobblyLifeWorld(World):
                     "name": spec.name,
                     "world": spec.world,
                     "meta": spec.meta,
+                    **({"pos": list(spec.pos)} if spec.pos is not None else {}),
                 }
                 for spec in self._active_locations
             },

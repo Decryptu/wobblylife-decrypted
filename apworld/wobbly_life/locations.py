@@ -27,6 +27,7 @@ class LocationSpec:
     world: str
     guid: str
     meta: str = ""
+    pos: tuple[float, float, float] | None = None
 
 
 # Internal / bookkeeping WorldMissions excluded from the playable quest pool.
@@ -274,6 +275,9 @@ def _build_all_locations() -> list[LocationSpec]:
                 else "Wobbly Island"
             )
 
+        raw_pos = job.get("pos")
+        pos_tuple = (float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2])) if raw_pos and len(raw_pos) == 3 else None
+
         specs.append(
             LocationSpec(
                 code=BASE_ID + 1500 + j_idx,
@@ -283,6 +287,7 @@ def _build_all_locations() -> list[LocationSpec]:
                 world=world,
                 guid=job["guid"],
                 meta=job["name"],
+                pos=pos_tuple,
             )
         )
 
@@ -343,6 +348,9 @@ def _build_all_locations() -> list[LocationSpec]:
         else:
             region = "Wobbly Island - Real Estate" if cost > 2000 else "Wobbly Island"
 
+        raw_pos = house.get("pos")
+        pos_tuple = (float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2])) if raw_pos and len(raw_pos) == 3 else None
+
         specs.append(
             LocationSpec(
                 code=BASE_ID + 1900 + h_idx,
@@ -352,6 +360,7 @@ def _build_all_locations() -> list[LocationSpec]:
                 world=world,
                 guid=house["guid"],
                 meta=str(cost),
+                pos=pos_tuple,
             )
         )
 

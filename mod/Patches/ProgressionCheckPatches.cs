@@ -176,5 +176,45 @@ namespace WobblyLifeDecrypted.Patches
                 }
             }
         }
+
+        [HarmonyPatch(typeof(WorldMissionFishing), nameof(WorldMissionFishing.IncrementCaughtCount))]
+        private static class FishingCaughtPatch
+        {
+            private static void Postfix(string assetid, PlayerController playerController)
+            {
+                if (playerController != null && !playerController.IsLocal())
+                {
+                    return;
+                }
+                if (string.IsNullOrEmpty(assetid) || !ApSaveContext.IsActive || Plugin.Instance?.Session?.IsConnected != true)
+                {
+                    return;
+                }
+                if (!UnitySingleton<FishingSystem>.InstanceExists)
+                {
+                    return;
+                }
+
+                var areas = UnitySingleton<FishingSystem>.Instance.GetAllFishingArea();
+                if (areas == null)
+                {
+                    return;
+                }
+
+                foreach (var area in areas)
+                {
+                    if (area == null) continue;
+                    var catchables = area.GetAllCatchables();
+                    if (catchables == null) continue;
+                    foreach (var fish in catchables)
+                    {
+                        if (fish != null && string.Equals(fish.GetAssetid(), assetid, StringComparison.OrdinalIgnoreCase))
+                        {
+                            Plugin.Instance.Session.SendLocationCheckByGuid($"fish_area:{area.GetUniqueID()}");
+                        }
+                    }
+                }
+            }
+        }
     }
 }

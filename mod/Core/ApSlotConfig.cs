@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 namespace WobblyLifeDecrypted.Core
 {
@@ -12,6 +13,8 @@ namespace WobblyLifeDecrypted.Core
         public string Name { get; set; }
         public string World { get; set; }
         public string Meta { get; set; }
+        public bool HasPosition { get; set; }
+        public Vector3 Position { get; set; }
     }
 
     public sealed class ApSlotConfig
@@ -78,6 +81,16 @@ namespace WobblyLifeDecrypted.Core
                         World = val.Value<string>("world") ?? "wobbly_island",
                         Meta = val.Value<string>("meta") ?? ""
                     };
+
+                    if (val["pos"] is JArray posArr && posArr.Count == 3)
+                    {
+                        entry.HasPosition = true;
+                        entry.Position = new Vector3(
+                            posArr[0].Value<float>(),
+                            posArr[1].Value<float>(),
+                            posArr[2].Value<float>()
+                        );
+                    }
 
                     cfg.LocationsById[locId] = entry;
                     if (!string.IsNullOrEmpty(entry.Guid))

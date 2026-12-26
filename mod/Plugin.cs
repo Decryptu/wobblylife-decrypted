@@ -14,7 +14,7 @@ namespace WobblyLifeDecrypted
     {
         public const string PluginGuid = "com.decrypt.wobblylife.archipelago";
         public const string PluginName = "Wobbly Life Decrypted";
-        public const string PluginVersion = "0.1.0";
+        public const string PluginVersion = "0.2.0";
 
         internal static Plugin Instance { get; private set; }
         internal static ManualLogSource Log => Instance.Logger;
@@ -27,6 +27,7 @@ namespace WobblyLifeDecrypted
 
         internal ApSessionManager Session { get; private set; }
         internal ItemGrantService ItemGrant { get; private set; }
+        internal CheckCompassService Compass { get; private set; }
         internal ArchipelagoOverlay Overlay { get; private set; }
 
         private Harmony _harmony;
@@ -43,6 +44,7 @@ namespace WobblyLifeDecrypted
 
             Session = new ApSessionManager();
             ItemGrant = new ItemGrantService(Session);
+            Compass = new CheckCompassService();
             Overlay = gameObject.AddComponent<ArchipelagoOverlay>();
 
             SaveGameManager.onPreSave = (Action)Delegate.Combine(SaveGameManager.onPreSave, new Action(OnPreSave));
@@ -57,11 +59,13 @@ namespace WobblyLifeDecrypted
         {
             Session?.PumpMainThread();
             ItemGrant?.Tick();
+            Compass?.Tick(Session);
         }
 
         private void OnDestroy()
         {
             SaveGameManager.onPreSave = (Action)Delegate.Remove(SaveGameManager.onPreSave, new Action(OnPreSave));
+            ItemGrant?.RestoreTraps();
             if (ApSaveContext.IsActive)
             {
                 ApSaveContext.SaveSidecar();

@@ -206,6 +206,8 @@ def extract_scene_bundle(bundle_path: pathlib.Path, world: str) -> dict[str, Any
 
     go_names: dict[tuple[str, int], str] = {}
     go_guids: dict[tuple[str, int], str] = {}
+    tr_by_id: dict[tuple[str, int], tuple[tuple[float, float, float], int]] = {}
+    tr_by_go: dict[tuple[str, int], int] = {}
     mb_trees: list[tuple[str, dict[str, Any]]] = []
 
     for obj in env.objects:
@@ -213,6 +215,13 @@ def extract_scene_bundle(bundle_path: pathlib.Path, world: str) -> dict[str, Any
         if obj.type.name == "GameObject":
             data = obj.read()
             go_names[(sf, obj.path_id)] = data.m_Name
+        elif obj.type.name == "Transform":
+            tr = obj.read_typetree()
+            go_id = tr["m_GameObject"]["m_PathID"]
+            lp = tr["m_LocalPosition"]
+            father = tr["m_Father"]["m_PathID"]
+            tr_by_id[(sf, obj.path_id)] = ((float(lp["x"]), float(lp["y"]), float(lp["z"])), father)
+            tr_by_go[(sf, go_id)] = obj.path_id
         elif obj.type.name == "MonoBehaviour":
             tree = obj.read_typetree()
             mb_trees.append((sf, tree))
@@ -221,6 +230,21 @@ def extract_scene_bundle(bundle_path: pathlib.Path, world: str) -> dict[str, Any
                 go_id = tree["m_GameObject"].get("m_PathID", 0)
                 if gstr and go_id:
                     go_guids[(sf, go_id)] = gstr
+
+    def compute_world_pos(sf: str, go_id: int) -> list[float] | None:
+        tid = tr_by_go.get((sf, go_id))
+        if not tid:
+            return None
+        x = y = z = 0.0
+        depth = 0
+        while tid and (sf, tid) in tr_by_id and depth < 32:
+            (lx, ly, lz), father = tr_by_id[(sf, tid)]
+            x += lx
+            y += ly
+            z += lz
+            tid = father
+            depth += 1
+        return [round(x, 1), round(y, 1), round(z, 1)]
 
     presents: list[dict[str, Any]] = []
     museum_collections: list[dict[str, Any]] = []
@@ -278,26 +302,30 @@ def extract_scene_bundle(bundle_path: pathlib.Path, world: str) -> dict[str, Any
         elif "jobMissionPrefabReferences" in keys:
             if guid and guid not in seen_jobs:
                 seen_jobs.add(guid)
-                jobs.append(
-                    {
-                        "guid": guid,
-                        "name": gname,
-                        "world": world,
-                        "mission_prefab_count": len(tree.get("jobMissionPrefabReferences", [])),
-                    }
-                )
+                entry: dict[str, Any] = {
+                    "guid": guid,
+                    "name": gname,
+                    "world": world,
+                    "mission_prefab_count": len(tree.get("jobMissionPrefabReferences", [])),
+                }
+                pos = compute_world_pos(sf, go_id)
+                if pos is not None:
+                    entry["pos"] = pos
+                jobs.append(entry)
 
         elif "houseCost" in keys:
             if guid and guid not in seen_houses:
                 seen_houses.add(guid)
-                houses.append(
-                    {
-                        "guid": guid,
-                        "name": gname,
-                        "world": world,
-                        "cost": int(tree.get("houseCost", 0)),
-                    }
-                )
+                entry = {
+                    "guid": guid,
+                    "name": gname,
+                    "world": world,
+                    "cost": int(tree.get("houseCost", 0)),
+                }
+                pos = compute_world_pos(sf, go_id)
+                if pos is not None:
+                    entry["pos"] = pos
+                houses.append(entry)
 
         elif "missionCategory" in keys and "missionInfo" in keys:
             if guid and guid not in seen_missions:

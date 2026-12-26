@@ -1170,349 +1170,639 @@
       "guid": "5b4a1f99-f75f-4778-8e7a-0e1ae3340ead",
       "name": "AirRescueHospitalJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 11
+      "mission_prefab_count": 11,
+      "pos": [
+        637.6,
+        19.6,
+        -995.5
+      ]
     },
     {
       "guid": "f8af80b1-34f5-4656-896a-947c0b0e2b57",
       "name": "ArtStudioJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -470.1,
+        88.9,
+        332.5
+      ]
     },
     {
       "guid": "4f14b5ab-6b9f-4686-bf32-88e91d2e042c",
       "name": "BurgerJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -113.7,
+        40.0,
+        -156.2
+      ]
     },
     {
       "guid": "4742dbfa-95c6-4f20-8eec-a56b490ae686",
       "name": "ConstructionConstructionJobDispensor_01",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1180.8,
+        56.9,
+        815.6
+      ]
     },
     {
       "guid": "304d3b38-c96b-463d-b384-ea67b5ea4088",
       "name": "ConstructionDestructionJobDispensor_01",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1180.8,
+        56.9,
+        815.6
+      ]
     },
     {
       "guid": "8723bd5b-f6ba-4440-b779-ebfac65b45c6",
       "name": "ConstructionResourcesJobDispensor_01",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1180.8,
+        56.9,
+        815.6
+      ]
     },
     {
       "guid": "19824463-bf5d-4d76-bb0d-f242e1c58751",
       "name": "DiscoJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -299.1,
+        43.9,
+        -236.8
+      ]
     },
     {
       "guid": "117787c3-b53d-4382-981d-e67564c3fc17",
       "name": "FarmHarvestingJobDispensor_Farm01",
       "world": "wobbly_island",
-      "mission_prefab_count": 4
+      "mission_prefab_count": 4,
+      "pos": [
+        -1043.2,
+        56.3,
+        14.1
+      ]
     },
     {
       "guid": "f6a7b003-2f43-4750-ad5e-2f451ec92904",
       "name": "FarmHarvestingJobDispensor_Farm02",
       "world": "wobbly_island",
-      "mission_prefab_count": 4
+      "mission_prefab_count": 4,
+      "pos": [
+        -1107.6,
+        56.3,
+        -104.4
+      ]
     },
     {
       "guid": "16a20ac8-e693-43a7-8fe1-10eae8c02ca9",
       "name": "FarmPlowingJobDispensor_Farm01",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1043.2,
+        56.3,
+        14.1
+      ]
     },
     {
       "guid": "7254d4e7-ae9e-450c-bdd7-8700e714747c",
       "name": "FarmPlowingJobDispensor_Farm02",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1107.6,
+        56.3,
+        -104.4
+      ]
     },
     {
       "guid": "85cbe526-1108-4df0-b0bf-adcb2a29c93f",
       "name": "FarmSeedingJobDispensor_Farm01",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1043.2,
+        56.3,
+        14.1
+      ]
     },
     {
       "guid": "2d2e23cc-111a-46b8-972c-a8a54991de44",
       "name": "FarmSeedingJobDispensor_Farm02",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1107.6,
+        56.3,
+        -104.4
+      ]
     },
     {
       "guid": "6bbf0eac-d83c-4f69-81df-257d202113fc",
       "name": "FireFighterJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 6
+      "mission_prefab_count": 6,
+      "pos": [
+        -41.6,
+        41.0,
+        -245.4
+      ]
     },
     {
       "guid": "2637d419-dc0e-4b9f-b990-ef184eba071d",
       "name": "FireFighterJobDispensorTank",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        1037.3,
+        7.0,
+        95.8
+      ]
     },
     {
       "guid": "37a04a01-450c-4bb9-93c0-2427d0ba5f0b",
       "name": "FishingJobDispensor_Docks",
       "world": "wobbly_island",
-      "mission_prefab_count": 9
+      "mission_prefab_count": 9,
+      "pos": [
+        -825.6,
+        9.2,
+        -437.4
+      ]
     },
     {
       "guid": "db2c2651-411d-45d1-8fe3-164da58c27c1",
       "name": "FishingJobDispensor_Jungle",
       "world": "wobbly_island",
-      "mission_prefab_count": 7
+      "mission_prefab_count": 7,
+      "pos": [
+        1384.1,
+        9.7,
+        585.0
+      ]
     },
     {
       "guid": "81ac4b32-7191-427a-b394-f6561e35f891",
       "name": "FishingJobDispensor_Marina",
       "world": "wobbly_island",
-      "mission_prefab_count": 8
+      "mission_prefab_count": 8,
+      "pos": [
+        879.7,
+        9.9,
+        -114.9
+      ]
     },
     {
       "guid": "5eccc1a3-e1eb-4bdb-bd61-e0c807671705",
       "name": "FurnitureDeliveryJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 20
+      "mission_prefab_count": 20,
+      "pos": [
+        -755.2,
+        122.8,
+        661.4
+      ]
     },
     {
       "guid": "3f09bbd6-53fc-4bea-9bce-3dab2033b5f5",
       "name": "GarbageJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 4
+      "mission_prefab_count": 4,
+      "pos": [
+        -657.3,
+        96.0,
+        171.6
+      ]
     },
     {
       "guid": "82b9f0a7-93aa-4a51-b776-fb55819e3b21",
       "name": "HospitalJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 16
+      "mission_prefab_count": 16,
+      "pos": [
+        -197.8,
+        42.8,
+        6.6
+      ]
     },
     {
       "guid": "7f714adc-d5c3-4821-a487-ce3f6318dc59",
       "name": "IceCreamJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        488.4,
+        14.5,
+        -1187.7
+      ]
     },
     {
       "guid": "878f565b-e53a-45a7-96f8-c6c26e5cc92f",
       "name": "JellyJob_JobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 3
+      "mission_prefab_count": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "guid": "0ec1ba17-7bba-4cba-9c7f-6823c6bdaa04",
       "name": "MinerJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -884.4,
+        92.3,
+        1055.5
+      ]
     },
     {
       "guid": "a29f4728-8550-4841-8a47-dd948dc8f793",
       "name": "NewsRoundJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        534.9,
+        35.0,
+        27.8
+      ]
     },
     {
       "guid": "4faa0aa9-e6bd-45b1-95c0-b2e58e405fd2",
       "name": "NewsRoundJobDispensor_ParadiseIsland",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        626.8,
+        13.2,
+        -1289.6
+      ]
     },
     {
       "guid": "8759ef10-8a64-48ef-ad5f-2c42778dd143",
       "name": "PizzaDeliveryJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 35
+      "mission_prefab_count": 35,
+      "pos": [
+        -38.7,
+        40.9,
+        -336.2
+      ]
     },
     {
       "guid": "2835425c-7650-424a-9479-c3e4ee21258b",
       "name": "PowerPlantJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -755.8,
+        70.8,
+        -197.4
+      ]
     },
     {
       "guid": "d0407b47-339a-4be8-ba51-9fc69b7378ae",
       "name": "QuizMasterJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "guid": "ad14c151-1fe5-4342-a786-0764e7735378",
       "name": "RaceJobDispensor_Air_AircraftCarrier",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -233.0,
+        24.8,
+        -698.0
+      ]
     },
     {
       "guid": "334a13ec-2cc1-43c5-a1ac-bec490f80466",
       "name": "RaceJobDispensor_Air_Mountain",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -200.0,
+        247.2,
+        659.9
+      ]
     },
     {
       "guid": "f8905825-2411-41f6-9c0e-52178b506af6",
       "name": "RaceJobDispensor_Air_Resort",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        587.8,
+        13.4,
+        -1174.5
+      ]
     },
     {
       "guid": "f1a9d79a-25e4-44fe-9eb9-5ede41639a87",
       "name": "RaceJobDispensor_Ground_City",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -57.0,
+        39.7,
+        -29.1
+      ]
     },
     {
       "guid": "fe47c467-4572-4656-a157-0a834e869368",
       "name": "RaceJobDispensor_Ground_Docks",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -758.6,
+        11.4,
+        -588.9
+      ]
     },
     {
       "guid": "08f4eeb3-0079-4c11-9117-175633189c68",
       "name": "RaceJobDispensor_Ground_Farm",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1062.2,
+        56.4,
+        417.7
+      ]
     },
     {
       "guid": "1464e57c-444e-4f57-9736-18dd48e35581",
       "name": "RaceJobDispensor_Ground_Jungle",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        991.9,
+        22.4,
+        437.0
+      ]
     },
     {
       "guid": "64b4a7d9-3cf3-4aeb-bfd9-d86f7a53b55f",
       "name": "RaceJobDispensor_Ground_Mountain",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -283.4,
+        231.1,
+        741.5
+      ]
     },
     {
       "guid": "1b6cda22-16d9-499e-a209-7e13fb5ddf8d",
       "name": "RaceJobDispensor_Ground_Pond",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        447.7,
+        41.6,
+        -239.8
+      ]
     },
     {
       "guid": "a4b133f9-6e21-43d3-a440-e3563c3c814b",
       "name": "RaceJobDispensor_Sea_Beach",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        744.6,
+        6.5,
+        -103.3
+      ]
     },
     {
       "guid": "b1c87cdf-329b-414a-b93b-2ed6059cd3a0",
       "name": "ScienceMachineJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -115.2,
+        179.0,
+        797.0
+      ]
     },
     {
       "guid": "3f30a24c-459e-4252-8ce3-a5da667c3acd",
       "name": "TaxiJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        546.6,
+        11.7,
+        -1246.7
+      ]
     },
     {
       "guid": "0890f038-6110-49bb-86a8-92618434e46f",
       "name": "TaxiJobDispensor_Booth_01",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        269.5,
+        21.3,
+        259.3
+      ]
     },
     {
       "guid": "3d6cbc3c-be1c-4ac0-b4b1-8a9af184930a",
       "name": "TaxiJobDispensor_Booth_02",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -220.1,
+        39.0,
+        -189.3
+      ]
     },
     {
       "guid": "d52bd98a-2625-4598-bf4f-95a966ee6492",
       "name": "TreasureJobDispensor_City",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -223.3,
+        39.7,
+        -334.3
+      ]
     },
     {
       "guid": "8ca4a187-d9d0-4ba2-8048-3bcc68aff065",
       "name": "TreasureJobDispensor_Jungle",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        1306.0,
+        7.2,
+        908.1
+      ]
     },
     {
       "guid": "75e3b608-acca-4632-95f8-dd6fab2d343c",
       "name": "TreasureJobDispensor_Mountain",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -341.3,
+        117.9,
+        1023.0
+      ]
     },
     {
       "guid": "f95f91d8-586f-4e50-9d68-9df9e27283a7",
       "name": "WeatherResearchJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 6
+      "mission_prefab_count": 6,
+      "pos": [
+        231.3,
+        111.5,
+        683.2
+      ]
     },
     {
       "guid": "22c88701-a6fd-4e90-bc68-2c2ca74e6b0a",
       "name": "WoodCutterJobDispensor",
       "world": "wobbly_island",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -1037.8,
+        58.1,
+        789.8
+      ]
     },
     {
       "guid": "b8bf808d-1cc1-4e99-84b5-8d4bd1247ed6",
       "name": "AsteroidDefenceJobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -10.4,
+        60.5,
+        147.2
+      ]
     },
     {
       "guid": "abacda02-9ef1-423c-995f-408b8920f99a",
       "name": "MiningAsteroidJobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        571.8,
+        16.7,
+        -849.5
+      ]
     },
     {
       "guid": "4b3b945c-0493-4a3d-b591-9f39cb8ca311",
       "name": "ShipCourierDeliveryJobDispensor",
       "world": "space",
-      "mission_prefab_count": 20
+      "mission_prefab_count": 20,
+      "pos": [
+        -134.1,
+        -1.6,
+        249.5
+      ]
     },
     {
       "guid": "4b8fc180-c12c-4b68-802e-9692e6caa86d",
       "name": "SpaceDinerJobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -629.8,
+        -14.1,
+        939.3
+      ]
     },
     {
       "guid": "ab349673-17a7-4fc3-9c57-37e1fe78f70a",
       "name": "SpaceMechanicJobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        167.4,
+        -52.4,
+        -107.8
+      ]
     },
     {
       "guid": "889ad09c-07c1-4318-a28b-8e81b02ff460",
       "name": "SpaceRescueJobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        294.8,
+        163.7,
+        656.4
+      ]
     },
     {
       "guid": "d2287219-94e5-4efa-b52d-f9e3d4826c38",
       "name": "SpaceShipRacing_Garage_JobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        1182.2,
+        74.6,
+        357.8
+      ]
     },
     {
       "guid": "893e5c94-73de-4c82-b5f5-0f31e60f34c4",
       "name": "SpaceShipRacing_Village_JobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -816.5,
+        -165.0,
+        780.5
+      ]
     },
     {
       "guid": "547ca2f9-cfc9-4f88-9430-d40125c2a934",
       "name": "SpaceStationDiscoJobDispensor",
       "world": "space",
-      "mission_prefab_count": 1
+      "mission_prefab_count": 1,
+      "pos": [
+        -140.4,
+        -39.0,
+        -68.5
+      ]
     },
     {
       "guid": "1c5e1247-bdf6-41e5-9df9-30e2865a713b",
       "name": "SuitcaseDeliveryJobDispensor",
       "world": "space",
-      "mission_prefab_count": 10
+      "mission_prefab_count": 10,
+      "pos": [
+        -17.6,
+        0.7,
+        172.2
+      ]
     }
   ],
   "missions": [
@@ -2180,199 +2470,364 @@
       "guid": "b772e6c4-e169-491e-befa-484d4f1f62e7",
       "name": "Apartment_1",
       "world": "wobbly_island",
-      "cost": 500
+      "cost": 500,
+      "pos": [
+        -473.9,
+        54.7,
+        -246.2
+      ]
     },
     {
       "guid": "8d540ab7-8241-45a8-a843-ae9b81f89cb8",
       "name": "Apartment_2",
       "world": "wobbly_island",
-      "cost": 500
+      "cost": 500,
+      "pos": [
+        -473.9,
+        49.6,
+        -246.2
+      ]
     },
     {
       "guid": "52385ec7-6dbe-43b6-99a9-47d9f432e64e",
       "name": "LogCabbin_2",
       "world": "wobbly_island",
-      "cost": 500
+      "cost": 500,
+      "pos": [
+        -907.8,
+        70.2,
+        904.8
+      ]
     },
     {
       "guid": "4398b7a7-0c03-46c7-952d-4ee0f478c622",
       "name": "BeachHutLarge",
       "world": "wobbly_island",
-      "cost": 600
+      "cost": 600,
+      "pos": [
+        855.5,
+        52.3,
+        1178.3
+      ]
     },
     {
       "guid": "d7701177-5421-4356-bc53-b75edf914d75",
       "name": "BeachHutLarge_1",
       "world": "wobbly_island",
-      "cost": 600
+      "cost": 600,
+      "pos": [
+        804.6,
+        50.2,
+        1169.6
+      ]
     },
     {
       "guid": "ca83bb4b-b871-4c85-b1e7-484d038cf3af",
       "name": "Bungalow",
       "world": "wobbly_island",
-      "cost": 750
+      "cost": 750,
+      "pos": [
+        414.4,
+        23.7,
+        262.8
+      ]
     },
     {
       "guid": "91a73f11-285f-4d57-899c-f71c9b1cfed1",
       "name": "House_1",
       "world": "wobbly_island",
-      "cost": 750
+      "cost": 750,
+      "pos": [
+        275.7,
+        27.4,
+        118.4
+      ]
     },
     {
       "guid": "5ea296e9-afce-48ad-8f3e-73ca9a35d9a2",
       "name": "House_3 (1)",
       "world": "wobbly_island",
-      "cost": 750
+      "cost": 750,
+      "pos": [
+        -765.8,
+        118.7,
+        577.8
+      ]
     },
     {
       "guid": "e035e563-9af6-408c-bc81-c00742bba70b",
       "name": "BigHouse",
       "world": "wobbly_island",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        333.3,
+        23.7,
+        260.6
+      ]
     },
     {
       "guid": "32c77436-1676-43fc-8c7b-12a0a19b706c",
       "name": "BigHouseBlue",
       "world": "wobbly_island",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        491.0,
+        33.7,
+        94.7
+      ]
     },
     {
       "guid": "4a7e20f2-bce8-4ded-a4e3-387dfaf4718a",
       "name": "BigHouseRed",
       "world": "wobbly_island",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        365.1,
+        36.5,
+        11.9
+      ]
     },
     {
       "guid": "8cbc0a2c-e93b-44a0-8452-0f844a4cc290",
       "name": "BigHouseYellow",
       "world": "wobbly_island",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        545.5,
+        43.3,
+        -81.5
+      ]
     },
     {
       "guid": "e27aa3e7-edb3-4bce-9396-e62bf06bdcc2",
       "name": "FarmHouse",
       "world": "wobbly_island",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        -1179.2,
+        57.0,
+        333.2
+      ]
     },
     {
       "guid": "bea69f2c-095f-4d01-bf8d-92d55135cc4a",
       "name": "LogCabbin_M_3",
       "world": "wobbly_island",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        -1177.9,
+        71.8,
+        1069.9
+      ]
     },
     {
       "guid": "9d0dfc43-668d-45b8-9cad-1954167cb5b8",
       "name": "Beach_House (3)",
       "world": "wobbly_island",
-      "cost": 1500
+      "cost": 1500,
+      "pos": [
+        -250.5,
+        48.1,
+        97.9
+      ]
     },
     {
       "guid": "5cdd6eff-5406-402b-b7e0-a26bb62199e3",
       "name": "LogCabin_L",
       "world": "wobbly_island",
-      "cost": 2000
+      "cost": 2000,
+      "pos": [
+        -1093.3,
+        73.9,
+        1036.4
+      ]
     },
     {
       "guid": "c790f89f-b641-49ba-ab20-16e8fe4f0a36",
       "name": "Apartment_01",
       "world": "wobbly_island",
-      "cost": 4000
+      "cost": 4000,
+      "pos": [
+        -230.2,
+        59.8,
+        -98.2
+      ]
     },
     {
       "guid": "624b9512-81eb-4255-bf26-10b7b2b2f769",
       "name": "Apartment_02",
       "world": "wobbly_island",
-      "cost": 5000
+      "cost": 5000,
+      "pos": [
+        -230.2,
+        79.3,
+        -98.2
+      ]
     },
     {
       "guid": "eb8c915a-a69a-40cd-a6d4-ab86106fbf71",
       "name": "Apartment_03",
       "world": "wobbly_island",
-      "cost": 8000
+      "cost": 8000,
+      "pos": [
+        -230.2,
+        90.2,
+        -98.2
+      ]
     },
     {
       "guid": "a8b69bb0-7314-42ac-b74b-784dc31c133c",
       "name": "CountryManorHouse_2",
       "world": "wobbly_island",
-      "cost": 9500
+      "cost": 9500,
+      "pos": [
+        441.5,
+        10.8,
+        -709.7
+      ]
     },
     {
       "guid": "45150353-0ad8-4ae5-a4a1-286cbf943eae",
       "name": "IslandMansion_1",
       "world": "wobbly_island",
-      "cost": 10000
+      "cost": 10000,
+      "pos": [
+        460.4,
+        14.2,
+        -852.3
+      ]
     },
     {
       "guid": "aa2efdb7-6cf7-48a7-a342-91a56cc9ee37",
       "name": "IslandMansion_2",
       "world": "wobbly_island",
-      "cost": 10000
+      "cost": 10000,
+      "pos": [
+        259.1,
+        12.7,
+        -768.5
+      ]
     },
     {
       "guid": "d7ae7378-472d-4a8a-99d5-67ca23a3c7f4",
       "name": "CountryManorHouse_1",
       "world": "wobbly_island",
-      "cost": 11000
+      "cost": 11000,
+      "pos": [
+        299.8,
+        15.6,
+        -942.6
+      ]
     },
     {
       "guid": "6544512d-024a-4b6b-ad5a-1894ebea3ac6",
       "name": "House",
       "world": "space",
-      "cost": 750
+      "cost": 750,
+      "pos": [
+        665.5,
+        40.9,
+        -766.1
+      ]
     },
     {
       "guid": "d6fd3791-d4d6-412d-b86c-ac056ec1a1b4",
       "name": "Space_Hotel_House_1",
       "world": "space",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        -195.4,
+        32.1,
+        -108.6
+      ]
     },
     {
       "guid": "aacdc641-1190-4690-8af4-f57f108308c0",
       "name": "Space_Hotel_House_2",
       "world": "space",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        -206.1,
+        19.2,
+        -132.4
+      ]
     },
     {
       "guid": "2de58e55-0fe7-4f8c-acc1-e133b11b42dd",
       "name": "Space_Hotel_House_3",
       "world": "space",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        -86.9,
+        32.1,
+        -132.8
+      ]
     },
     {
       "guid": "22eb0f00-3360-41ff-aedf-d60db3b81f0f",
       "name": "Space_Hotel_House_4",
       "world": "space",
-      "cost": 1000
+      "cost": 1000,
+      "pos": [
+        -99.1,
+        19.9,
+        -110.9
+      ]
     },
     {
       "guid": "7d3f91f2-afcd-4e7b-b178-8503cbc65065",
       "name": "Asteroid_Village_House_Blue",
       "world": "space",
-      "cost": 1250
+      "cost": 1250,
+      "pos": [
+        -798.8,
+        -159.3,
+        615.8
+      ]
     },
     {
       "guid": "25eda2d3-073b-467c-be1a-e2b4b48bb53e",
       "name": "Asteroid_Village_House_Green_1",
       "world": "space",
-      "cost": 1250
+      "cost": 1250,
+      "pos": [
+        -898.4,
+        -160.3,
+        818.8
+      ]
     },
     {
       "guid": "4623bf84-57f0-4abf-9c90-548fcf4cabff",
       "name": "House_1",
       "world": "space",
-      "cost": 1500
+      "cost": 1500,
+      "pos": [
+        631.3,
+        41.3,
+        -752.3
+      ]
     },
     {
       "guid": "b33e9efe-9315-48f8-8e26-4ad287968a47",
       "name": "Space_Hotel_House_Fancy",
       "world": "space",
-      "cost": 2000
+      "cost": 2000,
+      "pos": [
+        -99.1,
+        45.5,
+        -110.9
+      ]
     },
     {
       "guid": "a7fbdc13-0591-4012-b60c-163c52fb0d31",
       "name": "Building_SpaceMansion",
       "world": "space",
-      "cost": 10000
+      "cost": 10000,
+      "pos": [
+        -1051.6,
+        -115.8,
+        984.9
+      ]
     }
   ],
   "vehicles": [
