@@ -24,9 +24,10 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
   - **M4.2 — End-to-end live playtest:** verified live in *Wobbly Life* on Archipelago `0.6.8` (isolated save creation, starting cash, Wardrobe & cash item grants, present & job check firing, Compass & 3D Waypoint accuracy, QoL warps, and EnergyLink deposit/withdraw).
   - **M5 — Tracker, Player Hub & Releases:**
     - **M5.1:** created PopTracker visual Map & Items auto-tracking pack (`tracker/` + `tools/build_tracker.py` with original generated badge icons and 231 plotted map pins) verified by `tests/test_tracker.py`.
-    - **M5.2:** created GitHub Pages player hub (`site/`) with persistent setup checklist and interactive YAML generator.
+    - **M5.2:** created GitHub Pages player hub (`site/`) with persistent setup checklist, interactive YAML generator, and interactive topographic Live Map (`site/map.html`, `site/map.js`, `site/tracker.js`, `tools/extract_map_geometry.py` -> `site/data/map.json`) with read-only AP WebSocket tracking, `slot_data` seed filtering, `LocationScouts` item display, Spoiler.txt support, and live player position sync.
     - **M5.3:** added `tools/build_release.py`, C# xUnit tests (`tests/ModTests/`), and GitHub Actions workflows (`.github/workflows/ci.yml`, `.github/workflows/pages.yml`, `.github/workflows/release.yml`).
-- **Status:** **v1.2.0 released** — all planned milestones M0–M5 complete, with native Wobbly Life uGUI/TextMeshPro in-game overlay, opt-in Assist helpers, and golden-amber Player Hub.
+    - **M5.4 — Parity & QoL polish:** upgraded in-game notifications (distinct `"Found {Item}!"`, `"Received {Item} from {Player}"`, and `"Sent {Item} to {Player}!"` toasts with player aliases, rich-text sanitization, bulk reconnect batching, hint/chat/goal toasts, verbosity & sound cues), added dedicated **Hints** tab, chat filters (`All`/`Mine`/`Chat`), unread badge, `archipelago://` URI paste auto-fill, Escape-to-close & Enter-to-connect, live player position publishing to AP DataStorage, offline check queuing, persisted `GoalSent`, session-generation callback guards, 5s inbound DeathLink debounce, and per-frame TMP mesh caching.
+- **Status:** **v1.3.0 released** — all planned milestones M0–M5 complete, including native Wobbly Life uGUI/TextMeshPro overlay, live topographic web map, and full multiworld notification/Hints parity.
 
 ---
 

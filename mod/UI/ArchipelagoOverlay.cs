@@ -17,8 +17,9 @@ namespace WobblyLifeDecrypted.UI
     public sealed class ArchipelagoOverlay : MonoBehaviour
     {
         private static readonly string[] Cardinals = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
-        private static readonly string[] TabTitles = { "Connect & Chat", "Checks", "Tools & Unlocks", "Assist & UI" };
+        private static readonly string[] TabTitles = { "Connect & Chat", "Checks", "Hints", "Tools & Unlocks", "Assist & UI" };
         private static readonly string[] CategoryChips = { "All", "Presents", "Jobs", "Museum", "Houses", "Quests", "Space" };
+        private static readonly string[] ChatFilterChips = { "All", "Mine", "Chat" };
         private static readonly float[] ScalePresets = { 0.85f, 1.0f, 1.15f, 1.30f };
 
         private const int MaxTrackerRows = 80;
@@ -27,6 +28,10 @@ namespace WobblyLifeDecrypted.UI
         private bool _showWindow = true;
         private int _activeTab;
         private string _activeCategory = "All";
+        private string _activeChatFilter = "All";
+        private readonly List<string> _sentChatHistory = new List<string>();
+        private int _sentChatCursor = -1;
+        private bool _suppressHostParse;
 
         // Canvas & root containers
         private Canvas _canvas;
@@ -44,9 +49,10 @@ namespace WobblyLifeDecrypted.UI
         private TextMeshProUGUI _goalLabel;
 
         // Tabs
-        private readonly Button[] _tabButtons = new Button[4];
-        private readonly WobblyButtonFx[] _tabFx = new WobblyButtonFx[4];
-        private readonly GameObject[] _tabPages = new GameObject[4];
+        private readonly Button[] _tabButtons = new Button[5];
+        private readonly WobblyButtonFx[] _tabFx = new WobblyButtonFx[5];
+        private readonly TextMeshProUGUI[] _tabLabels = new TextMeshProUGUI[5];
+        private readonly GameObject[] _tabPages = new GameObject[5];
 
         // Tab 0: Connect & Chat
         private GameObject _disconnectedCardGo;
@@ -56,6 +62,7 @@ namespace WobblyLifeDecrypted.UI
         private TMP_InputField _portField;
         private TMP_InputField _slotField;
         private TMP_InputField _passwordField;
+        private readonly List<(string Filter, Button Btn, WobblyButtonFx Fx)> _chatFilterControls = new List<(string, Button, WobblyButtonFx)>();
         private ScrollRect _chatScroll;
         private RectTransform _chatContent;
         private TextMeshProUGUI _chatBodyText;
@@ -63,6 +70,8 @@ namespace WobblyLifeDecrypted.UI
         private TMP_InputField _chatInputField;
         private int _renderedChatCount = -1;
         private string _lastChatTail = "";
+        private string _lastChatFilterRendered = "";
+        private int _lastUnreadBadge = -1;
 
         // Tab 1: Checks
         private GameObject _trackerDisconnectedGo;
@@ -82,7 +91,15 @@ namespace WobblyLifeDecrypted.UI
         private bool _lastTrackerRadarState;
         private bool _lastTrackerTrackBtnState;
 
-        // Tab 2: Tools & Unlocks
+        // Tab 2: Hints
+        private GameObject _hintsDisconnectedGo;
+        private GameObject _hintsConnectedGo;
+        private TextMeshProUGUI _hintsSummaryLabel;
+        private TextMeshProUGUI _hintsBodyText;
+        private int _renderedHintsVersion = -1;
+        private int _renderedHintPoints = -1;
+
+        // Tab 3: Tools & Unlocks
         private Button _warpBusBtn;
         private Button _warpHouseBtn;
         private Button _warpStartBtn;
@@ -95,11 +112,14 @@ namespace WobblyLifeDecrypted.UI
         private TextMeshProUGUI _vehicleLicensesLabel;
         private TextMeshProUGUI _abilitiesLabel;
 
-        // Tab 3: Assist & UI
+        // Tab 4: Assist & UI
         private ToggleRowView _compassToggleRow;
         private ToggleRowView _waypointToggleRow;
         private ToggleRowView _radarToggleRow;
         private ToggleRowView _toastsToggleRow;
+        private ToggleRowView _notifLevelRow;
+        private ToggleRowView _toastSoundsRow;
+        private ToggleRowView _livePosRow;
         private readonly List<(float Scale, Button Btn, WobblyButtonFx Fx)> _scaleButtons = new List<(float, Button, WobblyButtonFx)>();
 
         // HUD elements (Toasts, optional Compass, optional 3D Waypoint)
@@ -107,10 +127,14 @@ namespace WobblyLifeDecrypted.UI
         private GameObject _compassBannerGo;
         private Image _compassAccentDot;
         private TextMeshProUGUI _compassBannerLabel;
+        private string _lastCompassText = "";
+        private bool _lastCompassPinned;
         private GameObject _waypointGo;
         private RectTransform _waypointRect;
         private Image _waypointDot;
         private TextMeshProUGUI _waypointLabel;
+        private string _lastWaypointText = "";
+        private bool _lastWaypointPinned;
 
         // Input / cursor handle tracking so we integrate cleanly with Wobbly Life
         private PlayerControllerInputManager _lockedInputMgr;
@@ -136,6 +160,7 @@ namespace WobblyLifeDecrypted.UI
             public CanvasGroup Group;
             public Image AccentBar;
             public TextMeshProUGUI Label;
+            public string LastText = "";
         }
 
         private sealed class ToggleRowView
@@ -193,13 +218,36 @@ namespace WobblyLifeDecrypted.UI
                 SetWindowVisible(!_showWindow);
                 WobblyTheme.PlayClick();
             }
-
-            // Allow Enter key to submit chat when focused in chat field
-            if (_showWindow && _activeTab == 0 && _chatInputField != null && _chatInputField.isFocused)
+            else if (_showWindow && !typing && Input.GetKeyDown(KeyCode.Escape))
             {
-                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                SetWindowVisible(false);
+                WobblyTheme.PlayClick();
+            }
+
+            // Keyboard shortcuts inside Connect & Chat tab
+            if (_showWindow && _activeTab == 0)
+            {
+                if (_chatInputField != null && _chatInputField.isFocused)
                 {
-                    SubmitChatInput();
+                    if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    {
+                        SubmitChatInput();
+                    }
+                    else if (Input.GetKeyDown(KeyCode.UpArrow))
+                    {
+                        NavigateChatHistory(-1);
+                    }
+                    else if (Input.GetKeyDown(KeyCode.DownArrow))
+                    {
+                        NavigateChatHistory(1);
+                    }
+                }
+                else if (plugin.Session != null && !plugin.Session.IsConnected && IsConnectFieldFocused())
+                {
+                    if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    {
+                        OnConnectClicked();
+                    }
                 }
             }
 
@@ -373,8 +421,9 @@ namespace WobblyLifeDecrypted.UI
 
             _tabPages[0] = BuildConnectAndChatTab(contentHost.transform);
             _tabPages[1] = BuildChecksTab(contentHost.transform);
-            _tabPages[2] = BuildToolsAndUnlocksTab(contentHost.transform);
-            _tabPages[3] = BuildAssistAndUiTab(contentHost.transform);
+            _tabPages[2] = BuildHintsTab(contentHost.transform);
+            _tabPages[3] = BuildToolsAndUnlocksTab(contentHost.transform);
+            _tabPages[4] = BuildAssistAndUiTab(contentHost.transform);
         }
 
         private void BuildHeaderBar(Transform parent)
@@ -519,6 +568,7 @@ namespace WobblyLifeDecrypted.UI
                 );
                 _tabButtons[i] = btn;
                 _tabFx[i] = btn.GetComponent<WobblyButtonFx>();
+                _tabLabels[i] = btn.GetComponentInChildren<TextMeshProUGUI>();
             }
         }
 
@@ -535,6 +585,10 @@ namespace WobblyLifeDecrypted.UI
                 {
                     _tabFx[i].SetForcedActive(i == _activeTab);
                 }
+            }
+            if (_activeTab == 0 && Plugin.Instance?.Session != null)
+            {
+                Plugin.Instance.Session.UnreadChatCount = 0;
             }
             _nextUiSyncTime = 0f;
             _nextTrackerRefreshTime = 0f;
@@ -557,10 +611,12 @@ namespace WobblyLifeDecrypted.UI
             formVlg.childForceExpandWidth = true;
             formVlg.childForceExpandHeight = false;
 
-            _hostField = AddLabeledInputRow(formCard.transform, "Host", "archipelago.gg", Plugin.Instance.LastHost.Value, isPassword: false);
+            _hostField = AddLabeledInputRow(formCard.transform, "Host", "archipelago.gg (or paste archipelago://...)", Plugin.Instance.LastHost.Value, isPassword: false);
             _portField = AddLabeledInputRow(formCard.transform, "Port", "38281", Plugin.Instance.LastPort.Value.ToString(), isPassword: false);
             _slotField = AddLabeledInputRow(formCard.transform, "Slot", "WobblyPlayer", Plugin.Instance.LastSlot.Value, isPassword: false);
             _passwordField = AddLabeledInputRow(formCard.transform, "Password", "(optional)", Plugin.Instance.LastPassword.Value, isPassword: true);
+
+            _hostField.onValueChanged.AddListener(OnHostFieldChanged);
 
             WobblyTheme.CreateButton(
                 "ConnectBtn",
@@ -599,8 +655,42 @@ namespace WobblyLifeDecrypted.UI
             );
             _connectedCardGo.SetActive(false);
 
-            // Chat header
-            WobblyTheme.CreateLabel("ChatHeader", page.transform, "Room Chat & !hint", 14f, WobblyTheme.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
+            // Chat header + filter chips
+            var chatHdrRow = WobblyTheme.CreateRect("ChatHeaderRow", page.transform);
+            chatHdrRow.AddComponent<LayoutElement>().preferredHeight = 26f;
+            var chatHdrHlg = chatHdrRow.AddComponent<HorizontalLayoutGroup>();
+            chatHdrHlg.spacing = 6f;
+            chatHdrHlg.childAlignment = TextAnchor.MiddleLeft;
+            chatHdrHlg.childControlWidth = true;
+            chatHdrHlg.childControlHeight = true;
+            chatHdrHlg.childForceExpandWidth = false;
+            chatHdrHlg.childForceExpandHeight = true;
+
+            var chatHdrTmp = WobblyTheme.CreateLabel("ChatHeader", chatHdrRow.transform, "Room Chat & !hint", 14f, WobblyTheme.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
+            chatHdrTmp.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            foreach (var cf in ChatFilterChips)
+            {
+                string captured = cf;
+                var btn = WobblyTheme.CreateButton(
+                    $"ChatFilter_{cf}",
+                    chatHdrRow.transform,
+                    cf,
+                    WobblyButtonVariant.SubtleDark,
+                    () =>
+                    {
+                        _activeChatFilter = captured;
+                        UpdateChatFilterChipVisuals();
+                        _renderedChatCount = -1;
+                        _nextUiSyncTime = 0f;
+                    },
+                    height: 24f,
+                    fontSize: 11.5f,
+                    fixedWidth: 54f
+                );
+                _chatFilterControls.Add((captured, btn, btn.GetComponent<WobblyButtonFx>()));
+            }
+            UpdateChatFilterChipVisuals();
 
             // Scrollable chat well
             _chatScroll = WobblyTheme.CreateScrollView("ChatScroll", page.transform, out _chatContent, minHeight: 150f);
@@ -843,7 +933,58 @@ namespace WobblyLifeDecrypted.UI
             return view;
         }
 
-        // ---------------- Tab 2: Tools & Unlocks ----------------
+        // ---------------- Tab 2: Hints ----------------
+
+        private GameObject BuildHintsTab(Transform parent)
+        {
+            var page = CreateTabPageRoot("Tab_Hints", parent);
+
+            var discCard = WobblyTheme.CreateSlicedImage("HintsDisconnected", page.transform, WobblyTheme.WellSprite);
+            _hintsDisconnectedGo = discCard.gameObject;
+            _hintsDisconnectedGo.AddComponent<LayoutElement>().preferredHeight = 76f;
+            var discTmp = WobblyTheme.CreateLabel(
+                "HintsDiscLabel",
+                discCard.transform,
+                "Connect to an Archipelago room to view your active hints.",
+                14f,
+                WobblyTheme.TextCream,
+                TextAlignmentOptions.Center,
+                bold: true,
+                outlined: true
+            );
+            WobblyTheme.StretchFill(discTmp.rectTransform, 14f, 10f, 14f, 10f);
+
+            _hintsConnectedGo = WobblyTheme.CreateRect("HintsConnected", page.transform);
+            var connLe = _hintsConnectedGo.AddComponent<LayoutElement>();
+            connLe.flexibleHeight = 1f;
+            connLe.flexibleWidth = 1f;
+            var connVlg = _hintsConnectedGo.AddComponent<VerticalLayoutGroup>();
+            connVlg.spacing = 7f;
+            connVlg.childControlWidth = true;
+            connVlg.childControlHeight = true;
+            connVlg.childForceExpandWidth = true;
+            connVlg.childForceExpandHeight = false;
+
+            _hintsSummaryLabel = WobblyTheme.CreateLabel(
+                "HintsSummary",
+                _hintsConnectedGo.transform,
+                "Hint Points: 0 / 0",
+                13.5f,
+                WobblyTheme.TextGold,
+                TextAlignmentOptions.MidlineLeft,
+                bold: true,
+                outlined: true
+            );
+
+            WobblyTheme.CreateScrollView("HintsScroll", _hintsConnectedGo.transform, out var hintsContent, minHeight: 240f);
+            _hintsBodyText = WobblyTheme.CreateLabel("HintsBody", hintsContent, "", 13f, WobblyTheme.TextCream, TextAlignmentOptions.TopLeft, bold: false, outlined: false);
+            _hintsBodyText.richText = true;
+
+            _hintsConnectedGo.SetActive(false);
+            return page;
+        }
+
+        // ---------------- Tab 3: Tools & Unlocks ----------------
 
         private GameObject BuildToolsAndUnlocksTab(Transform parent)
         {
@@ -971,6 +1112,40 @@ namespace WobblyLifeDecrypted.UI
                 () =>
                 {
                     Plugin.Instance.ShowItemToasts.Value = !Plugin.Instance.ShowItemToasts.Value;
+                    SyncAssistToggleVisuals();
+                }
+            );
+
+            _notifLevelRow = AddToggleRow(
+                uiCard,
+                "Toast Verbosity",
+                "Cycle between All (items, hints & chat), Items & Hints only, or Off.",
+                () =>
+                {
+                    string cur = Plugin.Instance.NotificationLevel.Value;
+                    Plugin.Instance.NotificationLevel.Value = cur == "All" ? "ItemsAndHints" : (cur == "ItemsAndHints" ? "Off" : "All");
+                    SyncAssistToggleVisuals();
+                }
+            );
+
+            _toastSoundsRow = AddToggleRow(
+                uiCard,
+                "Notification Sound Cues",
+                "Play a gentle UI sound when receiving progression items, hints, or traps.",
+                () =>
+                {
+                    Plugin.Instance.ToastSounds.Value = !Plugin.Instance.ToastSounds.Value;
+                    SyncAssistToggleVisuals();
+                }
+            );
+
+            _livePosRow = AddToggleRow(
+                uiCard,
+                "Web Live Map Position Sync",
+                "Publish your world & coordinates to Archipelago DataStorage for the website Live Map.",
+                () =>
+                {
+                    Plugin.Instance.PublishLiveMapPosition.Value = !Plugin.Instance.PublishLiveMapPosition.Value;
                     SyncAssistToggleVisuals();
                 }
             );
@@ -1190,6 +1365,18 @@ namespace WobblyLifeDecrypted.UI
                 _connectedSummaryLabel.text = $"Connected as {session.SlotName} ({session.CheckedCount}/{session.TotalLocations} checks)";
             }
 
+            // Update unread badge on Connect & Chat tab
+            int unread = _activeTab == 0 ? 0 : session.UnreadChatCount;
+            if (_activeTab == 0 && session.UnreadChatCount > 0)
+            {
+                session.UnreadChatCount = 0;
+            }
+            if (unread != _lastUnreadBadge && _tabLabels[0] != null)
+            {
+                _lastUnreadBadge = unread;
+                _tabLabels[0].text = unread > 0 ? $"Chat ({unread})" : TabTitles[0];
+            }
+
             if (_activeTab == 0)
             {
                 RefreshChatLog(session);
@@ -1199,6 +1386,10 @@ namespace WobblyLifeDecrypted.UI
                 RefreshChecksTab(session);
             }
             else if (_activeTab == 2)
+            {
+                RefreshHintsTab(session);
+            }
+            else if (_activeTab == 3)
             {
                 RefreshToolsAndUnlocksTab(session);
             }
@@ -1289,23 +1480,35 @@ namespace WobblyLifeDecrypted.UI
             if (_chatBodyText == null) return;
             var history = session.ChatHistory;
             string tail = history.Count > 0 ? history[history.Count - 1].Text : "";
-            if (history.Count == _renderedChatCount && string.Equals(tail, _lastChatTail, StringComparison.Ordinal))
+            if (history.Count == _renderedChatCount
+                && string.Equals(tail, _lastChatTail, StringComparison.Ordinal)
+                && string.Equals(_activeChatFilter, _lastChatFilterRendered, StringComparison.Ordinal))
             {
                 return;
             }
             _renderedChatCount = history.Count;
             _lastChatTail = tail;
+            _lastChatFilterRendered = _activeChatFilter;
 
-            if (history.Count == 0)
-            {
-                _chatBodyText.text = "<color=#EED8A6><i>No room messages yet. Connect to see items, checks, and !hint replies.</i></color>";
-                return;
-            }
-
-            var sb = new System.Text.StringBuilder(history.Count * 48);
+            var filtered = new List<ChatLine>(history.Count);
             for (int i = 0; i < history.Count; i++)
             {
                 var line = history[i];
+                if (_activeChatFilter == "Mine" && !line.IsAboutMe) continue;
+                if (_activeChatFilter == "Chat" && line.Category != ChatCategory.Chat && line.Category != ChatCategory.Hint) continue;
+                filtered.Add(line);
+            }
+
+            if (filtered.Count == 0)
+            {
+                _chatBodyText.text = "<color=#EED8A6><i>No matching room messages yet. Connect to see items, checks, and !hint replies.</i></color>";
+                return;
+            }
+
+            var sb = new System.Text.StringBuilder(filtered.Count * 48);
+            for (int i = 0; i < filtered.Count; i++)
+            {
+                var line = filtered[i];
                 string hex = ColorUtility.ToHtmlStringRGB(line.Color);
                 string escaped = EscapeTmpRichText(line.Text ?? "");
                 if (i > 0) sb.Append('\n');
@@ -1317,6 +1520,69 @@ namespace WobblyLifeDecrypted.UI
             {
                 Canvas.ForceUpdateCanvases();
                 _chatScroll.verticalNormalizedPosition = 0f;
+            }
+        }
+
+        private void RefreshHintsTab(ApSessionManager session)
+        {
+            if (_hintsDisconnectedGo != null) _hintsDisconnectedGo.SetActive(!session.IsConnected);
+            if (_hintsConnectedGo != null) _hintsConnectedGo.SetActive(session.IsConnected);
+            if (!session.IsConnected) return;
+
+            if (_renderedHintsVersion == session.HintsVersion && _renderedHintPoints == session.HintPoints)
+            {
+                return;
+            }
+            _renderedHintsVersion = session.HintsVersion;
+            _renderedHintPoints = session.HintPoints;
+
+            int unfoundForMe = 0;
+            int unfoundForOthers = 0;
+            int foundCount = 0;
+            foreach (var h in session.Hints)
+            {
+                if (h.Found) foundCount++;
+                else if (h.IsForMe) unfoundForMe++;
+                else unfoundForOthers++;
+            }
+
+            _hintsSummaryLabel.text = $"Hint Points: {session.HintPoints} / {session.HintCost}   •   For Me: {unfoundForMe}  |  For Others: {unfoundForOthers}  |  Found: {foundCount}";
+
+            if (session.Hints.Count == 0)
+            {
+                _hintsBodyText.text = "<color=#EED8A6><i>No hints yet. Use !hint &lt;item&gt; in Chat or click Hint on any check in the Checks tab.</i></color>";
+                return;
+            }
+
+            var sb = new System.Text.StringBuilder(session.Hints.Count * 80);
+            AppendHintSection(sb, "FOR ME (UNFOUND)", session.Hints.Where(h => !h.Found && h.IsForMe));
+            AppendHintSection(sb, "FOR OTHERS (IN MY WORLD)", session.Hints.Where(h => !h.Found && !h.IsForMe));
+            AppendHintSection(sb, "FOUND", session.Hints.Where(h => h.Found), muted: true);
+            _hintsBodyText.text = sb.ToString();
+        }
+
+        private static void AppendHintSection(System.Text.StringBuilder sb, string header, IEnumerable<HintEntry> entries, bool muted = false)
+        {
+            var list = entries.ToList();
+            if (list.Count == 0) return;
+
+            if (sb.Length > 0) sb.Append("\n\n");
+            sb.Append("<color=#FFE57F><b>").Append(header).Append(" (").Append(list.Count).Append(")</b></color>");
+            foreach (var h in list)
+            {
+                string itemHex = muted ? "B8A88A" : ColorUtility.ToHtmlStringRGB(ApSessionManager.ColorForFlags(h.Flags));
+                string metaHex = muted ? "96886F" : "FFF6D6";
+                sb.Append("\n• <color=#").Append(itemHex).Append("><b>").Append(EscapeTmpRichText(h.ItemName)).Append("</b></color>");
+                sb.Append("<color=#").Append(metaHex).Append(">  @  ").Append(EscapeTmpRichText(h.LocationName));
+                if (h.IsForMe && !h.IsFromMe)
+                {
+                    sb.Append(" (").Append(EscapeTmpRichText(h.FinderName)).Append(")");
+                }
+                else if (!h.IsForMe)
+                {
+                    sb.Append(" -> ").Append(EscapeTmpRichText(h.ReceiverName));
+                }
+                sb.Append("</color>");
             }
         }
 
@@ -1486,18 +1752,29 @@ namespace WobblyLifeDecrypted.UI
                 var slot = _toastSlots[i];
                 if (toasts == null || i >= toasts.Count)
                 {
-                    if (slot.Root.activeSelf) slot.Root.SetActive(false);
+                    if (slot.Root.activeSelf)
+                    {
+                        slot.Root.SetActive(false);
+                        slot.LastText = "";
+                    }
                     continue;
                 }
 
                 var t = toasts[i];
                 if (!slot.Root.activeSelf) slot.Root.SetActive(true);
-                slot.Label.text = t.Text;
-                slot.Label.color = Color.Lerp(t.Color, Color.white, 0.25f);
-                slot.AccentBar.color = t.Color;
+                if (!string.Equals(slot.LastText, t.Text, StringComparison.Ordinal))
+                {
+                    slot.LastText = t.Text;
+                    slot.Label.text = t.Text;
+                    slot.Label.color = Color.Lerp(t.Color, Color.white, 0.25f);
+                    slot.AccentBar.color = t.Color;
+                }
 
+                float age = now - t.CreatedTime;
                 float remaining = t.ExpireTime - now;
-                slot.Group.alpha = remaining < 0.6f ? Mathf.Clamp01(remaining / 0.6f) : 1f;
+                float fadeIn = age < 0.18f ? Mathf.Clamp01(age / 0.18f) : 1f;
+                float fadeOut = remaining < 0.6f ? Mathf.Clamp01(remaining / 0.6f) : 1f;
+                slot.Group.alpha = Mathf.Min(fadeIn, fadeOut);
             }
         }
 
@@ -1509,15 +1786,24 @@ namespace WobblyLifeDecrypted.UI
 
             if (string.IsNullOrEmpty(banner))
             {
-                if (_compassBannerGo.activeSelf) _compassBannerGo.SetActive(false);
+                if (_compassBannerGo.activeSelf)
+                {
+                    _compassBannerGo.SetActive(false);
+                    _lastCompassText = "";
+                }
                 return;
             }
 
             if (!_compassBannerGo.activeSelf) _compassBannerGo.SetActive(true);
             bool pinned = Plugin.Instance.Compass.PinnedLocationId.HasValue;
-            _compassAccentDot.color = pinned ? WobblyTheme.TextGold : WobblyTheme.AccentSky;
-            _compassBannerLabel.text = banner;
-            _compassBannerLabel.color = pinned ? WobblyTheme.TextGold : WobblyTheme.TextLight;
+            if (!string.Equals(_lastCompassText, banner, StringComparison.Ordinal) || _lastCompassPinned != pinned)
+            {
+                _lastCompassText = banner;
+                _lastCompassPinned = pinned;
+                _compassAccentDot.color = pinned ? WobblyTheme.TextGold : WobblyTheme.AccentSky;
+                _compassBannerLabel.text = banner;
+                _compassBannerLabel.color = pinned ? WobblyTheme.TextGold : WobblyTheme.TextLight;
+            }
         }
 
         private void UpdateWorldWaypoint()
@@ -1528,7 +1814,11 @@ namespace WobblyLifeDecrypted.UI
 
             if (!enabled || compass == null || !compass.HasActiveTarget)
             {
-                if (_waypointGo.activeSelf) _waypointGo.SetActive(false);
+                if (_waypointGo.activeSelf)
+                {
+                    _waypointGo.SetActive(false);
+                    _lastWaypointText = "";
+                }
                 return;
             }
 
@@ -1557,12 +1847,17 @@ namespace WobblyLifeDecrypted.UI
             if (!_waypointGo.activeSelf) _waypointGo.SetActive(true);
             bool pinned = compass.PinnedLocationId.HasValue;
             string text = $"{compass.ActiveTargetLabel} ({compass.ActiveTargetDistance}m)";
-            _waypointLabel.text = text;
-            _waypointLabel.color = pinned ? WobblyTheme.TextGold : WobblyTheme.TextLight;
-            _waypointDot.color = pinned ? WobblyTheme.TextGold : WobblyTheme.AccentSky;
+            if (!string.Equals(_lastWaypointText, text, StringComparison.Ordinal) || _lastWaypointPinned != pinned)
+            {
+                _lastWaypointText = text;
+                _lastWaypointPinned = pinned;
+                _waypointLabel.text = text;
+                _waypointLabel.color = pinned ? WobblyTheme.TextGold : WobblyTheme.TextLight;
+                _waypointDot.color = pinned ? WobblyTheme.TextGold : WobblyTheme.AccentSky;
+                float pillWidth = Mathf.Clamp(text.Length * 8.2f + 42f, 160f, 360f);
+                _waypointRect.sizeDelta = new Vector2(pillWidth, 32f);
+            }
 
-            float pillWidth = Mathf.Clamp(text.Length * 8.2f + 42f, 160f, 360f);
-            _waypointRect.sizeDelta = new Vector2(pillWidth, 32f);
             _waypointRect.anchoredPosition = localPos;
         }
 
@@ -1585,12 +1880,59 @@ namespace WobblyLifeDecrypted.UI
             _nextUiSyncTime = 0f;
         }
 
+        private void OnHostFieldChanged(string value)
+        {
+            if (_suppressHostParse || string.IsNullOrWhiteSpace(value)) return;
+            if (ApMessageFormatter.TryParseConnectionString(value, out string host, out int port, out string slot, out string password))
+            {
+                _suppressHostParse = true;
+                try
+                {
+                    if (_hostField != null) _hostField.text = host;
+                    if (_portField != null) _portField.text = port.ToString();
+                    if (!string.IsNullOrEmpty(slot) && _slotField != null) _slotField.text = slot;
+                    if (!string.IsNullOrEmpty(password) && _passwordField != null) _passwordField.text = password;
+                }
+                finally
+                {
+                    _suppressHostParse = false;
+                }
+            }
+        }
+
+        private bool IsConnectFieldFocused()
+        {
+            return (_hostField != null && _hostField.isFocused)
+                || (_portField != null && _portField.isFocused)
+                || (_slotField != null && _slotField.isFocused)
+                || (_passwordField != null && _passwordField.isFocused);
+        }
+
+        private void NavigateChatHistory(int direction)
+        {
+            if (_chatInputField == null || _sentChatHistory.Count == 0) return;
+            if (_sentChatCursor < 0)
+            {
+                _sentChatCursor = _sentChatHistory.Count;
+            }
+            _sentChatCursor = Mathf.Clamp(_sentChatCursor + direction, 0, _sentChatHistory.Count);
+            _chatInputField.text = _sentChatCursor < _sentChatHistory.Count ? _sentChatHistory[_sentChatCursor] : "";
+            _chatInputField.caretPosition = _chatInputField.text.Length;
+        }
+
         private void SubmitChatInput()
         {
             if (_chatInputField == null) return;
             string msg = _chatInputField.text;
             if (string.IsNullOrWhiteSpace(msg)) return;
-            Plugin.Instance?.Session?.SendChat(msg);
+            string trimmed = msg.Trim();
+            if (_sentChatHistory.Count == 0 || _sentChatHistory[_sentChatHistory.Count - 1] != trimmed)
+            {
+                _sentChatHistory.Add(trimmed);
+                if (_sentChatHistory.Count > 40) _sentChatHistory.RemoveAt(0);
+            }
+            _sentChatCursor = _sentChatHistory.Count;
+            Plugin.Instance?.Session?.SendChat(trimmed);
             _chatInputField.text = "";
             _chatInputField.ActivateInputField();
         }
@@ -1611,6 +1953,25 @@ namespace WobblyLifeDecrypted.UI
             SetToggleRowState(_waypointToggleRow, p.ShowWorldWaypoint.Value);
             SetToggleRowState(_radarToggleRow, p.ShowTrackerDistances.Value);
             SetToggleRowState(_toastsToggleRow, p.ShowItemToasts.Value);
+            SetToggleRowState(_toastSoundsRow, p.ToastSounds.Value);
+            SetToggleRowState(_livePosRow, p.PublishLiveMapPosition.Value);
+
+            if (_notifLevelRow != null)
+            {
+                string lvl = p.NotificationLevel.Value;
+                _notifLevelRow.StateLabel.text = lvl == "ItemsAndHints" ? "Items" : lvl;
+                bool active = !string.Equals(lvl, "Off", StringComparison.OrdinalIgnoreCase);
+                WobblyTheme.GetButtonSprites(active ? WobblyButtonVariant.PrimaryGreen : WobblyButtonVariant.SubtleDark, out var normal, out var hover);
+                _notifLevelRow.Fx.SetSprites(normal, hover);
+            }
+        }
+
+        private void UpdateChatFilterChipVisuals()
+        {
+            foreach (var chip in _chatFilterControls)
+            {
+                chip.Fx.SetForcedActive(string.Equals(chip.Filter, _activeChatFilter, StringComparison.Ordinal));
+            }
         }
 
         private void UpdateCategoryChipVisuals()

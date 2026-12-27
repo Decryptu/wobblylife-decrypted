@@ -21,6 +21,7 @@ namespace WobblyLifeDecrypted.Core
         private float _gravityTrapEndTime;
         private bool _gravityTrapActive;
         private Vector3 _savedGravity = new Vector3(0f, -9.81f, 0f);
+        private float _lastInboundDeathLinkTime = -999f;
 
         internal static bool SuppressOutgoingDeathLink { get; private set; }
         internal static bool IsGrantingApItem { get; private set; }
@@ -116,6 +117,12 @@ namespace WobblyLifeDecrypted.Core
                 return;
             }
 
+            // Publish live player position to AP DataStorage for the web Live Map
+            string activeWorld = GameInstance.Instance.GetActiveLoadScene() == LoadScene.Space
+                ? "space"
+                : "wobbly_island";
+            _session.PublishPlayerPosition(activeWorld, character.GetPlayerPosition());
+
             // Grant starting cash once per isolated AP save
             if (!ApSaveContext.State.StartingCashGranted && _session.SlotConfig.StartingCash > 0)
             {
@@ -124,7 +131,8 @@ namespace WobblyLifeDecrypted.Core
                 ApSaveContext.SaveSidecar();
             }
 
-            // Process queued AP items
+            // Process queued AP items (batching bulk offline/replay arrivals so toasts don't flood)
+            var newlyReceived = new List<ReceivedItemEvent>();
             while (_session.TryDequeuePendingGrant(out var ev))
             {
                 bool isNew = ev.Index >= ApSaveContext.State.LastReceivedIndex;
@@ -141,18 +149,45 @@ namespace WobblyLifeDecrypted.Core
                 if (isNew)
                 {
                     ApSaveContext.State.LastReceivedIndex = ev.Index + 1;
-                    ApSaveContext.SaveSidecar();
-                    _session.PushToast(
-                        $"Received: {ev.ItemName} (from {ev.SenderName})",
-                        ApSessionManager.ColorForFlags(ev.Flags)
-                    );
+                    newlyReceived.Add(ev);
                 }
             }
 
-            // Process queued DeathLinks
+            if (newlyReceived.Count > 0)
+            {
+                ApSaveContext.SaveSidecar();
+                if (newlyReceived.Count > 3 && newlyReceived.TrueForAll(x => x.IsInitialReplay))
+                {
+                    _session.PushToast(
+                        $"Received {newlyReceived.Count} items while away — check Chat!",
+                        new Color(0.95f, 0.78f, 0.35f),
+                        playCue: true
+                    );
+                }
+                else
+                {
+                    foreach (var ev in newlyReceived)
+                    {
+                        bool isNotable = (ev.Flags & (Archipelago.MultiClient.Net.Enums.ItemFlags.Advancement
+                            | Archipelago.MultiClient.Net.Enums.ItemFlags.NeverExclude
+                            | Archipelago.MultiClient.Net.Enums.ItemFlags.Trap)) != 0;
+                        _session.PushToast(
+                            ApMessageFormatter.FormatReceivedToast(ev.ItemName, ev.SenderName, ev.SenderSlot, ev.OwnSlot),
+                            ApSessionManager.ColorForFlags(ev.Flags),
+                            playCue: isNotable
+                        );
+                    }
+                }
+            }
+
+            // Process queued DeathLinks (with 5s inbound debounce to prevent death loops)
             if (_session.TryDequeuePendingDeathLink(out var dl))
             {
-                ApplyIncomingDeathLink(character, dl.Source, dl.Cause);
+                if (Time.unscaledTime - _lastInboundDeathLinkTime >= 5f)
+                {
+                    _lastInboundDeathLinkTime = Time.unscaledTime;
+                    ApplyIncomingDeathLink(character, dl.Source, dl.Cause);
+                }
             }
         }
 

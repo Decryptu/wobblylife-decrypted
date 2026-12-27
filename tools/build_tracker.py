@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import importlib.util
 import io
 import json
 import sys
 import types
+import zlib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -16,6 +18,7 @@ from PIL import Image, ImageDraw
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRACKER_DIR = REPO_ROOT / "tracker"
+MAP_DATA_PATH = REPO_ROOT / "site" / "data" / "map.json"
 DEFAULT_OUTPUT = REPO_ROOT / "dist" / "wobbly_life_tracker.zip"
 
 MAP_SIZE = 768
@@ -64,8 +67,66 @@ def render_badge_png(bg: tuple[int, int, int], label: str) -> bytes:
     return buf.getvalue()
 
 
-def render_world_map_png(title: str, bg: tuple[int, int, int], grid_col: tuple[int, int, int]) -> bytes:
-    """Render an original clean stylized coordinate map background for PopTracker."""
+def _load_map_worlds() -> dict[str, dict]:
+    if not MAP_DATA_PATH.is_file():
+        return {}
+    data = json.loads(MAP_DATA_PATH.read_text(encoding="utf-8"))
+    return {w["key"]: w for w in data.get("worlds", [])}
+
+
+def render_world_map_png(
+    title: str,
+    bg: tuple[int, int, int],
+    grid_col: tuple[int, int, int],
+    world_data: dict | None = None,
+) -> bytes:
+    """Render a topographic map background for PopTracker (from site/data/map.json when available)."""
+    if world_data is not None:
+        w = int(world_data["w"])
+        h = int(world_data["h"])
+        raw = zlib.decompress(base64.b64decode(world_data["grid"]))
+        theme = world_data.get("theme", "island")
+        terrain = Image.new("RGBA", (w, h), bg + (255,))
+        px = terrain.load()
+        assert px is not None
+        for py in range(h):
+            gz = h - 1 - py
+            row_off = gz * w
+            for gx in range(w):
+                v = raw[row_off + gx]
+                if v == 0:
+                    px[gx, py] = (27, 109, 166, 255) if theme == "island" else (11, 14, 30, 255)
+                elif theme == "island":
+                    t = (v - 1) / 254.0
+                    if t < 0.05:
+                        col = (238, 214, 148)
+                    elif t < 0.45:
+                        col = (94, 174, 82)
+                    elif t < 0.75:
+                        col = (142, 138, 108)
+                    else:
+                        col = (238, 244, 252)
+                    px[gx, py] = col + (255,)
+                else:
+                    t = (v - 1) / 254.0
+                    col = (int(42 + t * 140), int(64 + t * 150), int(130 + t * 120))
+                    px[gx, py] = col + (255,)
+
+        img = Image.new("RGBA", (MAP_SIZE, MAP_SIZE), ((27, 109, 166, 255) if theme == "island" else (11, 14, 30, 255)))
+        usable = MAP_SIZE - 2 * MAP_PADDING
+        resized = terrain.resize((usable, usable), Image.Resampling.BILINEAR)
+        img.paste(resized, (MAP_PADDING, MAP_PADDING))
+        draw = ImageDraw.Draw(img)
+        draw.rectangle(
+            (MAP_PADDING, MAP_PADDING, MAP_SIZE - MAP_PADDING, MAP_SIZE - MAP_PADDING),
+            outline=(230, 238, 250, 180),
+            width=2,
+        )
+        draw.text((MAP_PADDING, 16), f"{title} — Topographic Overview (N ↑)", fill=(235, 242, 255, 255))
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        return buf.getvalue()
+
     img = Image.new("RGBA", (MAP_SIZE, MAP_SIZE), bg + (255,))
     draw = ImageDraw.Draw(img)
 
@@ -129,20 +190,26 @@ def _project_to_map(pos: tuple[float, float, float], bounds: tuple[float, float,
     return max(MAP_PADDING, min(MAP_SIZE - MAP_PADDING, px)), max(MAP_PADDING, min(MAP_SIZE - MAP_PADDING, py))
 
 
-def generate_location_data() -> tuple[str, str]:
+def generate_location_data(map_worlds: dict[str, dict] | None = None) -> tuple[str, str]:
     """Generate locations/locations.json (with map_locations) and location_mapping.lua."""
     specs = _load_location_specs()
+    map_worlds = map_worlds or {}
 
-    # Compute per-world (x, z) bounding boxes for map pin projection
+    # Compute per-world (x, z) bounding boxes (matching map.json exactly when available)
     bounds_by_world: dict[str, tuple[float, float, float, float]] = {}
     for world in ("wobbly_island", "space"):
-        pts = [s.pos for s in specs if s.world == world and s.pos is not None]
-        if pts:
-            xs = [p[0] for p in pts]
-            zs = [p[2] for p in pts]
-            bounds_by_world[world] = (min(xs), max(xs), min(zs), max(zs))
+        if world in map_worlds:
+            mw = map_worlds[world]
+            ox, oz, cell = mw["origin"]
+            bounds_by_world[world] = (ox, ox + mw["w"] * cell, oz, oz + mw["h"] * cell)
         else:
-            bounds_by_world[world] = (-1500.0, 1500.0, -1500.0, 1500.0)
+            pts = [s.pos for s in specs if s.world == world and s.pos is not None]
+            if pts:
+                xs = [p[0] for p in pts]
+                zs = [p[2] for p in pts]
+                bounds_by_world[world] = (min(xs), max(xs), min(zs), max(zs))
+            else:
+                bounds_by_world[world] = (-1500.0, 1500.0, -1500.0, 1500.0)
 
     by_region: dict[str, list] = {}
     lua_lines = ["LOCATION_MAPPING = {"]
@@ -179,7 +246,8 @@ def generate_location_data() -> tuple[str, str]:
 
 
 def build_tracker(output: Path) -> Path:
-    locations_json, location_mapping_lua = generate_location_data()
+    map_worlds = _load_map_worlds()
+    locations_json, location_mapping_lua = generate_location_data(map_worlds)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
@@ -190,11 +258,11 @@ def build_tracker(output: Path) -> Path:
         archive.writestr("scripts/autotracking/location_mapping.lua", location_mapping_lua)
         archive.writestr(
             "images/maps/wobbly_island.png",
-            render_world_map_png("Wobbly Island", (22, 34, 48), (44, 68, 92)),
+            render_world_map_png("Wobbly Island", (22, 34, 48), (44, 68, 92), map_worlds.get("wobbly_island")),
         )
         archive.writestr(
             "images/maps/space.png",
-            render_world_map_png("Space Sector", (14, 16, 32), (48, 52, 96)),
+            render_world_map_png("Space Sector", (14, 16, 32), (48, 52, 96), map_worlds.get("space")),
         )
         for icon_name, (bg, label) in sorted(ICON_SPECS.items()):
             archive.writestr(f"images/items/{icon_name}.png", render_badge_png(bg, label))

@@ -14,7 +14,7 @@ namespace WobblyLifeDecrypted
     {
         public const string PluginGuid = "com.decrypt.wobblylife.archipelago";
         public const string PluginName = "Wobbly Life Decrypted";
-        public const string PluginVersion = "1.2.0";
+        public const string PluginVersion = "1.3.0";
 
         internal static Plugin Instance { get; private set; }
         internal static ManualLogSource Log => Instance.Logger;
@@ -25,6 +25,9 @@ namespace WobblyLifeDecrypted
         internal ConfigEntry<string> LastPassword { get; private set; }
         internal ConfigEntry<KeyCode> ToggleUiKey { get; private set; }
         internal ConfigEntry<bool> ShowItemToasts { get; private set; }
+        internal ConfigEntry<string> NotificationLevel { get; private set; }
+        internal ConfigEntry<bool> ToastSounds { get; private set; }
+        internal ConfigEntry<bool> PublishLiveMapPosition { get; private set; }
         internal ConfigEntry<float> UiScale { get; private set; }
         internal ConfigEntry<bool> ShowCompassHud { get; private set; }
         internal ConfigEntry<bool> ShowWorldWaypoint { get; private set; }
@@ -47,6 +50,9 @@ namespace WobblyLifeDecrypted
             LastPassword = Config.Bind("Connection", "Password", "", "Optional Archipelago room password.");
             ToggleUiKey = Config.Bind("UI", "ToggleKey", KeyCode.F8, "Key to toggle the Archipelago overlay (F8 by default to avoid UnityExplorer F7).");
             ShowItemToasts = Config.Bind("UI", "ShowItemToasts", true, "Show notification toasts when items are received or checks are sent.");
+            NotificationLevel = Config.Bind("UI", "NotificationLevel", "All", "Toast notification level: All, ItemsAndHints, or Off.");
+            ToastSounds = Config.Bind("UI", "ToastSounds", true, "Play a subtle UI sound cue when receiving progression items or traps.");
+            PublishLiveMapPosition = Config.Bind("Tracker", "PublishLiveMapPosition", true, "Publish your live world & coordinates to Archipelago DataStorage for the web Live Map.");
             UiScale = Config.Bind("UI", "Scale", 1.0f, "Scale multiplier for the Archipelago in-game UI (0.85 to 1.30).");
 
             ShowCompassHud = Config.Bind("Assist", "ShowCompassHud", false, "Optional real-time Compass HUD showing direction and distance to the nearest or pinned check (off by default).");

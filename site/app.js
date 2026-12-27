@@ -15,7 +15,7 @@
     {
       id: "plugin",
       roles: ["join", "host", "solo"],
-      title: "Install WobblyLifeDecrypted-plugin-1.2.0.zip",
+      title: "Install WobblyLifeDecrypted-plugin-1.3.0.zip",
       note: "Extract into BepInEx/plugins/WobblyLifeDecrypted/ so WobblyLifeDecrypted.dll, Archipelago.MultiClient.Net.dll, and websocket-sharp.dll sit together."
     },
     {
@@ -39,7 +39,7 @@
     {
       id: "tracker",
       roles: ["tracker"],
-      title: "Load wobbly_life_tracker-1.2.0.zip in PopTracker (Optional)",
+      title: "Load wobbly_life_tracker-1.3.0.zip in PopTracker (Optional)",
       note: "Place in PopTracker/packs/, open the pack, and click the AP icon to auto-track items and map pins."
     },
     {

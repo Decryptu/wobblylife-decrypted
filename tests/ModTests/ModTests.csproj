@@ -21,6 +21,7 @@
     <Compile Include="..\..\mod\Core\IdSpace.cs" Link="ModCore\IdSpace.cs" />
     <Compile Include="..\..\mod\Core\ApSlotConfig.cs" Link="ModCore\ApSlotConfig.cs" />
     <Compile Include="..\..\mod\Core\SlotKeyUtility.cs" Link="ModCore\SlotKeyUtility.cs" />
+    <Compile Include="..\..\mod\Core\ApMessageFormatter.cs" Link="ModCore\ApMessageFormatter.cs" />
   </ItemGroup>
 
 </Project>

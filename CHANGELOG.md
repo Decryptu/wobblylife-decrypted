@@ -2,6 +2,24 @@
 
 All notable changes to **Wobbly Life Decrypted** are documented here.
 
+## v1.3.0
+
+- **Interactive Topographic Live Web Map (`site/map.html`, `site/map.js`, `site/tracker.js`):**
+  - Added `tools/extract_map_geometry.py` to stitch Wobbly Island's 36 Unity `TerrainData` heightmap tiles and Space Sector's terrain/station footprints into a compact numeric grid (`site/data/map.json`, 103 KiB — zero raw textures, models, or game prose).
+  - Built a browser-side hillshaded & contoured topographic `<canvas>` map with pan/zoom/pinch, `sqrt(zoom)` pin scaling, category/progress/search filters, hover tooltips, click-to-inspect details, and an off-map checks list (milestones, museum, quests, fishing, secrets, shops, interiors).
+  - Added read-only Archipelago WebSocket tracking (`tags: ["Tracker"]`, `slot_data: true`) with `wss://` → `ws://` fallback, backoff reconnect, `archipelago://slot:pass@host:port` URI paste auto-fill, `LocationScouts` item/owner display, 60s newly-found pulse highlights, `Spoiler.txt` upload, offline manual tracking, and **live player position tracking** via AP DataStorage (`wobblylife_pos_{team}_{slot}`).
+  - Upgraded PopTracker's map generator (`tools/build_tracker.py`) to render `wobbly_island.png` and `space.png` from the same real terrain heightmap and projection.
+- **In-Game Notification & Player Username Overhaul (`ApMessageFormatter.cs`, `ApSessionManager.cs`, `ItemGrantService.cs`):**
+  - Sending a check for another player now displays a classification-colored `"Sent {Item} to {ReceiverAlias}!"` toast (without double-toasting self-found checks).
+  - Receiving items now distinguishes `"Found {Item}!"` (self), `"Received {Item} from {SenderAlias}"` (other player), and `"Received {Item} (Server)"` (server/slot 0).
+  - Added bulk reconnect arrival batching (>3 offline items summarized in one toast), rich-text tag sanitization for player aliases, Hint/Chat/ServerChat/Goal toasts, dynamic toast durations, smooth fade-in/fade-out, throttled FMOD sound cues, and a `NotificationLevel` setting (`All` / `ItemsAndHints` / `Off`).
+- **Hints Tab, Live Position Sync & Overlay QoL (`ArchipelagoOverlay.cs`):**
+  - Added a dedicated **Hints** tab powered by `session.Hints.TrackHints` showing live `Hint Points / Hint Cost` and classification-colored **For Me**, **For Others**, and **Found** sections.
+  - Added live player position publishing to AP DataStorage (`PublishLiveMapPosition`, toggleable in Assist & UI).
+  - Added `archipelago://` / `host:port` paste auto-fill, `Enter`-to-connect, `Escape`-to-close, `Up`/`Down` chat command history, chat filter chips (`All` / `Mine` / `Chat`), and an unread chat badge.
+- **Reliability & Performance Fixes:**
+  - Added session-generation callback guards (`_sessionGen`), offline check queuing on transient disconnects, persisted `GoalSent` in `ap_state.json`, a 5-second inbound DeathLink debounce, and cached TMP strings for Toasts/Compass/3D Waypoint to eliminate per-frame mesh rebuilds.
+
 ## v1.2.0
 
 - **Native Wobbly Life In-Game UI/UX Rework (`uGUI` + `TextMeshPro`):**

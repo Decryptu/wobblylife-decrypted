@@ -28,6 +28,7 @@ namespace WobblyLifeDecrypted.Core
         public bool HasSpaceLicense { get; set; }
         public bool DefeatedVoidBoss { get; set; }
         public bool OwnsMansion { get; set; }
+        public bool GoalSent { get; set; }
     }
 
     /// <summary>

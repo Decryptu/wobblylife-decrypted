@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive Wobbly Island & Space Sector Archipelago live map tracker for Wobbly Life Decrypted." />
+  <title>Live Map — Wobbly Life Decrypted</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./map.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container map-wrap topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="Unimpressed Wobbly" width="38" height="38" />
+        <span>Wobbly Life Decrypted</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="./index.html#setup">Setup</a>
+        <a href="./index.html#yaml">YAML Options</a>
+        <a href="./map.html" aria-current="page">Live Map</a>
+        <a href="./index.html#logic">World &amp; Logic</a>
+        <a href="https://github.com/Decryptu/wobblylife-decrypted/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/Decryptu/wobblylife-decrypted" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container map-wrap main-wrap">
+    <!-- LIVE ARCHIPELAGO SESSION CONNECTION -->
+    <section class="menu-section" aria-labelledby="connect-heading">
+      <div class="wobbly-panel">
+        <div class="panel-topbar">
+          <div>
+            <h2 id="connect-heading">Live Archipelago Session Tracker</h2>
+            <p class="panel-note">Connect read-only to your Archipelago room to track checks, scouted items, and your live Wobbly position. Paste <code>archipelago://slot:pass@host:port</code> to auto-fill.</p>
+          </div>
+          <div class="progress-readout" aria-live="polite">
+            <span id="overallProgressText">0 / 0</span>
+            <div class="wobbly-meter"><div class="wobbly-meter-fill" id="overallProgressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="wobbly-well">
+          <form id="connectForm" class="connect-grid" autocomplete="off">
+            <div class="field-group">
+              <label for="apAddress">Room Address</label>
+              <input id="apAddress" type="text" placeholder="archipelago.gg:38281" />
+            </div>
+            <div class="field-group">
+              <label for="apSlot">Slot Name</label>
+              <input id="apSlot" type="text" placeholder="WobblyPlayer" />
+            </div>
+            <div class="field-group">
+              <label for="apPassword">Password (optional)</label>
+              <input id="apPassword" type="password" placeholder="(none)" />
+            </div>
+            <div class="connect-actions">
+              <button type="submit" class="wobbly-btn wobbly-btn-sm" id="connectBtn">Connect</button>
+              <button type="button" class="wobbly-btn wobbly-btn-sm" id="disconnectBtn" hidden>Disconnect</button>
+            </div>
+          </form>
+
+          <div class="status-bar">
+            <div class="status-left">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusText">Offline mode — click pins or checkboxes to track manually, or connect to a room.</span>
+            </div>
+            <div class="spoiler-row">
+              <label class="wobbly-btn wobbly-btn-sm file-btn">
+                Load Spoiler.txt
+                <input type="file" id="spoilerFile" accept=".txt,text/plain" />
+              </label>
+              <button type="button" class="wobbly-btn wobbly-btn-sm" id="clearManualBtn">Reset Manual</button>
+            </div>
+          </div>
+
+          <div class="seed-pills" id="seedPills" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TOPOGRAPHIC WORLD MAP -->
+    <section class="menu-section" aria-labelledby="map-heading">
+      <div class="folder-tabs" role="tablist" aria-label="World map">
+        <button type="button" class="wobbly-tab is-active" role="tab" aria-selected="true" data-map-world="wobbly_island">
+          Wobbly Island <span id="tabCountIsland"></span>
+        </button>
+        <button type="button" class="wobbly-tab" role="tab" aria-selected="false" data-map-world="space">
+          Space Sector <span id="tabCountSpace"></span>
+        </button>
+      </div>
+
+      <div class="wobbly-panel">
+        <div class="panel-topbar">
+          <div>
+            <h2 id="map-heading">Wobbly Island Topographic Map</h2>
+            <p class="panel-note">Generated directly from Wobbly Life's terrain heightmaps. Drag to pan, scroll or pinch to zoom, click any pin for details.</p>
+          </div>
+          <div class="checks-counter" aria-live="polite">
+            <strong id="worldRemainingCount">0</strong>
+            <span id="worldRemainingLabel">Pins Visible</span>
+          </div>
+        </div>
+
+        <div class="wobbly-well">
+          <div class="map-toolbar">
+            <input type="search" id="mapSearch" placeholder="Search check name, region, or found item…" aria-label="Search map checks" />
+            <select id="progressFilter" aria-label="Filter by completion">
+              <option value="all">All Checks</option>
+              <option value="remaining">Remaining Only</option>
+              <option value="found">Found Only</option>
+            </select>
+            <div class="chip-group" role="group" aria-label="Category filter">
+              <button type="button" class="filter-chip is-active" data-kind="all">All</button>
+              <button type="button" class="filter-chip" data-kind="present">Presents</button>
+              <button type="button" class="filter-chip" data-kind="job">Jobs</button>
+              <button type="button" class="filter-chip" data-kind="house">Houses</button>
+            </div>
+          </div>
+
+          <div class="map-stage-wrap" id="mapStageWrap">
+            <canvas id="mapCanvas" aria-label="Interactive Wobbly Life map"></canvas>
+            <div class="map-controls">
+              <button type="button" class="map-ctrl-btn" id="zoomInBtn" title="Zoom in (+)">+</button>
+              <button type="button" class="map-ctrl-btn" id="zoomOutBtn" title="Zoom out (-)">−</button>
+              <button type="button" class="map-ctrl-btn" id="resetViewBtn" title="Fit map">⟳</button>
+            </div>
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#ffb703"></span>Present</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>Job</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#c084fc"></span>House</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#52d65b"></span>Found</span>
+              <span class="legend-item" id="playerLegend" hidden><span class="legend-dot" style="background:#ff4d6d"></span>You (Live)</span>
+            </div>
+            <div class="map-tooltip" id="mapTooltip" hidden></div>
+          </div>
+
+          <div class="pin-inspector" id="pinInspector" hidden>
+            <div>
+              <h3 id="inspTitle"></h3>
+              <p id="inspMeta"></p>
+              <p id="inspItem" style="color:#7ee787;font-weight:700"></p>
+            </div>
+            <div class="connect-actions">
+              <button type="button" class="wobbly-btn wobbly-btn-sm" id="inspToggleBtn">Mark Found</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NON-POSITIONAL CHECKS (MILESTONES, MUSEUM, QUESTS, FISHING, SECRETS, SHOPS) -->
+    <section class="menu-section" aria-labelledby="unplaced-heading">
+      <div class="wobbly-panel">
+        <div class="panel-topbar">
+          <div>
+            <h2 id="unplaced-heading">Other Checks (Milestones, Museum, Quests, Fishing &amp; Interiors)</h2>
+            <p class="panel-note">Checks without fixed outdoor map coordinates (or interior presents) update live with your room too.</p>
+          </div>
+          <div class="checks-counter">
+            <strong id="unplacedCount">0</strong>
+            <span>Shown</span>
+          </div>
+        </div>
+        <div class="wobbly-well">
+          <div class="unplaced-list" id="unplacedList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container map-wrap footer-inner">
+      <span>Wobbly Life Decrypted &middot; Community Archipelago randomizer &middot; Not affiliated with RubberBandGames</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./map.js"></script>
+</body>
+</html>

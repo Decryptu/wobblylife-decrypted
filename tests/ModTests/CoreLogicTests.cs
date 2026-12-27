@@ -132,5 +132,45 @@ namespace WobblyLifeDecrypted.Tests
             Assert.False(cfg.DeathLink);
             Assert.Empty(cfg.LocationsById);
         }
+
+        [Fact]
+        public void ApMessageFormatter_FormatsReceivedAndSentToastsWithPlayerNames()
+        {
+            Assert.Equal("Found Jetpack!", ApMessageFormatter.FormatReceivedToast("Jetpack", "Alice", senderSlot: 2, ownSlot: 2));
+            Assert.Equal("Received Space License from Bob", ApMessageFormatter.FormatReceivedToast("Space License", "Bob", senderSlot: 1, ownSlot: 2));
+            Assert.Equal("Received $500 Cash (Server)", ApMessageFormatter.FormatReceivedToast("$500 Cash", "Archipelago", senderSlot: 0, ownSlot: 2));
+            Assert.Equal("Sent Moon Boots to Charlie!", ApMessageFormatter.FormatSentToast("Moon Boots", "Charlie"));
+        }
+
+        [Fact]
+        public void ApMessageFormatter_SanitizesRichTextTagsInPlayerNames()
+        {
+            string msg = ApMessageFormatter.FormatSentToast("Jetpack", "<color=red>Evil</color>");
+            Assert.DoesNotContain("<", msg);
+            Assert.DoesNotContain(">", msg);
+            Assert.Contains("Evil", msg);
+        }
+
+        [Fact]
+        public void ApMessageFormatter_ParsesArchipelagoUriAndHostPort()
+        {
+            Assert.True(ApMessageFormatter.TryParseConnectionString(
+                "archipelago://Wobbly%20Hero:s3cr3t@archipelago.gg:45123",
+                out string host, out int port, out string slot, out string pass));
+            Assert.Equal("archipelago.gg", host);
+            Assert.Equal(45123, port);
+            Assert.Equal("Wobbly Hero", slot);
+            Assert.Equal("s3cr3t", pass);
+
+            Assert.True(ApMessageFormatter.TryParseConnectionString(
+                "localhost:38281",
+                out host, out port, out slot, out pass));
+            Assert.Equal("localhost", host);
+            Assert.Equal(38281, port);
+            Assert.Equal("", slot);
+            Assert.Equal("", pass);
+
+            Assert.False(ApMessageFormatter.TryParseConnectionString("archipelago.gg", out _, out _, out _, out _));
+        }
     }
 }
