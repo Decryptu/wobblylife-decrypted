@@ -36,7 +36,7 @@ def _default_version() -> str:
         data = json.loads(ap_manifest.read_text(encoding="utf-8"))
         if isinstance(data.get("world_version"), str) and data["world_version"]:
             return data["world_version"]
-    return "1.1.0"
+    return "1.2.0"
 
 
 def main() -> int:

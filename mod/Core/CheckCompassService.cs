@@ -31,9 +31,9 @@ namespace WobblyLifeDecrypted.Core
             _nextRefreshTime = 0f;
         }
 
-        public void Tick(ApSessionManager session)
+        public void Tick(ApSessionManager session, bool enabled = true)
         {
-            if (session == null || !session.IsConnected || !ApSaveContext.IsActive)
+            if (!enabled || session == null || !session.IsConnected || !ApSaveContext.IsActive)
             {
                 CachedBanner = "";
                 HasActiveTarget = false;

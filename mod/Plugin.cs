@@ -14,7 +14,7 @@ namespace WobblyLifeDecrypted
     {
         public const string PluginGuid = "com.decrypt.wobblylife.archipelago";
         public const string PluginName = "Wobbly Life Decrypted";
-        public const string PluginVersion = "1.1.0";
+        public const string PluginVersion = "1.2.0";
 
         internal static Plugin Instance { get; private set; }
         internal static ManualLogSource Log => Instance.Logger;
@@ -24,6 +24,11 @@ namespace WobblyLifeDecrypted
         internal ConfigEntry<string> LastSlot { get; private set; }
         internal ConfigEntry<string> LastPassword { get; private set; }
         internal ConfigEntry<KeyCode> ToggleUiKey { get; private set; }
+        internal ConfigEntry<bool> ShowItemToasts { get; private set; }
+        internal ConfigEntry<float> UiScale { get; private set; }
+        internal ConfigEntry<bool> ShowCompassHud { get; private set; }
+        internal ConfigEntry<bool> ShowWorldWaypoint { get; private set; }
+        internal ConfigEntry<bool> ShowTrackerDistances { get; private set; }
 
         internal ApSessionManager Session { get; private set; }
         internal ItemGrantService ItemGrant { get; private set; }
@@ -41,6 +46,12 @@ namespace WobblyLifeDecrypted
             LastSlot = Config.Bind("Connection", "Slot", "WobblyPlayer", "Last Archipelago player slot name.");
             LastPassword = Config.Bind("Connection", "Password", "", "Optional Archipelago room password.");
             ToggleUiKey = Config.Bind("UI", "ToggleKey", KeyCode.F8, "Key to toggle the Archipelago overlay (F8 by default to avoid UnityExplorer F7).");
+            ShowItemToasts = Config.Bind("UI", "ShowItemToasts", true, "Show notification toasts when items are received or checks are sent.");
+            UiScale = Config.Bind("UI", "Scale", 1.0f, "Scale multiplier for the Archipelago in-game UI (0.85 to 1.30).");
+
+            ShowCompassHud = Config.Bind("Assist", "ShowCompassHud", false, "Optional real-time Compass HUD showing direction and distance to the nearest or pinned check (off by default).");
+            ShowWorldWaypoint = Config.Bind("Assist", "ShowWorldWaypoint", false, "Optional 3D in-world waypoint marker pointing to the nearest or pinned check (off by default).");
+            ShowTrackerDistances = Config.Bind("Assist", "ShowTrackerDistances", false, "Optional real-time distance/direction radar and distance sorting in the Check Tracker (off by default).");
 
             Session = new ApSessionManager();
             ItemGrant = new ItemGrantService(Session);

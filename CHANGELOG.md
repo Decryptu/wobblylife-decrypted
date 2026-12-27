@@ -2,6 +2,20 @@
 
 All notable changes to **Wobbly Life Decrypted** are documented here.
 
+## v1.2.0
+
+- **Native Wobbly Life In-Game UI/UX Rework (`uGUI` + `TextMeshPro`):**
+  - Replaced the legacy Unity IMGUI (`OnGUI`) overlay with a native uGUI + TextMeshPro interface (`WobblyTheme.cs`, `WobblyUiBehaviors.cs`, `ArchipelagoOverlay.cs`) styled directly after *Wobbly Life*'s golden-amber Pause and Options menus (procedural 9-sliced rounded cartoon panels, recessed amber wells, beveled buttons with dark outlines and `#FAF089` hover halos, capsule goal progress bar, and golden-rimmed HUD pills).
+  - Dynamically discovers and uses *Wobbly Life*'s loaded `TMP_FontAsset` at runtime with a dedicated cloned outlined material for crisp headers, plus native FMOD UI audio (`UI_ButtonClick` / `UI_ButtonHover`).
+  - Added responsive `CanvasScaler` scaling (85% / 100% / 115% / 130% UI scale presets), draggable header bar with close button, Check Tracker category filter chips (`All`, `Presents`, `Jobs`, `Museum`, `Houses`, `Quests`, `Space`), quick `!hint` button, and native `PlayerControllerInputManager` cursor/camera/typing input integration.
+- **Optional / Off-by-Default Assist Helpers (`[Assist]`):**
+  - Made all real-time GPS and radar helpers strictly optional and **OFF by default** (persisted in BepInEx config and toggleable in the new **Assist & UI** tab):
+    - `ShowCompassHud` (default `false`): top-center nearest/pinned check GPS banner.
+    - `ShowWorldWaypoint` (default `false`): floating 3D in-world waypoint diamond marker.
+    - `ShowTrackerDistances` (default `false`): live distance/direction radar and distance sorting in the Checks tab (defaults to A–Z with category badges and no GPS coordinates).
+  - Short-circuits `CheckCompassService` scanning when both Compass HUD and 3D Waypoint are disabled.
+- **Player Hub Redesign:** Rebuilt the GitHub Pages Player Hub to match *Wobbly Life*'s golden-amber menu UI with interactive setup checklist and YAML generator.
+
 ## v1.1.0
 
 - **Multi-Item Packet & Replay Fix (`ApSessionManager`):** Replaced `helper.Index - 1` + duplicate `ReplayServerItems()` with a sequential per-session item cursor (`DrainReceivedItems`), ensuring multi-item batches and live consumable/trap/filler deliveries are never dropped or duplicated.

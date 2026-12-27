@@ -26,7 +26,7 @@ A complete, approachable Archipelago multiworld randomizer for **Wobbly Life**: 
     - **M5.1:** created PopTracker visual Map & Items auto-tracking pack (`tracker/` + `tools/build_tracker.py` with original generated badge icons and 231 plotted map pins) verified by `tests/test_tracker.py`.
     - **M5.2:** created GitHub Pages player hub (`site/`) with persistent setup checklist and interactive YAML generator.
     - **M5.3:** added `tools/build_release.py`, C# xUnit tests (`tests/ModTests/`), and GitHub Actions workflows (`.github/workflows/ci.yml`, `.github/workflows/pages.yml`, `.github/workflows/release.yml`).
-- **Status:** **v1.1.0 released** — all planned milestones M0–M5 complete, verified live in-game, and hardened with reliability, tracker, and UI fixes.
+- **Status:** **v1.2.0 released** — all planned milestones M0–M5 complete, with native Wobbly Life uGUI/TextMeshPro in-game overlay, opt-in Assist helpers, and golden-amber Player Hub.
 
 ---
 
